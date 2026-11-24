@@ -1,18 +1,22 @@
-# Portfolio V5.1 — fonctionnel Netlify
+# Portfolio — Soufiane El Rhadi (`soufianeerd.netlify.app`)
 
-Modifications limitées :
-- Maddak possède deux boutons : `Voir le site` et `Voir le menu QR`.
-- Le formulaire est branché à Netlify Forms.
-- Les visiteurs peuvent indiquer un téléphone et un créneau souhaité.
-- Après envoi : redirection vers `merci.html`.
+Site vitrine statique optimisé **Agent-Ready Commerce** (4 piliers) et connecté au QG **business-os** (`https://app.serguides.fr`) pour le suivi d'audience RGPD sans cookie et la capture de prospects.
 
-Pour recevoir chaque demande par email dans `soufiane.erd@gmail.com` :
-1. déployer ce dossier sur Netlify ;
-2. ouvrir le projet Netlify ;
-3. aller dans **Forms** ;
-4. vérifier que le formulaire `contact` est détecté ;
-5. dans les notifications de formulaires, ajouter une notification email vers `soufiane.erd@gmail.com`.
+## Architecture des fichiers
 
-Important :
-- ce formulaire permet une **demande de rendez-vous**, pas encore une réservation automatique dans un agenda ;
-- pour une réservation instantanée sans double-booking, il faudra brancher une page de réservation Google Calendar / Cal.com / Calendly.
+- `index.html` : page principale avec balises SEO/OpenGraph, JSON-LD (`ProfessionalService` 24h/24 7j/7 + `FAQPage`), section FAQ, footer légal permanent et formulaire *Mini-audit Agent-Ready gratuit / Contact*.
+- `robots.txt`, `sitemap.xml`, `llms.txt` : accès crawlers et agents IA (`Googlebot`, `OAI-SearchBot`, `GPTBot`, `ClaudeBot`, `PerplexityBot`).
+- `mentions-legales.html`, `confidentialite.html`, `cgv-cgu.html`, `cookies.html`, `legal.css` : conformité légale FR/UE.
+- `config.js` & `business-os.js` : suivi `pageview` / `cta_click` sans cookie (`POST /api/public/track`, `keepalive: true`) et soumission leads (`POST /api/public/leads` avec honeypot `website_hp`).
+- `netlify.toml` : injection optionnelle de la variable d'environnement `BUSINESS_OS_URL` (`NEXT_PUBLIC_BUSINESS_OS_URL`, `VITE_BUSINESS_OS_URL`, `PUBLIC_BUSINESS_OS_URL` ou `BUSINESS_OS_URL`) dans `config.js` avec fallback `https://app.serguides.fr`, plus en-têtes UTF-8 pour `llms.txt`, `robots.txt` et `sitemap.xml`.
+
+## Configuration Netlify (optionnelle)
+
+Par défaut, le site pointe automatiquement sur `https://app.serguides.fr`. Pour surcharger l'URL du QG sur Netlify :
+1. Ouvrir **Site configuration → Environment variables**.
+2. Définir `PUBLIC_BUSINESS_OS_URL` (ou `NEXT_PUBLIC_BUSINESS_OS_URL` / `VITE_BUSINESS_OS_URL`).
+3. Relancer un déploiement Netlify.
+
+## Checklist avant mise en production définitive
+
+- Remplacer les marqueurs `[À COMPLÉTER]` dans `mentions-legales.html` (SIRET, adresse postale, téléphone, mention TVA).

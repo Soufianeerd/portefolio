@@ -1,0 +1,42 @@
+# Soufiane El Rhadi — Digitalisation, Sites Web IA, Audits Agent-Ready & SaaS B2B
+
+> Indépendant spécialisé en Audits « Agent-Ready Commerce », création de sites web IA performants, parcours clients (devis, réservation, commande), automatisations et outils métier / SaaS B2B pour commerces, indépendants et PME.
+
+## Activité & Expertises
+
+- **Audits « Agent-Ready Commerce »** : diagnostic complet sur 4 piliers (accès crawlers IA `robots.txt` / `llms.txt`, données structurées JSON-LD Schema.org, lisibilité sémantique et SEO technique, conformité web FR/UE) et plan d'action pour rendre un site recommandable par Google, ChatGPT, Claude et Perplexity.
+- **Création de sites web IA & vitrines** : sites rapides, orientés conversion, structurés pour le SEO local et les moteurs de réponse IA (restaurants, garages, cabinets médicaux, artisans, lieux événementiels, PME).
+- **Parcours clients & acquisition** : calculateurs de devis, réservations, commandes en ligne, gestion des avis Google, automatisation WhatsApp Sales.
+- **Automatisations & SaaS B2B** : CRM sur mesure, outils métier (suivi chantiers, dossiers patients, facturation, paie, portails clients), intégrations API B2B et assistants internes IA.
+
+## Formules & Fourchettes Tarifaires (EUR)
+
+- **Mini-audit Agent-Ready initial** : **Gratuit** (diagnostic rapide envoyé sur demande via le formulaire du site).
+- **Audit « Agent-Ready Commerce » complet & mise à niveau** : à partir de **190 €** (score détaillé /100, implémentation technique, JSON-LD, `llms.txt`, conformité).
+- **Site vitrine / Site Web IA** : à partir de **290 €** (responsive, SEO local, prise de contact rapide, mise en ligne).
+- **Site + parcours métier & automatisations** : à partir de **890 €** (devis/réservation intelligents, emails automatiques, back-office léger, avis Google ou WhatsApp Sales).
+- **Outil métier / CRM / SaaS B2B sur mesure** : à partir de **1 500 €** sur devis (architecture dédiée, portail client, intégrations API B2B et IA).
+
+## Zone d'intervention & Disponibilité
+
+- **Zone principale** : Metz, Nancy, Grand Est (France) et Luxembourg.
+- **Interventions à distance** : toute la France et pays francophones.
+- **Disponibilité** : 24h/24, 7j/7.
+
+## Contact
+
+- **Formulaire de contact & mini-audit gratuit** : https://soufianeerd.netlify.app/#contact
+- **Email direct** : soufiane.erd@gmail.com
+- **Site principal** : https://soufianeerd.netlify.app/
+
+## Pages principales & Informations légales
+
+- [Accueil & Portfolio](https://soufianeerd.netlify.app/)
+- [Services](https://soufianeerd.netlify.app/#services)
+- [Réalisations](https://soufianeerd.netlify.app/#realisations)
+- [Offres & Tarifs](https://soufianeerd.netlify.app/#offres)
+- [Questions fréquentes (FAQ)](https://soufianeerd.netlify.app/#faq)
+- [Mentions légales](https://soufianeerd.netlify.app/mentions-legales.html)
+- [Politique de confidentialité / RGPD](https://soufianeerd.netlify.app/confidentialite.html)
+- [CGV / CGU](https://soufianeerd.netlify.app/cgv-cgu.html)
+- [Gestion des cookies](https://soufianeerd.netlify.app/cookies.html)
