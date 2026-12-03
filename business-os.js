@@ -76,6 +76,9 @@
    * enregistrée dans Netlify Forms pour ne jamais être perdue.
    */
   function submitToNetlifyForms(payload) {
+    if (window.location.hostname !== "soufianeerd.netlify.app") {
+      return Promise.reject(new Error("Le service de contact est temporairement indisponible sur cette version du site."));
+    }
     var body = new URLSearchParams();
     body.append("form-name", "contact");
     Object.keys(payload).forEach(function (key) {
@@ -111,7 +114,7 @@
       var message = String(data.get("message") || "").trim();
       var websiteHp = String(data.get("website_hp") || "");
 
-      if (!fullName || !email || !message) {
+      if (!fullName || !email || !message || !form.querySelector('input[name="email"]').validity.valid) {
         setFeedback(
           feedbackEl,
           "error",
@@ -172,8 +175,11 @@
                 throw new Error(detail);
               });
           }
-          return response.json().catch(function () {
-            return { ok: true };
+          return response.json().then(function (result) {
+            if (!result || result.ok === false || result.success === false || result.error) throw new Error("La réception de votre demande n’a pas été confirmée.");
+            return result;
+          }).catch(function (err) {
+            throw new Error("La réception de votre demande n’a pas été confirmée.");
           });
         })
         .then(function () {
