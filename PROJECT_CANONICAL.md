@@ -40,3 +40,7 @@ Ce n'est pas principalement un CV ou une landing de recherche d'alternance.
 ## Règle IA
 
 Toute modification future du portfolio doit partir de `portefolio`. L'ancien `MonPortefolio` ne sert que de référence jusqu'à fin de migration.
+
+## Hébergement et SEO
+
+Netlify (`https://soufianeerd.netlify.app/`) est le domaine canonique : sitemap, robots, métadonnées et URL structurées doivent désigner ce domaine. GitHub Pages reste un miroir accessible, avec les mêmes balises canonical vers Netlify. Ne pas indexer deux versions concurrentes. Vérifier la disponibilité de Netlify avant toute modification du domaine canonique.
