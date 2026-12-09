@@ -1,0 +1,28 @@
+{
+  "version": null,
+  "publishedAt": null,
+  "currency": "EUR",
+  "source": "Catalogue de secours : tarifs déjà publiés sur le site (décembre 2026). Le catalogue de l'administration le remplace dès sa première publication.",
+  "activities": [
+    {
+      "slug": "securite-conformite",
+      "name": "Sécurité & conformité de votre site",
+      "summary": "Commencez par l'audit : il montre précisément ce qui manque. Ensuite, vous choisissez de faire corriger, de faire suivre votre site, ou d'aller plus loin.",
+      "services": [
+        { "slug": "audit-securite-rgpd", "name": "Audit sécurité & RGPD", "summary": "Pour savoir où en est votre site, sans engagement.", "deliverables": ["HTTPS et en-têtes de sécurité", "Pages légales obligatoires", "Traceurs chargés sans consentement", "Référencement de base, vitesse et mobile", "Rapport PDF noté sur 100"], "priceFromCents": 0, "priceLabel": "Offert", "priceUnit": "forfait", "options": [] },
+        { "slug": "mise-en-conformite", "name": "Mise en conformité", "summary": "Correction de tout ce que l'audit a relevé, en une fois.", "deliverables": ["En-têtes de sécurité", "Pages légales rédigées et mises en ligne", "Traceurs bloqués jusqu'au consentement", "Nouvel audit pour montrer le résultat"], "priceFromCents": 39000, "priceLabel": "390 à 590 €", "priceUnit": "forfait", "options": [] },
+        { "slug": "maintenance-surveillance", "name": "Maintenance & surveillance", "summary": "Votre site suivi chaque mois, sans avoir à y penser.", "deliverables": ["Surveillance et sauvegardes", "Audit sécurité & RGPD mensuel", "Rapport PDF mensuel"], "priceFromCents": 8900, "priceLabel": "89 €", "priceUnit": "mois", "options": [] }
+      ]
+    },
+    {
+      "slug": "sites-et-outils",
+      "name": "Création de sites & outils métier",
+      "summary": "Du site qui donne confiance à l'outil qui organise votre activité.",
+      "services": [
+        { "slug": "site-vitrine", "name": "Site vitrine professionnel", "summary": "Pour présenter votre activité et recevoir des demandes. Tarif de départ pour un site compact à une page.", "deliverables": ["Design adapté à votre identité", "Affichage soigné sur mobile", "Formulaire ou contact direct", "SEO de base et mise en ligne"], "priceFromCents": 54900, "priceUnit": "forfait", "options": [] },
+        { "slug": "site-parcours-metier", "name": "Site + parcours métier", "summary": "Pour transformer un visiteur en demande structurée : devis, réservation ou formulaire avancé.", "deliverables": ["Parcours principal", "Notification email", "Périmètre défini avant réalisation"], "priceFromCents": null, "priceUnit": "forfait", "options": [] },
+        { "slug": "outil-metier-crm", "name": "Outil métier / CRM", "summary": "Pour centraliser votre activité dans un outil adapté à vos processus, développé par étapes.", "deliverables": ["Analyse des besoins et des utilisateurs", "Clients, dossiers et suivi", "Devis, factures et planning selon modules", "Accès, rôles et intégrations"], "priceFromCents": null, "priceUnit": "forfait", "options": [] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "about": "Registre des scènes photographiques du Living World. Une scène n'est affichée que si published=true ET license.verified=true. Tant qu'aucune photographie n'est licenciée, le site affiche une scène dessinée neutre (aucun monument présenté comme réel). Champs : id, city (identifiant renvoyé par /api/contexte), phases (dawn|day|dusk|night), src (AVIF/WebP optimisé), srcset, alt, credit, license {type, author, source_url, commercial_use, architectural_rights_checked, verified, verified_at}, published.",
+  "scenes": []
+}
