@@ -292,7 +292,8 @@ def build():
               <div id="sim-lines"></div>
               <p class="note" style="margin-top:16px">Prix indicatifs hors options sur mesure ; « sur devis » signifie qu'un cadrage est nécessaire.</p>
             </div>
-            <form class="panel" data-lead style="margin-top:16px" novalidate aria-label="Demande de devis">
+            <form class="panel" name="devis" method="POST" data-netlify="true" netlify-honeypot="website_hp" data-lead style="margin-top:16px" novalidate aria-label="Demande de devis">
+              <input type="hidden" name="form-name" value="devis">
               <p class="h3" style="margin:0 0 16px">Recevoir mon devis</p>
               <div class="field"><label for="d-name">Nom</label><input id="d-name" name="full_name" type="text" autocomplete="name" required></div>
               <div class="field"><label for="d-email">Email</label><input id="d-email" name="email" type="email" autocomplete="email" required></div>
@@ -313,14 +314,15 @@ def build():
         <div class="band-head"><div><p class="kicker">Contact</p><h1 id="titre" class="h1" style="margin-top:16px">Expliquez simplement ce dont vous avez besoin.</h1></div>
         <p class="lede">Une réponse sous un jour ouvré. Vous pouvez aussi appeler le 07 66 16 80 39.</p></div>
         <div class="split">
-          <form class="panel" data-lead novalidate aria-label="Formulaire de contact">
+          <form class="panel" name="contact" method="POST" data-netlify="true" netlify-honeypot="website_hp" data-lead novalidate aria-label="Formulaire de contact">
+            <input type="hidden" name="form-name" value="contact">
             <div class="field"><label for="c-name">Nom</label><input id="c-name" name="full_name" type="text" autocomplete="name" required></div>
             <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
             <div class="field"><label for="c-phone">Téléphone (facultatif)</label><input id="c-phone" name="phone" type="tel" autocomplete="tel"></div>
             <div class="field"><label for="c-company">Entreprise (facultatif)</label><input id="c-company" name="company" type="text" autocomplete="organization"></div>
             <div class="field"><label for="c-site">Site actuel (facultatif)</label><input id="c-site" name="website_url" type="url" inputmode="url" placeholder="https://"></div>
             <div class="field"><label for="c-interest">Sujet</label>
-              <select id="c-interest" name="service_interest"><option value="site-web">Site ou parcours client</option><option value="api-b2b">Outil métier ou intégration</option><option value="securite">Sécurité, conformité, maintenance</option><option value="autre" selected>Autre</option></select></div>
+              <select id="c-interest" name="service_interest"><option value="site-web">Site ou parcours client</option><option value="api-b2b">Outil métier ou intégration</option><option value="audit-securite-rgpd">Sécurité et conformité RGPD</option><option value="maintenance">Maintenance et suivi mensuel</option><option value="autre" selected>Autre</option></select></div>
             <div class="field"><label for="c-msg">Votre message</label><textarea id="c-msg" name="message" required></textarea></div>
             <input class="hp" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
             <button class="btn" type="submit"><span class="swap"><span>Envoyer</span><span aria-hidden="true">C'est envoyé dans un instant</span></span></button>

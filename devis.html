@@ -1,109 +1,195 @@
 <!doctype html>
-<html lang="fr" data-theme="light">
+<html lang="fr" data-theme="dark" data-direction="obsidian">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Simulateur de devis — NAFIS</title>
-  <meta name="description" content="Estimez votre projet à partir des tarifs publiés, puis envoyez votre demande : un devis précis vous est adressé.">
+  <title>Simulateur de devis — SER Studio</title>
+  <meta name="description" content="Simulez votre projet à partir des tarifs autorisés et transmettez votre demande de devis écrit.">
   <link rel="canonical" href="https://soufianeerd.netlify.app/devis.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Simulateur de devis — NAFIS">
-  <meta property="og:description" content="Estimez votre projet à partir des tarifs publiés, puis envoyez votre demande : un devis précis vous est adressé.">
+  <meta property="og:title" content="Simulateur de devis — SER Studio">
+  <meta property="og:description" content="Simulez votre projet à partir des tarifs autorisés et transmettez votre demande de devis écrit.">
   <meta property="og:url" content="https://soufianeerd.netlify.app/devis.html">
   <meta property="og:image" content="https://soufianeerd.netlify.app/showreel-poster.webp">
-  <meta name="theme-color" content="#F8F7F4">
-  <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#05070c">
   <link rel="preload" href="assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="logo-sr.png">
   <script>
-(function(){var d=document.documentElement;d.classList.add("js");var s=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
-d.dataset.theme=s("nafis-theme")||"light";if(s("nafis-motion")==="off")d.dataset.motion="off";
-var M=[["#31577F","#9DBDD7","#EBF3FA"],["#62538B","#B5AAD3","#F1EEF8"],["#406D60","#ABCABC","#EDF4EF"],["#415FA5","#A4B5DB","#EEF2FA"],["#237384","#A4D3D7","#EBF6F7"],["#956820","#DFC18B","#FAF1DF"],["#155E9B","#80BBDD","#EAF5FB"],["#985632","#DBAE8D","#F9EEE3"],["#334A78","#A1B3D2","#EDF1F8"],["#995020","#D9A478","#F7EBDD"],["#393E50","#A0A9BF","#EFF1F5"],["#254F70","#A9CEE3","#EFF7FC"]];
-var n=new Date(),m=n.getMonth(),day=n.getDate(),p=M[m],ev=null;
-var bf=function(y){var d1=new Date(y,10,1),f=(5-d1.getDay()+7)%7+1;return f+21};var b=bf(n.getFullYear());
-if(m===10&&day===b)ev=["#101010","#F4D63D","#FFFFFF","black-friday"];
-else if(m===10&&day===b+3||m===11&&b+3>30&&day===b+3-30)ev=["#111820","#486EF1","#E9EEFF","cyber-monday"];
-else if(m===11&&day===31||m===0&&day<=2)ev=["#171D26","#C3CAD4","#F7F8FA","nouvel-an"];
-else if(m===8&&day<=14)ev=["#182D53","#6386C9","#F2F5FB","rentree"];
-if(ev){p=ev;d.dataset.event=ev[3]}d.dataset.month=String(m+1).padStart(2,"0");
-d.style.setProperty("--accent",p[0]);d.style.setProperty("--accent-2",p[1]);d.style.setProperty("--accent-surface",p[2]);})();
+(function(){var d=document.documentElement;d.classList.add("js");var g=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
+var q=new URLSearchParams(location.search);var t=q.get("theme")||g("site-theme")||"dark";
+d.dataset.theme=t==="system"?(matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"):(t==="light"?"light":"dark");
+d.dataset.direction=q.get("direction")||g("site-direction")||"obsidian";
+if(g("site-motion")==="off")d.dataset.motion="off";})();
 </script>
-  <link rel="stylesheet" href="assets/nafis.css">
+  <link rel="stylesheet" href="assets/site-v2.css">
   <script src="config.js"></script>
-  <script src="assets/nafis.js" defer></script>
+  <script src="assets/site-v2.js" defer></script>
   <script src="business-os.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#contenu">Aller au contenu</a>
+  <a class="skip" href="#contenu">Aller au contenu principal</a>
+
   <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="index.html" aria-label="NAFIS, accueil"><b>NAFIS</b><small>Simplicity &amp; Excellence</small></a>
-      <button class="icon-btn menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu">
-        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
-      </button>
-      <nav id="nav" class="nav" aria-label="Navigation principale">
-        <a href="index.html">Accueil</a>
-        <a href="prestations.html">Prestations</a>
-        <a href="realisations.html">Réalisations</a>
-        <a href="agence.html">Agence</a>
-        <a href="devis.html" aria-current="page">Devis</a>
-        <a href="contact.html">Contact</a>
+    <div class="wrap nav-row">
+      <a class="brand" href="index.html" aria-label="SER Studio — Accueil">
+        <span class="brand-mark"><img src="logo-sr.png" alt="" width="22" height="22"></span>
+        <span class="brand-text"><b>SER Studio</b><small>Ingénierie · Systèmes · IA</small></span>
+      </a>
+
+      <nav id="nav" class="nav-links" aria-label="Navigation principale">
+          <a href="index.html">Accueil</a>
+          <a href="prestations.html">Prestations</a>
+          <a href="realisations.html">Réalisations</a>
+          <a href="devis.html" aria-current="page">Simulateur</a>
+          <a href="agence.html">Entreprise</a>
+          <a href="contact.html">Contact</a>
+        <div class="mobile-only">
+          <a class="btn secondary" href="#espace-client" data-client-space>Espace client</a>
+          <a class="btn primary" href="devis.html">Démarrer un projet →</a>
+        </div>
       </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Changer de thème">
+          <span data-theme-ico aria-hidden="true">☀</span>
+        </button>
+        <a class="btn secondary sm hide-mobile" href="#espace-client" data-client-space>Espace client</a>
+        <a class="btn primary sm hide-mobile" href="devis.html">Estimer un projet</a>
+        <button class="icon-btn menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Ouvrir le menu">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+        </button>
+      </div>
     </div>
   </header>
+
   <main id="contenu">
-    <section class="band" id="devis" aria-labelledby="titre">
+    <section class="section" id="devis" aria-labelledby="titre">
       <div class="wrap">
-        <div class="band-head"><div><p class="kicker">Simulateur</p><h1 id="titre" class="h1" style="margin-top:16px">Estimez votre projet.</h1></div>
-        <p class="lede">Une estimation transparente à partir des tarifs publiés. Elle n'engage ni vous ni l'agence : le devis définitif précise le périmètre, le montant total et la TVA.</p></div>
-        <div class="split">
-          <form id="simulator" class="panel" onsubmit="return false" aria-label="Simulation">
-            <fieldset><legend>1. Votre besoin</legend><div id="sim-services"><p class="muted">Chargement…</p></div></fieldset>
-            <fieldset id="sim-options-set" hidden><legend>2. Options</legend><div id="sim-options"></div></fieldset>
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Simulateur de devis</p>
+            <h1 id="titre">Estimez votre projet en toute clarté.</h1>
+          </div>
+          <p>Sélectionnez la prestation qui correspond le mieux à votre besoin. L'estimation n'engage aucune des parties : un devis écrit définitif vous est adressé après échange.</p>
+        </div>
+
+        <div class="split-2">
+          <form id="simulator" class="panel" onsubmit="return false" aria-label="Simulateur de prestation">
+            <fieldset>
+              <legend>1. Choisissez votre besoin principal</legend>
+              <div id="sim-services"><p class="note">Chargement du catalogue…</p></div>
+            </fieldset>
+            <fieldset id="sim-options-set" hidden>
+              <legend>2. Options complémentaires</legend>
+              <div id="sim-options"></div>
+            </fieldset>
           </form>
-          <div class="sticky">
-            <div class="panel" aria-live="polite">
-              <p class="kicker">Estimation indicative</p>
-              <p id="sim-total" class="total">—</p>
+
+          <div class="sticky-col">
+            <div class="panel" aria-live="polite" style="margin-bottom:18px">
+              <p class="eyebrow" style="margin-bottom:4px">Estimation indicative</p>
+              <p id="sim-total" class="sim-total">—</p>
               <div id="sim-lines"></div>
-              <p class="note" style="margin-top:16px">Prix indicatifs hors options sur mesure ; « sur devis » signifie qu'un cadrage est nécessaire.</p>
+              <p class="note">« Sur devis » indique un périmètre évalué après cadrage écrit. Hébergement, nom de domaine et abonnements tiers sont toujours détaillés séparément.</p>
             </div>
-            <form class="panel" data-lead style="margin-top:16px" novalidate aria-label="Demande de devis">
-              <p class="h3" style="margin:0 0 16px">Recevoir mon devis</p>
-              <div class="field"><label for="d-name">Nom</label><input id="d-name" name="full_name" type="text" autocomplete="name" required></div>
-              <div class="field"><label for="d-email">Email</label><input id="d-email" name="email" type="email" autocomplete="email" required></div>
-              <div class="field"><label for="d-company">Entreprise (facultatif)</label><input id="d-company" name="company" type="text" autocomplete="organization"></div>
-              <div class="field"><label for="d-msg">Précisions (facultatif)</label><textarea id="d-msg" name="message" rows="4"></textarea></div>
+
+            <form class="panel" name="devis" method="POST" data-netlify="true" netlify-honeypot="website_hp" data-lead novalidate aria-label="Envoyer ma demande de devis">
+              <input type="hidden" name="form-name" value="devis">
+              <input type="hidden" id="d-interest" name="service_interest" value="site-web">
+              <h2 style="margin:0 0 16px;font-size:20px">Recevoir mon devis écrit</h2>
+              <div class="field"><label for="d-name">Nom et prénom</label><input id="d-name" name="full_name" type="text" autocomplete="name" required></div>
+              <div class="field"><label for="d-email">Adresse email</label><input id="d-email" name="email" type="email" autocomplete="email" required></div>
+              <div class="field"><label for="d-company">Organisation / entreprise / association (facultatif)</label><input id="d-company" name="company" type="text" autocomplete="organization"></div>
+              <div class="field"><label for="d-msg">Précisions sur votre contexte (facultatif)</label><textarea id="d-msg" name="message" rows="4" placeholder="Délai souhaité, site existant, nombre d'utilisateurs…"></textarea></div>
               <input class="hp" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-              <button class="btn" type="submit"><span class="swap"><span>Envoyer ma demande</span><span aria-hidden="true">Je reçois mon devis</span></span></button>
-              <p class="status-msg" role="status" style="margin-top:12px"></p>
-              <p class="note">Vos coordonnées servent uniquement à répondre à cette demande (voir <a href="confidentialite.html">confidentialité</a>).</p>
+              <button class="btn primary" type="submit" style="width:100%">Envoyer ma demande de devis →</button>
+              <p class="status-msg" role="status"></p>
+              <p class="note">Vos coordonnées servent uniquement à répondre à cette demande (<a href="confidentialite.html">politique de confidentialité</a>).</p>
             </form>
           </div>
         </div>
       </div>
     </section>
   </main>
+
   <footer class="site-footer">
     <div class="wrap">
-      <div class="cols">
+      <div class="footer-grid">
         <div>
-          <p class="h2" style="margin:0 0 16px">Parlons de ce qui vous fait perdre du temps.</p>
-          <p class="muted">Metz · Nancy · Luxembourg — interventions à distance partout en France et au Luxembourg.</p>
+          <a class="brand" href="index.html" style="margin-bottom:14px">
+            <span class="brand-mark"><img src="logo-sr.png" alt="" width="22" height="22"></span>
+            <span class="brand-text"><b>SER Studio</b><small>Ingénierie · Systèmes · IA</small></span>
+          </a>
+          <p class="note" style="font-size:14px;max-width:40ch">Entreprise technologique structurée en 8 pôles : sites, applications métier, commerce, sécurité, IA maîtrisée et accompagnement. Metz · Nancy · Luxembourg et à distance.</p>
         </div>
-        <div><h2>Agence</h2><ul><li><a href="prestations.html">Prestations</a></li><li><a href="realisations.html">Réalisations</a></li><li><a href="agence.html">L'agence</a></li><li><a href="devis.html">Simulateur de devis</a></li></ul></div>
-        <div><h2>Contact</h2><ul><li><a href="mailto:soufiane.erd@gmail.com">soufiane.erd@gmail.com</a></li><li><a href="tel:+33766168039">07 66 16 80 39</a></li><li><a href="contact.html">Formulaire</a></li></ul></div>
-        <div><h2>Informations</h2><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="confidentialite.html">Confidentialité</a></li><li><a href="cookies.html">Cookies</a></li><li><a href="cgv-cgu.html">CGV / CGU</a></li></ul></div>
+        <div>
+          <h2>Navigation</h2>
+          <ul>
+            <li><a href="index.html#poles">Les 8 pôles</a></li>
+            <li><a href="prestations.html">Prestations &amp; tarifs</a></li>
+            <li><a href="realisations.html">Réalisations</a></li>
+            <li><a href="devis.html">Simulateur de devis</a></li>
+            <li><a href="previews/directions.html">Directions graphiques</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact &amp; Accès</h2>
+          <ul>
+            <li><a href="contact.html">Formulaire de contact</a></li>
+            <li><a href="mailto:soufiane.erd@gmail.com">soufiane.erd@gmail.com</a></li>
+            <li><a href="tel:+33766168039">07 66 16 80 39</a></li>
+            <li><a href="#espace-client" data-client-space>Espace client &amp; suivi</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Légal &amp; Confiance</h2>
+          <ul>
+            <li><a href="mentions-legales.html">Mentions légales</a></li>
+            <li><a href="confidentialite.html">Confidentialité</a></li>
+            <li><a href="cookies.html">Cookies (zéro traceur pub)</a></li>
+            <li><a href="cgv-cgu.html">CGV / CGU</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="legal-line">
-        <span>© <span data-year>2026</span> NAFIS — Soufiane El Rhadi, entrepreneur individuel</span>
-        <span class="prefs">
+
+      <div class="legal-row">
+        <span>© <span data-year>2026</span> Soufiane El Rhadi — Entreprise technologique indépendante</span>
+        <div class="prefs">
           <label class="sr-only" for="pref-theme">Thème</label>
-          <select id="pref-theme" style="min-height:36px;width:auto;padding:4px 8px"><option value="light">Clair</option><option value="dark">Sombre</option><option value="system">Système</option></select>
+          <select id="pref-theme" aria-label="Thème visuel">
+            <option value="dark">Sombre</option>
+            <option value="light">Clair</option>
+            <option value="system">Système</option>
+          </select>
+          <label class="sr-only" for="pref-direction">Direction artistique</label>
+          <select id="pref-direction" aria-label="Direction artistique">
+            <option value="obsidian">Obsidian Precision</option>
+            <option value="daylight">Daylight Editorial</option>
+            <option value="swiss">Sovereign Swiss</option>
+          </select>
           <button id="pref-motion" class="chip" type="button" aria-pressed="false">Réduire les animations</button>
-        </span>
+        </div>
       </div>
     </div>
   </footer>
+
+  <div id="client-space-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cs-title" hidden>
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow" style="margin-bottom:6px">Portail client sécurisé</p>
+          <h2 id="cs-title">Accès à votre espace client</h2>
+        </div>
+        <button class="icon-btn" type="button" data-modal-close aria-label="Fermer">✕</button>
+      </div>
+      <p class="note" style="font-size:14.5px;margin-top:0">Votre espace client (suivi de projet, devis, livrables et rapports de sécurité) est hébergé sur notre plateforme Business OS avec isolation par client et authentification renforcée.</p>
+      <p class="note" style="font-size:13.5px">Sur cet aperçu statique local, l'URL de production Business OS n'est pas encore reliée. Dès le raccordement du domaine définitif, ce bouton ouvrira directement votre connexion sécurisée.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px">
+        <a class="btn primary sm" href="contact.html">Demander un accès / lien direct</a>
+        <button class="btn secondary sm" type="button" data-modal-close>Fermer</button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
