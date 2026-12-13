@@ -1,0 +1,32 @@
+{
+  "base": "http://127.0.0.1:52674",
+  "checks": [
+    {
+      "name": "Netlify Forms JavaScript",
+      "postCount": 1,
+      "path": "/",
+      "hasFormName": true
+    },
+    {
+      "name": "Business API confirmation",
+      "postCount": 1,
+      "path": "/api/public/leads"
+    },
+    {
+      "name": "API 503 no duplicate",
+      "postCount": 1,
+      "path": "/api/public/leads"
+    },
+    {
+      "name": "Native form without JavaScript",
+      "postCount": 1,
+      "path": "/merci.html",
+      "confirmation": "Demande bien reçue."
+    }
+  ],
+  "screenshots": [
+    "site-contact-desktop-20261213.png",
+    "site-contact-mobile-20261213.png"
+  ],
+  "passed": true
+}
