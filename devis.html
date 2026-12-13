@@ -68,7 +68,8 @@ d.style.setProperty("--accent",p[0]);d.style.setProperty("--accent-2",p[1]);d.st
               <div id="sim-lines"></div>
               <p class="note" style="margin-top:16px">Prix indicatifs hors options sur mesure ; « sur devis » signifie qu'un cadrage est nécessaire.</p>
             </div>
-            <form class="panel" data-lead style="margin-top:16px" novalidate aria-label="Demande de devis">
+            <form class="panel" name="devis" method="POST" data-netlify="true" netlify-honeypot="website_hp" data-lead style="margin-top:16px" novalidate aria-label="Demande de devis">
+              <input type="hidden" name="form-name" value="devis">
               <p class="h3" style="margin:0 0 16px">Recevoir mon devis</p>
               <div class="field"><label for="d-name">Nom</label><input id="d-name" name="full_name" type="text" autocomplete="name" required></div>
               <div class="field"><label for="d-email">Email</label><input id="d-email" name="email" type="email" autocomplete="email" required></div>
