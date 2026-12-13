@@ -2,26 +2,215 @@
   "version": null,
   "publishedAt": null,
   "currency": "EUR",
-  "source": "Catalogue de secours : tarifs déjà publiés sur le site (décembre 2026). Le catalogue de l'administration le remplace dès sa première publication.",
+  "source": "Catalogue autorisé : seuls les tarifs déjà publiés et validés apparaissent. Toute offre en cours de cadrage ou de validation est indiquée « Sur devis ».",
   "activities": [
     {
-      "slug": "securite-conformite",
-      "name": "Sécurité & conformité de votre site",
-      "summary": "Commencez par l'audit : il montre précisément ce qui manque. Ensuite, vous choisissez de faire corriger, de faire suivre votre site, ou d'aller plus loin.",
+      "slug": "digital",
+      "pole": "Digital",
+      "name": "Digital — Sites, applications web & espaces clients",
+      "summary": "Concevoir une présence claire et des interfaces sur mesure qui transforment les visiteurs en demandes qualifiées.",
       "services": [
-        { "slug": "audit-securite-rgpd", "name": "Audit sécurité & RGPD", "summary": "Pour savoir où en est votre site, sans engagement.", "deliverables": ["HTTPS et en-têtes de sécurité", "Pages légales obligatoires", "Traceurs chargés sans consentement", "Référencement de base, vitesse et mobile", "Rapport PDF noté sur 100"], "priceFromCents": 0, "priceLabel": "Offert", "priceUnit": "forfait", "options": [] },
-        { "slug": "mise-en-conformite", "name": "Mise en conformité", "summary": "Correction de tout ce que l'audit a relevé, en une fois.", "deliverables": ["En-têtes de sécurité", "Pages légales rédigées et mises en ligne", "Traceurs bloqués jusqu'au consentement", "Nouvel audit pour montrer le résultat"], "priceFromCents": 39000, "priceLabel": "390 à 590 €", "priceUnit": "forfait", "options": [] },
-        { "slug": "maintenance-surveillance", "name": "Maintenance & surveillance", "summary": "Votre site suivi chaque mois, sans avoir à y penser.", "deliverables": ["Surveillance et sauvegardes", "Audit sécurité & RGPD mensuel", "Rapport PDF mensuel"], "priceFromCents": 8900, "priceLabel": "89 €", "priceUnit": "mois", "options": [] }
+        {
+          "slug": "site-vitrine",
+          "name": "Site vitrine professionnel",
+          "summary": "Design sur mesure, responsive mobile, performance élevée, SEO technique de base et formulaire fiable. Tarif de départ pour un site compact.",
+          "deliverables": [
+            "Direction visuelle adaptée à votre activité",
+            "Expérience ordinateur, tablette et mobile",
+            "Formulaire sécurisé anti-spam et mise en ligne",
+            "Base SEO technique et accessibilité"
+          ],
+          "priceFromCents": 54900,
+          "priceUnit": "forfait",
+          "serviceInterest": "site-web",
+          "status": "available",
+          "options": []
+        },
+        {
+          "slug": "site-parcours-metier",
+          "name": "Site + parcours métier",
+          "summary": "Simulateur de devis, réservation, espace client ou formulaire multi-étapes adapté à votre organisation.",
+          "deliverables": [
+            "Parcours interactif sur mesure",
+            "Notifications et suivi structuré des demandes",
+            "Architecture évolutive et documentation"
+          ],
+          "priceFromCents": null,
+          "priceUnit": "forfait",
+          "serviceInterest": "whatsapp-sales",
+          "status": "available",
+          "options": []
+        },
+        {
+          "slug": "outil-metier-crm",
+          "name": "Outil métier, SaaS & CRM sur mesure",
+          "summary": "Centraliser clients, dossiers, devis, plannings et portails dans un logiciel développé par étapes.",
+          "deliverables": [
+            "Cadrage fonctionnel et maquettes validées",
+            "Espaces multi-rôles et isolation des données",
+            "Déploiement sécurisé et passation complète"
+          ],
+          "priceFromCents": null,
+          "priceUnit": "forfait",
+          "serviceInterest": "api-b2b",
+          "status": "available",
+          "options": []
+        }
       ]
     },
     {
-      "slug": "sites-et-outils",
-      "name": "Création de sites & outils métier",
-      "summary": "Du site qui donne confiance à l'outil qui organise votre activité.",
+      "slug": "securite-conformite",
+      "pole": "IT Services",
+      "name": "IT Services — Sécurité, conformité RGPD & continuité",
+      "summary": "Évaluer objectivement votre existant, corriger les écarts critiques et sécuriser durablement vos outils.",
       "services": [
-        { "slug": "site-vitrine", "name": "Site vitrine professionnel", "summary": "Pour présenter votre activité et recevoir des demandes. Tarif de départ pour un site compact à une page.", "deliverables": ["Design adapté à votre identité", "Affichage soigné sur mobile", "Formulaire ou contact direct", "SEO de base et mise en ligne"], "priceFromCents": 54900, "priceUnit": "forfait", "options": [] },
-        { "slug": "site-parcours-metier", "name": "Site + parcours métier", "summary": "Pour transformer un visiteur en demande structurée : devis, réservation ou formulaire avancé.", "deliverables": ["Parcours principal", "Notification email", "Périmètre défini avant réalisation"], "priceFromCents": null, "priceUnit": "forfait", "options": [] },
-        { "slug": "outil-metier-crm", "name": "Outil métier / CRM", "summary": "Pour centraliser votre activité dans un outil adapté à vos processus, développé par étapes.", "deliverables": ["Analyse des besoins et des utilisateurs", "Clients, dossiers et suivi", "Devis, factures et planning selon modules", "Accès, rôles et intégrations"], "priceFromCents": null, "priceUnit": "forfait", "options": [] }
+        {
+          "slug": "audit-securite-rgpd",
+          "name": "Audit sécurité & RGPD",
+          "summary": "Diagnostic initial objectif de votre site web, sans engagement, avec score et plan d'action priorisé.",
+          "deliverables": [
+            "HTTPS, CSP et en-têtes de sécurité",
+            "Conformité légale et gestion des traceurs",
+            "Performance mobile et référencement technique",
+            "Rapport synthétique noté sur 100"
+          ],
+          "priceFromCents": 0,
+          "priceLabel": "Offert",
+          "priceUnit": "forfait",
+          "serviceInterest": "audit-securite-rgpd",
+          "status": "available",
+          "options": []
+        },
+        {
+          "slug": "mise-en-conformite",
+          "name": "Mise en conformité sécurité & RGPD",
+          "summary": "Correction complète des anomalies identifiées lors de l'audit, avec contre-audit de vérification.",
+          "deliverables": [
+            "Durcissement des en-têtes et formulaires",
+            "Pages légales complètes et consentement conforme",
+            "Contre-audit chiffré après correction"
+          ],
+          "priceFromCents": 39000,
+          "priceLabel": "390 à 590 €",
+          "priceUnit": "forfait",
+          "serviceInterest": "mise-en-conformite",
+          "status": "available",
+          "options": []
+        },
+        {
+          "slug": "maintenance-surveillance",
+          "name": "Maintenance, sauvegardes & suivi mensuel",
+          "summary": "Surveillance continue, sauvegardes automatisées, mises à jour et rapport de santé périodique (PME & associations).",
+          "deliverables": [
+            "Surveillance de disponibilité et alertes",
+            "Sauvegardes vérifiées et mises à jour de sécurité",
+            "Rapport périodique et support dédié"
+          ],
+          "priceFromCents": null,
+          "priceLabel": "Sur devis",
+          "priceUnit": "mois",
+          "serviceInterest": "maintenance",
+          "status": "available",
+          "options": []
+        }
+      ]
+    },
+    {
+      "slug": "poles-specialises",
+      "pole": "Intelligence · Growth · Commerce · Repair · Academy · Partners",
+      "name": "Pôles spécialisés — IA, Growth, Commerce, Repair, Academy & Partners",
+      "summary": "Interventions ciblées sur cadrage écrit selon la maturité de votre besoin, sans promesse exagérée.",
+      "services": [
+        {
+          "slug": "automatisation-ia",
+          "name": "Intelligence — Automatisations & IA maîtrisée",
+          "summary": "Workflows documentaires, veille structurée et assistants métier sous contrôle humain et conformité RGPD.",
+          "deliverables": [
+            "Cartographie des tâches répétitives",
+            "Automatisations supervisées et traçables",
+            "Garde-fous confidentialité et plafonds d'usage"
+          ],
+          "priceFromCents": null,
+          "priceUnit": "forfait",
+          "serviceInterest": "api-b2b",
+          "status": "available",
+          "options": []
+        },
+        {
+          "slug": "growth-seo-geo",
+          "name": "Growth — Visibilité locale, SEO & GEO",
+          "summary": "Optimisation technique pour moteurs de recherche et moteurs IA, fiches locales et parcours de conversion.",
+          "deliverables": [
+            "Audit sémantique, données structurées & llms.txt",
+            "Optimisation fiche Google & parcours local",
+            "Suivi de conversion sans cookie intrusif"
+          ],
+          "priceFromCents": null,
+          "priceUnit": "forfait",
+          "serviceInterest": "avis-google",
+          "status": "available",
+          "options": []
+        },
+        {
+          "slug": "commerce-commande",
+          "name": "Commerce — Boutique, carte QR & parcours commande",
+          "summary": "E-commerce Stripe, click & collect, menus QR multilingues et interfaces d'exploitation commerce/restauration.",
+          "deliverables": [
+            "Catalogue, variantes et paiement sécurisé",
+            "Parcours commande mobile ultra-rapide",
+            "Interface de gestion côté établissement"
+          ],
+          "priceFromCents": null,
+          "priceUnit": "forfait",
+          "serviceInterest": "whatsapp-sales",
+          "status": "available",
+          "options": []
+        },
+        {
+          "slug": "repair-it-support",
+          "name": "Repair — Diagnostic matériel & remise en état",
+          "summary": "Diagnostic postes, optimisation, sauvegarde préventive et remise en état sur demande (Grand Est).",
+          "deliverables": [
+            "Diagnostic matériel et système clair",
+            "Sauvegarde de données avant intervention",
+            "Devis écrit avant toute réparation"
+          ],
+          "priceFromCents": null,
+          "priceUnit": "forfait",
+          "serviceInterest": "autre",
+          "status": "on-study",
+          "options": []
+        },
+        {
+          "slug": "academy-formation",
+          "name": "Academy — Ateliers & prise en main outils / IA",
+          "summary": "Sessions pratiques pour équipes, associations et dirigeants : prise en main des outils livrés et bonnes pratiques IA.",
+          "deliverables": [
+            "Programme adapté au niveau de l'équipe",
+            "Support écrit et fiches réflexes réutilisables",
+            "Session en présentiel (Grand Est/Lux) ou visio"
+          ],
+          "priceFromCents": null,
+          "priceUnit": "forfait",
+          "serviceInterest": "autre",
+          "status": "on-study",
+          "options": []
+        },
+        {
+          "slug": "partners-accompagnement",
+          "name": "Partners — Espace partenaire & collaboration structurée",
+          "summary": "Dispositifs dédiés et cloisonnés pour partenaires commerciaux ou techniques, sur convention écrite.",
+          "deliverables": [
+            "Cloisonnement strict des données et accès",
+            "Gouvernance contractuelle et suivi agrégé",
+            "Interlocuteur unique dédié"
+          ],
+          "priceFromCents": null,
+          "priceUnit": "forfait",
+          "serviceInterest": "autre",
+          "status": "partner",
+          "options": []
+        }
       ]
     }
   ]
