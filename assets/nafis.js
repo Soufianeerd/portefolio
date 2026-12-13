@@ -5,7 +5,7 @@
   "use strict";
 
   var doc = document.documentElement;
-  var API = String(window.BUSINESS_OS_URL || "https://app.serguides.fr").replace(/\/+$/, "");
+  var API = typeof window.BUSINESS_OS_URL === "string" ? window.BUSINESS_OS_URL.trim().replace(/\/+$/, "") : "";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches || doc.dataset.motion === "off";
 
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -39,16 +39,19 @@
   var menuBtn = $(".menu-btn");
   var nav = $("#nav");
   if (menuBtn && nav) {
-    menuBtn.addEventListener("click", function () {
-      var open = nav.getAttribute("data-open") !== "true";
+    var setMenuOpen = function (open) {
       nav.setAttribute("data-open", String(open));
       menuBtn.setAttribute("aria-expanded", String(open));
+      if (header) header.setAttribute("data-menu-open", String(open));
+    };
+    menuBtn.addEventListener("click", function () {
+      var open = nav.getAttribute("data-open") !== "true";
+      setMenuOpen(open);
       if (open) { var first = $("a", nav); if (first) first.focus(); }
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && nav.getAttribute("data-open") === "true") {
-        nav.setAttribute("data-open", "false");
-        menuBtn.setAttribute("aria-expanded", "false");
+        setMenuOpen(false);
         menuBtn.focus();
       }
     });
@@ -250,12 +253,17 @@
   var catalogueP = null;
   function loadCatalogue() {
     if (catalogueP) return catalogueP;
+    var loadLocal = function () {
+      return fetch("data/catalogue.json").then(function (r) { return r.json(); }).then(function (c) { c.live = false; return c; });
+    };
+    if (!API) {
+      catalogueP = loadLocal();
+      return catalogueP;
+    }
     catalogueP = timeout(fetch(API + "/api/public/catalogue", { headers: { Accept: "application/json" } }).then(function (r) {
       if (!r.ok) throw new Error("catalogue " + r.status);
       return r.json();
-    }), 4000).then(function (c) { c.live = true; return c; }).catch(function () {
-      return fetch("data/catalogue.json").then(function (r) { return r.json(); }).then(function (c) { c.live = false; return c; });
-    });
+    }), 4000).then(function (c) { c.live = true; return c; }).catch(loadLocal);
     return catalogueP;
   }
   function priceText(s) {
@@ -380,17 +388,42 @@
       btn.disabled = true;
       status.dataset.kind = "";
       status.textContent = "Envoi en cours…";
-      timeout(fetch(API + "/api/public/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      }), 10000).then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (j) {
-          if (!res.ok) throw new Error(j.error || "Envoi impossible");
-          status.dataset.kind = "ok";
-          status.textContent = "Merci, votre demande est bien arrivée. Réponse sous un jour ouvré.";
-          form.reset();
+      var submitPromise;
+      if (API) {
+        submitPromise = timeout(fetch(API + "/api/public/leads", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(payload),
+        }), 10000).then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (j) {
+            if (!res.ok || !j || j.ok !== true || j.error) {
+              throw new Error((j && j.error) || "La réception de votre demande n’a pas été confirmée");
+            }
+            return j;
+          });
         });
+      } else {
+        var formName = form.getAttribute("name") || "contact";
+        var encoded = new URLSearchParams();
+        encoded.append("form-name", formName);
+        Object.keys(payload).forEach(function (k) {
+          if (payload[k] !== undefined && payload[k] !== null && typeof payload[k] !== "object") {
+            encoded.append(k, String(payload[k]));
+          }
+        });
+        submitPromise = timeout(fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: encoded.toString(),
+        }), 10000).then(function (res) {
+          if (!res.ok) throw new Error("La réception de votre demande n’a pas été confirmée");
+          return { ok: true, fallback: "netlify" };
+        });
+      }
+      submitPromise.then(function () {
+        status.dataset.kind = "ok";
+        status.textContent = "Merci, votre demande est bien arrivée. Réponse sous un jour ouvré.";
+        form.reset();
       }).catch(function (err) {
         status.dataset.kind = "error";
         status.textContent = (err && err.message && err.message !== "timeout" ? err.message + ". " : "") + "Vous pouvez aussi écrire à soufiane.erd@gmail.com.";
