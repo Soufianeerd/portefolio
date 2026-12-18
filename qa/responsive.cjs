@@ -36,12 +36,21 @@ const sizes=[{width:1440,height:900},{width:768,height:1024},{width:390,height:8
  await page.getByRole('button',{name:'Supprimer cet exemple'}).last().click();
  assert(await page.getByRole('heading',{name:'Recette fictive'}).count()===0);
  }else{
+ if(await page.locator('.project-card').count()){
+ assert(await page.locator('.project-card').count()>=6);
+ await page.locator('[data-profile-tab="pme"]').click();
+ assert(await page.locator('[data-profile-panel="pme"]').isVisible());
+ const current=await page.locator('html').getAttribute('data-theme');
+ await page.locator('[data-theme-toggle]').click();
+ assert.notEqual(await page.locator('html').getAttribute('data-theme'),current);
+ }else{
  assert(await page.locator('.project').count()>=18);
  await page.locator('[data-modal="iapsal"]').click();
  await page.locator('#modal-iapsal.open').waitFor();
  await page.locator('#iapsal-demo-frame').waitFor({state:'visible'});
  await page.locator('#modal-iapsal [data-close]').click();
  assert(await page.locator('#modal-iapsal.open').count()===0);
+ }
  }
  await page.screenshot({path:'qa-results/'+engine.name()+'-'+viewport.width+'-'+(path.split('/')[1]||'portfolio')+'.png',fullPage:true});
  results.push({engine:engine.name(),viewport,path,status:'PASS'});

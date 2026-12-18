@@ -2,6 +2,8 @@ name: Portfolio browser QA
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main, feat/nafis-site]
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,12 +16,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node --test qa/deploy-config.test.cjs
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: python3 -m http.server 8080 > /tmp/portfolio-http.log 2>&1 & 
       - run: curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8080/ -o /dev/null
       - name: Responsive and interactive tests
         run: node qa/responsive.cjs
+      - name: Lead routing and client access (synthetic network)
+        run: node qa/launch.cjs
       - name: External links and public mobile screenshots
         if: always()
         run: node qa/external.cjs
