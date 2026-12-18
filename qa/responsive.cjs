@@ -17,8 +17,8 @@ const sizes=[{width:1440,height:900},{width:768,height:1024},{width:390,height:8
  const response=await page.goto(new URL(path,BASE).href,{waitUntil:'domcontentloaded'});
  assert(response&&response.ok(),'HTTP '+response?.status());
  await page.locator('h1').first().waitFor({state:'visible'});
- const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
- assert(!overflow,'horizontal overflow');
+ const overflow=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body *')].map(e=>({label:e.tagName+'.'+(typeof e.className==='string'?e.className:'svg'),rect:e.getBoundingClientRect()})).filter(x=>x.rect.width>0&&x.rect.right>innerWidth+2).sort((a,b)=>b.rect.right-a.rect.right).slice(0,8).map(x=>[x.label,Math.round(x.rect.right)])}));
+ assert(overflow.scroll<=overflow.width+2,'horizontal overflow: '+JSON.stringify(overflow));
  if(path.includes('monservice')){
  await page.getByRole('button',{name:'Paramédical',exact:true}).click();
  await page.getByRole('button',{name:'Patients fictifs',exact:true}).click();
