@@ -98,16 +98,35 @@
           "options": []
         },
         {
-          "slug": "maintenance-surveillance",
-          "name": "Maintenance, sauvegardes & suivi mensuel",
-          "summary": "Surveillance continue, sauvegardes automatisées, mises à jour et rapport de santé périodique (PME & associations).",
+          "slug": "maintenance-associations",
+          "name": "Maintenance associations",
+          "summary": "Pour les associations : diagnostic initial gratuit, surveillance automatisée, maintenance, sauvegardes selon les accès, actualisation des contenus, visibilité locale et rapport mensuel. Jusqu'à 2 h d'intervention manuelle par mois.",
           "deliverables": [
-            "Surveillance de disponibilité et alertes",
-            "Sauvegardes vérifiées et mises à jour de sécurité",
-            "Rapport périodique et support dédié"
+            "Diagnostic initial gratuit",
+            "Surveillance et alertes",
+            "Sauvegardes selon les accès fournis",
+            "Actualisation des contenus (2 h/mois max)",
+            "Rapport mensuel"
           ],
-          "priceFromCents": null,
-          "priceLabel": "Sur devis",
+          "priceFromCents": 9000,
+          "priceLabel": "90 €",
+          "priceUnit": "mois",
+          "serviceInterest": "maintenance",
+          "status": "available",
+          "options": []
+        },
+        {
+          "slug": "maintenance-pme",
+          "name": "Maintenance PME",
+          "summary": "Pour les petites entreprises et commerces : surveillance, mises à jour, sauvegardes, corrections mineures et rapport mensuel. Refontes, hébergement, publicité et développements importants hors forfait.",
+          "deliverables": [
+            "Surveillance et alertes",
+            "Mises à jour et correctifs mineurs",
+            "Sauvegardes selon les accès fournis",
+            "Rapport mensuel"
+          ],
+          "priceFromCents": 8900,
+          "priceLabel": "89 €",
           "priceUnit": "mois",
           "serviceInterest": "maintenance",
           "status": "available",
