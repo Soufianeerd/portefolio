@@ -1,13 +1,13 @@
 (function () {
   "use strict";
 
-  var DEFAULT_BUSINESS_OS_URL = "https://app.serguides.fr";
+  var DEFAULT_BUSINESS_OS_URL = "";
   var SITE_KEY = "portfolio";
 
   function getBaseUrl() {
-    var raw =
-      (typeof window.BUSINESS_OS_URL === "string" && window.BUSINESS_OS_URL.trim()) ||
-      DEFAULT_BUSINESS_OS_URL;
+    var raw = typeof window.BUSINESS_OS_URL === "string"
+      ? window.BUSINESS_OS_URL.trim()
+      : DEFAULT_BUSINESS_OS_URL;
     return raw.replace(/\/+$/, "");
   }
 
@@ -22,6 +22,7 @@
 
   function sendTrack(eventType, extra) {
     var baseUrl = getBaseUrl();
+    if (!baseUrl) return;
     var utm = getUtmParams();
     var payload = {
       site_key: SITE_KEY,
@@ -71,14 +72,8 @@
     el.textContent = text;
   }
 
-  /**
-   * Filet de sécurité : si le back-office est injoignable (réseau, 5xx), la demande est
-   * enregistrée dans Netlify Forms pour ne jamais être perdue.
-   */
+  /** Le site statique utilise Netlify Forms tant qu'aucune API n'est configurée. */
   function submitToNetlifyForms(payload) {
-    if (window.location.hostname !== "soufianeerd.netlify.app") {
-      return Promise.reject(new Error("Le service de contact est temporairement indisponible sur cette version du site."));
-    }
     var body = new URLSearchParams();
     body.append("form-name", "contact");
     Object.keys(payload).forEach(function (key) {
@@ -89,7 +84,7 @@
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: body.toString()
     }).then(function (response) {
-      if (!response.ok) throw new Error("Envoi de secours impossible.");
+      if (!response.ok) throw new Error("La réception de votre demande n’a pas été confirmée.");
       return { ok: true, fallback: true };
     });
   }
@@ -144,44 +139,36 @@
         website_hp: websiteHp
       };
 
-      fetch(getBaseUrl() + "/api/public/leads", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json"
-        },
-        body: JSON.stringify(payload)
-      })
-        .catch(function () {
-          return null; // réseau / DNS / CORS : back-office injoignable
-        })
-        .then(function (response) {
-          if (!response) {
-            return submitToNetlifyForms(payload);
-          }
-          if (response.status >= 500) {
-            return submitToNetlifyForms(payload);
-          }
-          if (!response.ok) {
-            return response
-              .json()
-              .catch(function () {
-                return {};
-              })
-              .then(function (errBody) {
-                var detail =
-                  (errBody && (errBody.error || errBody.message)) ||
-                  "Impossible d'enregistrer votre demande pour le moment.";
-                throw new Error(detail);
-              });
-          }
-          return response.json().then(function (result) {
-            if (!result || result.ok === false || result.success === false || result.error) throw new Error("La réception de votre demande n’a pas été confirmée.");
-            return result;
-          }).catch(function (err) {
-            throw new Error("La réception de votre demande n’a pas été confirmée.");
-          });
-        })
+      var baseUrl = getBaseUrl();
+      var submission = baseUrl
+        ? fetch(baseUrl + "/api/public/leads", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json"
+            },
+            body: JSON.stringify(payload)
+          }).then(function (response) {
+            if (!response.ok) {
+              return response
+                .json()
+                .catch(function () {
+                  return {};
+                })
+                .then(function (errBody) {
+                  var detail =
+                    (errBody && (errBody.error || errBody.message)) ||
+                    "Impossible d'enregistrer votre demande pour le moment.";
+                  throw new Error(detail);
+                });
+            }
+            return response.json().then(function (result) {
+              if (!result || result.ok !== true || result.error) throw new Error("La réception de votre demande n’a pas été confirmée.");
+              return result;
+            });
+          })
+        : submitToNetlifyForms(payload);
+      submission
         .then(function () {
           setFeedback(
             feedbackEl,
@@ -194,7 +181,7 @@
           setFeedback(
             feedbackEl,
             "error",
-            (err && err.message ? err.message + " " : "") +
+            (err && err.message ? err.message + " " : "La réception de votre demande n’a pas été confirmée. ") +
               "Vous pouvez aussi m'écrire à soufiane.erd@gmail.com ou m'appeler au 07 66 16 80 39."
           );
         })
