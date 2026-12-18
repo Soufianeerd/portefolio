@@ -52,7 +52,7 @@ const API = "https://admin.example.test";
         await page.locator('.status-msg[data-kind="error"]').waitFor();
         assert.equal(apiCalls, 2);
         assert.equal(netlifyCalls, 0, "Never retry a failed API submission via Netlify");
-        assert.equal(await page.locator("[data-client-space]").first().getAttribute("href"), API + "/espace/connexion");
+        assert.equal(await page.locator("[data-client-space]").first().getAttribute("href"), "contact.html");
         await page.unroute("**/config.js");
         await page.route("**/config.js", route => route.fulfill({
           contentType: "application/javascript", body: 'window.BUSINESS_OS_URL = "";'

@@ -163,10 +163,6 @@
   /* ============================ Espace Client ============================ */
   var clientModal = $("#client-space-modal");
   $all("[data-client-space]").forEach(function (trigger) {
-    if (API) {
-      trigger.setAttribute("href", API + "/espace/connexion");
-      return;
-    }
     trigger.addEventListener("click", function (e) {
       if (!clientModal) return;
       e.preventDefault();
