@@ -9,6 +9,7 @@ from __future__ import annotations
 import html
 import json
 from pathlib import Path
+from editorial_home import editorialize_home
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE_URL = "https://soufianeerd.netlify.app"
@@ -557,7 +558,7 @@ def build() -> None:
         "index.html",
         f"{BRAND_SHORT} — Entreprise technologique : Digital, IT, IA, Commerce & 8 pôles",
         "Entreprise technologique dans le Grand Est et au Luxembourg : sites web, outils métier, e-commerce, sécurité RGPD, automatisations et IA maîtrisée.",
-        index_body,
+        editorialize_home(index_body),
         "index.html",
         include_lw=True,
     )
