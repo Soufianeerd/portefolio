@@ -17,8 +17,8 @@ const sizes=[{width:1440,height:900},{width:768,height:1024},{width:390,height:8
  const response=await page.goto(new URL(path,BASE).href,{waitUntil:'domcontentloaded'});
  assert(response&&response.ok(),'HTTP '+response?.status());
  await page.locator('h1').first().waitFor({state:'visible'});
- const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
- assert(!overflow,'horizontal overflow');
+ const overflow=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body *')].map(e=>({label:e.tagName+'.'+(typeof e.className==='string'?e.className:'svg'),rect:e.getBoundingClientRect()})).filter(x=>x.rect.width>0&&x.rect.right>innerWidth+2).sort((a,b)=>b.rect.right-a.rect.right).slice(0,8).map(x=>[x.label,Math.round(x.rect.right)])}));
+ assert(overflow.scroll<=overflow.width+2,'horizontal overflow: '+JSON.stringify(overflow));
  if(path.includes('monservice')){
  await page.getByRole('button',{name:'Paramédical',exact:true}).click();
  await page.getByRole('button',{name:'Patients fictifs',exact:true}).click();
@@ -36,12 +36,21 @@ const sizes=[{width:1440,height:900},{width:768,height:1024},{width:390,height:8
  await page.getByRole('button',{name:'Supprimer cet exemple'}).last().click();
  assert(await page.getByRole('heading',{name:'Recette fictive'}).count()===0);
  }else{
+ if(await page.locator('.project-card').count()){
+ assert(await page.locator('.project-card').count()>=6);
+ await page.locator('[data-profile-tab="pme"]').click();
+ assert(await page.locator('[data-profile-panel="pme"]').isVisible());
+ const current=await page.locator('html').getAttribute('data-theme');
+ await page.locator('[data-theme-toggle]').click();
+ assert.notEqual(await page.locator('html').getAttribute('data-theme'),current);
+ }else{
  assert(await page.locator('.project').count()>=18);
  await page.locator('[data-modal="iapsal"]').click();
  await page.locator('#modal-iapsal.open').waitFor();
  await page.locator('#iapsal-demo-frame').waitFor({state:'visible'});
  await page.locator('#modal-iapsal [data-close]').click();
  assert(await page.locator('#modal-iapsal.open').count()===0);
+ }
  }
  await page.screenshot({path:'qa-results/'+engine.name()+'-'+viewport.width+'-'+(path.split('/')[1]||'portfolio')+'.png',fullPage:true});
  results.push({engine:engine.name(),viewport,path,status:'PASS'});

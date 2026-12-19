@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="fr" data-theme="dark" data-direction="obsidian">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Réalisations — SER Studio</title>
+  <meta name="description" content="Projets réalisés : Maddak OS, La Gazella, Tanti Gusti II, MonService, MyEvent&#x27;s, iApsal Flutter, Château de Saulxures, Gesall Workshop et plus.">
+  <link rel="canonical" href="https://soufianeerd.netlify.app/realisations.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Réalisations — SER Studio">
+  <meta property="og:description" content="Projets réalisés : Maddak OS, La Gazella, Tanti Gusti II, MonService, MyEvent&#x27;s, iApsal Flutter, Château de Saulxures, Gesall Workshop et plus.">
+  <meta property="og:url" content="https://soufianeerd.netlify.app/realisations.html">
+  <meta property="og:image" content="https://soufianeerd.netlify.app/showreel-poster.webp">
+  <meta name="theme-color" content="#05070c">
+  <link rel="preload" href="assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="logo-sr.png">
+  <script>
+(function(){var d=document.documentElement;d.classList.add("js");var g=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
+var q=new URLSearchParams(location.search);var t=q.get("theme")||g("site-theme")||"dark";
+d.dataset.theme=t==="system"?(matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"):(t==="light"?"light":"dark");
+d.dataset.direction=q.get("direction")||g("site-direction")||"obsidian";
+if(g("site-motion")==="off")d.dataset.motion="off";})();
+</script>
+  <link rel="stylesheet" href="assets/site-v2.css">
+  <script src="config.js"></script>
+  <script src="assets/site-v2.js" defer></script>
+  <script src="business-os.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="index.html" aria-label="SER Studio — Accueil">
+        <span class="brand-mark"><img src="logo-sr.png" alt="" width="22" height="22"></span>
+        <span class="brand-text"><b>SER Studio</b><small>Ingénierie · Systèmes · IA</small></span>
+      </a>
+
+      <nav id="nav" class="nav-links" aria-label="Navigation principale">
+          <a href="index.html">Accueil</a>
+          <a href="prestations.html">Prestations</a>
+          <a href="realisations.html" aria-current="page">Réalisations</a>
+          <a href="devis.html">Simulateur</a>
+          <a href="agence.html">Entreprise</a>
+          <a href="contact.html">Contact</a>
+        <div class="mobile-only">
+          <a class="btn secondary" href="contact.html" data-client-space>Suivi client</a>
+          <a class="btn primary" href="devis.html">Démarrer un projet →</a>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Changer de thème">
+          <span data-theme-ico aria-hidden="true">☀</span>
+        </button>
+        <a class="btn secondary sm hide-mobile" href="contact.html" data-client-space>Suivi client</a>
+        <a class="btn primary sm hide-mobile" href="devis.html">Estimer un projet</a>
+        <button class="icon-btn menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Ouvrir le menu">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="section" aria-labelledby="titre">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Portfolio vérifiable</p>
+            <h1 id="titre">Des réalisations concrètes, ouvrables et documentées.</h1>
+          </div>
+          <p>Sites publiés en production, applications métier, démonstrations interactives sur données fictives et architectures e-commerce.</p>
+        </div>
+
+        <figure class="reel reveal">
+          <video controls preload="none" poster="showreel-poster.webp" playsinline>
+            <source src="showreel-soufiane.mp4" type="video/mp4">
+            Votre navigateur ne prend pas en charge la lecture vidéo.
+          </video>
+        </figure>
+
+        <div class="filter-row" role="group" aria-label="Filtrer les réalisations">
+          <button class="chip" type="button" data-proj-filter="all" aria-pressed="true">Tout (12)</button>
+          <button class="chip" type="button" data-proj-filter="outil" aria-pressed="false">Outils métier &amp; SaaS</button>
+          <button class="chip" type="button" data-proj-filter="commerce" aria-pressed="false">Commerce &amp; Restauration</button>
+          <button class="chip" type="button" data-proj-filter="site" aria-pressed="false">Sites &amp; parcours</button>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card reveal" data-kind="outil" data-pole="commerce">
+            <div class="project-media"><img src="assets/captures/maddak.webp" alt="Capture réelle du site public Maddak Restaurant à Nancy" width="960" height="600" loading="lazy" decoding="async"></div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-sector">Restauration · Exploitation</span>
+                <span class="status-pill" data-s="live">En ligne + OS</span>
+              </div>
+              <h3>Maddak OS &amp; Restaurant</h3>
+              <p>Site vitrine restaurant, menu QR multilingue et écosystème Maddak OS : gestion de salle, réservations, commandes temps réel et écran cuisine (KDS).</p>
+              <ul class="project-highlights"><li>Site public &amp; menu QR multilingue</li><li>Gestion tables, zones &amp; commandes</li><li>Architecture multi-app Hono / TypeScript</li></ul>
+              <div class="project-actions">
+                <a href="https://restaurantmaddak.netlify.app/" target="_blank" rel="noopener noreferrer">Ouvrir le projet ↗</a> <a href="https://qrcodemaddak.netlify.app/" target="_blank" rel="noopener noreferrer">Menu QR ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card reveal" data-kind="commerce" data-pole="commerce">
+            <div class="project-media"><div class="project-spec-cover">
+              <span class="mono">E-commerce · Next.js + Stripe + Neon</span>
+              <strong style="font-size:22px;letter-spacing:-0.03em">La Gazella</strong>
+              <div class="arch-diagram">
+                <div class="arch-node">Catalogue<br>Neon PG</div>
+                <div class="arch-node">Stripe<br>Webhooks</div>
+                <div class="arch-node">Portail<br>Clients</div>
+              </div>
+            </div></div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-sector">E-commerce · Joaillerie</span>
+                <span class="status-pill" data-s="private">Architecture e-commerce</span>
+              </div>
+              <h3>La Gazella</h3>
+              <p>Boutique en ligne sur mesure : catalogue variantes, comptes clients, Stripe Checkout, webhooks signés idempotents, gestion stock et back-office administrateur.</p>
+              <ul class="project-highlights"><li>Next.js 16 · React 19 · PostgreSQL Neon</li><li>Paiement Stripe &amp; commandes transactionnelles</li><li>Visuels produits protégés (droits client respectés)</li></ul>
+              <div class="project-actions">
+                <a href="contact.html?sujet=commerce">Discuter de ce type de projet →</a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card reveal" data-kind="site" data-pole="commerce">
+            <div class="project-media"><img src="assets/captures/tantigusti.webp" alt="Capture réelle du site Tanti Gusti II à Nancy" width="960" height="600" loading="lazy" decoding="async"></div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-sector">Restauration · Commande</span>
+                <span class="status-pill" data-s="live">En ligne</span>
+              </div>
+              <h3>Tanti Gusti II</h3>
+              <p>Site vitrine, carte interactive, panier de commande et interface de gestion temps réel côté établissement à Nancy.</p>
+              <ul class="project-highlights"><li>Carte interactive &amp; panier persistant</li><li>Ouverture/fermeture dynamique</li><li>Interface admin établissement</li></ul>
+              <div class="project-actions">
+                <a href="https://tantigusti2.fr/" target="_blank" rel="noopener noreferrer">Ouvrir le projet ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card reveal" data-kind="outil" data-pole="digital">
+            <div class="project-media"><img src="assets/captures/monservice.webp" alt="Capture réelle de la démonstration interactive MonService" width="960" height="600" loading="lazy" decoding="async"></div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-sector">SaaS B2B · Multi-métiers</span>
+                <span class="status-pill" data-s="dev">Démo interactive</span>
+              </div>
+              <h3>MonService</h3>
+              <p>Logiciel de gestion adaptable par métier (paramédical, BTP/terrain, tertiaire) : dossiers, agenda, devis, facturation séquentielle et isolation RLS.</p>
+              <ul class="project-highlights"><li>3 espaces métier démontrables</li><li>Devis, factures &amp; suivi client unifiés</li><li>Données fictives en démonstration</li></ul>
+              <div class="project-actions">
+                <a href="demos/monservice/index.html">Ouvrir la démo →</a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card reveal" data-kind="outil" data-pole="digital">
+            <div class="project-media"><img src="assets/captures/myevents.webp" alt="Capture réelle de la démonstration interactive MyEvent&#x27;s" width="960" height="600" loading="lazy" decoding="async"></div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-sector">Événementiel · Invitations</span>
+                <span class="status-pill" data-s="dev">Démo interactive</span>
+              </div>
+              <h3>MyEvent&#x27;s</h3>
+              <p>Plateforme d&#x27;invitations digitales, suivi RSVP, gestion d&#x27;invités et collecte collaborative de souvenirs (audio, photo, galerie QR).</p>
+              <ul class="project-highlights"><li>Studio d&#x27;invitation &amp; programme</li><li>Suivi RSVP et accompagnants</li><li>Modules livre d&#x27;or audio &amp; galerie QR</li></ul>
+              <div class="project-actions">
+                <a href="demos/myevents/index.html">Ouvrir la démo →</a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card reveal" data-kind="outil" data-pole="intelligence">
+            <div class="project-media"><img src="assets/captures/iapsal.webp" alt="Capture réelle de l&#x27;application Flutter iApsal" width="960" height="600" loading="lazy" decoding="async"></div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-sector">Paie Luxembourg · Mobile</span>
+                <span class="status-pill" data-s="live">Démo web Flutter</span>
+              </div>
+              <h3>iApsal Flutter</h3>
+              <p>Simulateur multi-plateforme de calcul de paie luxembourgeoise : brut ↔ net, classes d&#x27;impôt, cotisations, coût employeur et récapitulatif.</p>
+              <ul class="project-highlights"><li>Moteur de calcul pur Dart / Flutter</li><li>Barèmes réglementaires datés</li><li>Interface mobile &amp; web réactive</li></ul>
+              <div class="project-actions">
+                <a href="https://soufianeerd.github.io/iApsalFlutter/" target="_blank" rel="noopener noreferrer">Ouvrir le projet ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card reveal" data-kind="site" data-pole="digital">
+            <div class="project-media"><img src="assets/captures/chateau-saulxures.webp" alt="Capture réelle du site Château de Saulxures" width="960" height="600" loading="lazy" decoding="async"></div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-sector">Lieu événementiel</span>
+                <span class="status-pill" data-s="live">En ligne</span>
+              </div>
+              <h3>Château de Saulxures</h3>
+              <p>Refonte multipage haut de gamme pour un domaine événementiel : mariages, réceptions d&#x27;entreprise, galerie et demandes qualifiées.</p>
+              <ul class="project-highlights"><li>Direction éditoriale soignée</li><li>Parcours privatisation &amp; mariages</li><li>Optimisation mobile &amp; SEO</li></ul>
+              <div class="project-actions">
+                <a href="https://chateau-de-saulxures.netlify.app/" target="_blank" rel="noopener noreferrer">Ouvrir le projet ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card reveal" data-kind="outil" data-pole="academy">
+            <div class="project-media"><img src="assets/captures/gesall-workshop.webp" alt="Capture réelle du portail Gesall Workshop" width="960" height="600" loading="lazy" decoding="async"></div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-sector">Logiciel métier · Formation</span>
+                <span class="status-pill" data-s="live">En ligne</span>
+              </div>
+              <h3>Gesall Workshop</h3>
+              <p>Portail interactif de découverte produit et formation : modules structurés, diagnostic guidé et parcours pédagogiques.</p>
+              <ul class="project-highlights"><li>Parcours découverte &amp; diagnostic</li><li>Architecture pédagogique modulaire</li><li>Déploiement web rapide</li></ul>
+              <div class="project-actions">
+                <a href="https://gesallworkshop.netlify.app/" target="_blank" rel="noopener noreferrer">Ouvrir le projet ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card reveal" data-kind="site" data-pole="commerce">
+            <div class="project-media"><img src="assets/captures/sfpauto.webp" alt="Capture réelle du site SFPAuto" width="960" height="600" loading="lazy" decoding="async"></div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-sector">Automobile · Devis</span>
+                <span class="status-pill" data-s="live">En ligne</span>
+              </div>
+              <h3>SFPAuto</h3>
+              <p>Parcours de devis automobile structuré : recherche personnalisée, vente, convoyage et pièces avec estimation guidée.</p>
+              <ul class="project-highlights"><li>Parcours multi-services automobile</li><li>Capture qualifiée des demandes</li><li>Navigation claire sur mobile</li></ul>
+              <div class="project-actions">
+                <a href="https://sfpauto.netlify.app/" target="_blank" rel="noopener noreferrer">Ouvrir le projet ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card reveal" data-kind="site" data-pole="digital">
+            <div class="project-media"><img src="assets/captures/drelomri.webp" alt="Capture réelle du site Cabinet Dr El Omri" width="960" height="600" loading="lazy" decoding="async"></div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-sector">Santé · Cabinet</span>
+                <span class="status-pill" data-s="live">En ligne</span>
+              </div>
+              <h3>Cabinet Dr El Omri</h3>
+              <p>Site de présentation médicale orienté clarté patient : spécialités, informations pratiques et parcours de prise de contact dédiés.</p>
+              <ul class="project-highlights"><li>Information patient structurée</li><li>Accessibilité &amp; lecture fluide</li><li>Formulaire orienté par motif</li></ul>
+              <div class="project-actions">
+                <a href="https://drelomri.netlify.app/" target="_blank" rel="noopener noreferrer">Ouvrir le projet ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card reveal" data-kind="site" data-pole="growth">
+            <div class="project-media"><img src="assets/captures/garage2a.webp" alt="Capture réelle du site Garage 2A" width="960" height="600" loading="lazy" decoding="async"></div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-sector">Automobile · Local</span>
+                <span class="status-pill" data-s="live">En ligne</span>
+              </div>
+              <h3>Garage 2A</h3>
+              <p>Présence locale et conversion atelier : prestations mécaniques, prise de contact rapide et demandes de devis.</p>
+              <ul class="project-highlights"><li>Visibilité locale optimisée</li><li>Demande de devis atelier</li><li>Chargement rapide</li></ul>
+              <div class="project-actions">
+                <a href="https://garage2a.netlify.app/" target="_blank" rel="noopener noreferrer">Ouvrir le projet ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card reveal" data-kind="site" data-pole="digital">
+            <div class="project-media"><img src="assets/captures/tomsax.webp" alt="Capture réelle du site Tom Sax" width="960" height="600" loading="lazy" decoding="async"></div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-sector">Événementiel · Artiste</span>
+                <span class="status-pill" data-s="live">En ligne</span>
+              </div>
+              <h3>Tom Sax</h3>
+              <p>Site vitrine d&#x27;artiste musicien : univers visuel immersif, répertoire, prestations événements et réservation directe.</p>
+              <ul class="project-highlights"><li>Identité visuelle expressive</li><li>Présentation des formats</li><li>Contact booking direct</li></ul>
+              <div class="project-actions">
+                <a href="https://tomsax.netlify.app/" target="_blank" rel="noopener noreferrer">Ouvrir le projet ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html" style="margin-bottom:14px">
+            <span class="brand-mark"><img src="logo-sr.png" alt="" width="22" height="22"></span>
+            <span class="brand-text"><b>SER Studio</b><small>Ingénierie · Systèmes · IA</small></span>
+          </a>
+          <p class="note" style="font-size:14px;max-width:40ch">Entreprise technologique structurée en 8 pôles : sites, applications métier, commerce, sécurité, IA maîtrisée et accompagnement. Metz · Nancy · Luxembourg et à distance.</p>
+        </div>
+        <div>
+          <h2>Navigation</h2>
+          <ul>
+            <li><a href="index.html#poles">Les 8 pôles</a></li>
+            <li><a href="prestations.html">Prestations &amp; tarifs</a></li>
+            <li><a href="realisations.html">Réalisations</a></li>
+            <li><a href="devis.html">Simulateur de devis</a></li>
+            <li><a href="previews/directions.html">Directions graphiques</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact &amp; Accès</h2>
+          <ul>
+            <li><a href="contact.html">Formulaire de contact</a></li>
+            <li><a href="mailto:soufiane.erd@gmail.com">soufiane.erd@gmail.com</a></li>
+            <li><a href="tel:+33766168039">07 66 16 80 39</a></li>
+            <li><a href="contact.html" data-client-space>Suivi de projet</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Légal &amp; Confiance</h2>
+          <ul>
+            <li><a href="mentions-legales.html">Mentions légales</a></li>
+            <li><a href="confidentialite.html">Confidentialité</a></li>
+            <li><a href="cookies.html">Cookies (zéro traceur pub)</a></li>
+            <li><a href="cgv-cgu.html">CGV / CGU</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="legal-row">
+        <span>© <span data-year>2026</span> Soufiane El Rhadi — Entreprise technologique indépendante</span>
+        <div class="prefs">
+          <label class="sr-only" for="pref-theme">Thème</label>
+          <select id="pref-theme" aria-label="Thème visuel">
+            <option value="dark">Sombre</option>
+            <option value="light">Clair</option>
+            <option value="system">Système</option>
+          </select>
+          <label class="sr-only" for="pref-direction">Direction artistique</label>
+          <select id="pref-direction" aria-label="Direction artistique">
+            <option value="obsidian">Obsidian Precision</option>
+            <option value="daylight">Daylight Editorial</option>
+            <option value="swiss">Sovereign Swiss</option>
+          </select>
+          <button id="pref-motion" class="chip" type="button" aria-pressed="false">Réduire les animations</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="client-space-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cs-title" hidden>
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow" style="margin-bottom:6px">Suivi de projet</p>
+          <h2 id="cs-title">Suivi de votre projet</h2>
+        </div>
+        <button class="icon-btn" type="button" data-modal-close aria-label="Fermer">✕</button>
+      </div>
+      <p class="note" style="font-size:14.5px;margin-top:0">Pour consulter l’avancement de votre projet, demander un devis ou obtenir vos livrables, contactez-nous via le formulaire.</p>
+      <p class="note" style="font-size:13.5px">Le portail individuel n’est pas encore ouvert. Vos demandes sont traitées par notre équipe ; aucun identifiant administrateur ne vous sera demandé.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px">
+        <a class="btn primary sm" href="contact.html">Demander le suivi</a>
+        <button class="btn secondary sm" type="button" data-modal-close>Fermer</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
