@@ -11,9 +11,11 @@
     var groups = [
       ".hero-inner > :not(h1)",
       ".head > :not(h2)",
-      ".pains > .pain",
-      ".band-inner > :not(h2)",
-      ".svc-mock",
+      ".intro-meta",
+      ".showreel-copy > :not(h2)",
+      ".showreel-preview",
+      ".bridge .city",
+      ".bridge-points > div",
       ".timeline > .tl-step",
       ".tabs",
       ".faq-list > .faq-item",
@@ -271,146 +273,135 @@
   }
 
 
-  /* ---------- 6. Fond de la page d'accueil selon la ville du visiteur ---------- */
+  /* ---------- 6. Ouverture : ville du visiteur (géolocalisation), date, moment, heure, météo, photo ---------- */
   var CITIES = [
-    { slug: "metz", name: "Metz", lat: 49.12, lon: 6.18, tz: "Europe/Paris", credit: "Timothée Gidenne" },
-    { slug: "nancy", name: "Nancy", lat: 48.69, lon: 6.18, tz: "Europe/Paris", credit: "Florian K." },
-    { slug: "luxembourg", name: "Luxembourg", lat: 49.61, lon: 6.13, tz: "Europe/Luxembourg", credit: "Cedric Letsch" },
-    { slug: "paris", name: "Paris", lat: 48.86, lon: 2.35, tz: "Europe/Paris", credit: "Luca Micheli" },
-    { slug: "strasbourg", name: "Strasbourg", lat: 48.58, lon: 7.75, tz: "Europe/Paris", credit: "Vincent Nicolas" },
-    { slug: "lyon", name: "Lyon", lat: 45.76, lon: 4.84, tz: "Europe/Paris", credit: "Valentina Paurevic" },
-    { slug: "marseille", name: "Marseille", lat: 43.30, lon: 5.37, tz: "Europe/Paris", credit: "Elisa Schmidt" },
-    { slug: "lille", name: "Lille", lat: 50.63, lon: 3.06, tz: "Europe/Paris", credit: "Martin Robac" },
-    { slug: "bordeaux", name: "Bordeaux", lat: 44.84, lon: -0.58, tz: "Europe/Paris", credit: "Wojciech Rzepka" },
-    { slug: "toulouse", name: "Toulouse", lat: 43.60, lon: 1.44, tz: "Europe/Paris", credit: "Ilona Bellotto" },
-    { slug: "nantes", name: "Nantes", lat: 47.22, lon: -1.55, tz: "Europe/Paris", credit: "Steven Roussel" },
-    { slug: "nice", name: "Nice", lat: 43.70, lon: 7.27, tz: "Europe/Paris", credit: "Constantin" },
-    { slug: "bruxelles", name: "Bruxelles", lat: 50.85, lon: 4.35, tz: "Europe/Brussels", credit: "Stephanie LeBlanc" }
+    { slug: "metz", name: "Metz", lat: 49.12, lon: 6.18, credit: "Timothée Gidenne / Unsplash" },
+    { slug: "nancy", name: "Nancy", lat: 48.69, lon: 6.18, credit: "Florian K. / Unsplash" },
+    { slug: "luxembourg", name: "Luxembourg", lat: 49.61, lon: 6.13, credit: "Cedric Letsch / Unsplash" },
+    { slug: "paris", name: "Paris", lat: 48.86, lon: 2.35, credit: "Luca Micheli / Unsplash" },
+    { slug: "strasbourg", name: "Strasbourg", lat: 48.58, lon: 7.75, credit: "Vincent Nicolas / Unsplash" },
+    { slug: "lyon", name: "Lyon", lat: 45.76, lon: 4.84, credit: "Valentina Paurevic / Unsplash" },
+    { slug: "marseille", name: "Marseille", lat: 43.30, lon: 5.37, credit: "Elisa Schmidt / Unsplash" },
+    { slug: "lille", name: "Lille", lat: 50.63, lon: 3.06, credit: "Martin Robac / Unsplash" },
+    { slug: "bordeaux", name: "Bordeaux", lat: 44.84, lon: -0.58, credit: "Wojciech Rzepka / Unsplash" },
+    { slug: "toulouse", name: "Toulouse", lat: 43.60, lon: 1.44, credit: "Ilona Bellotto / Unsplash" },
+    { slug: "nantes", name: "Nantes", lat: 47.22, lon: -1.55, credit: "Steven Roussel / Unsplash" },
+    { slug: "nice", name: "Nice", lat: 43.70, lon: 7.27, credit: "Constantin / Unsplash" },
+    { slug: "bruxelles", name: "Bruxelles", lat: 50.85, lon: 4.35, credit: "Stephanie LeBlanc / Unsplash" }
   ];
-  var WMO = { 0: "Ciel dégagé", 1: "Plutôt dégagé", 2: "Partiellement nuageux", 3: "Couvert", 45: "Brouillard", 48: "Brouillard givrant", 51: "Bruine légère", 53: "Bruine", 55: "Bruine forte", 61: "Pluie faible", 63: "Pluie", 65: "Forte pluie", 71: "Neige faible", 73: "Neige", 75: "Forte neige", 80: "Averses", 81: "Averses", 82: "Fortes averses", 85: "Averses de neige", 86: "Averses de neige", 95: "Orage", 96: "Orage et grêle", 99: "Orage et grêle" };
-  function weatherIcon(code, isDay) {
-    if (code === 0 || code === 1) return isDay ? "☀️" : "🌙";
-    if (code === 2) return isDay ? "⛅" : "☁️";
-    if (code === 3) return "☁️";
-    if (code === 45 || code === 48) return "🌫️";
-    if (code >= 71 && code <= 77 || code === 85 || code === 86) return "❄️";
-    if (code >= 95) return "⛈️";
-    if (code >= 51) return "🌧️";
-    return "🌡️";
-  }
-  function norm(str) {
-    return String(str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]/g, "");
-  }
-  function distanceKm(a, b) {
-    var R = 6371, toRad = Math.PI / 180;
-    var dLat = (b.lat - a.lat) * toRad, dLon = (b.lon - a.lon) * toRad;
-    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a.lat * toRad) * Math.cos(b.lat * toRad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  var WMO = { 0: "ciel dégagé", 1: "plutôt dégagé", 2: "partiellement nuageux", 3: "couvert", 45: "brouillard", 48: "brouillard givrant", 51: "bruine", 53: "bruine", 55: "bruine", 61: "pluie faible", 63: "pluie", 65: "forte pluie", 71: "neige faible", 73: "neige", 75: "forte neige", 80: "averses", 81: "averses", 82: "fortes averses", 95: "orage", 96: "orage", 99: "orage" };
+  function norm(str) { return String(str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]/g, ""); }
+  function km(a, b) {
+    var R = 6371, r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLon = (b.lon - a.lon) * r;
+    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
     return 2 * R * Math.asin(Math.sqrt(h));
   }
-  // Ville exacte si elle a sa photo ; sinon la grande ville la plus proche (moins de 80 km) ; sinon aucun visuel de ville.
-  function matchCity(name, lat, lon) {
+  function localCity(name, lat, lon, maxKm) {
     var n = norm(name);
-    for (var i = 0; i < CITIES.length; i++) if (norm(CITIES[i].name) === n || CITIES[i].slug === n) return CITIES[i];
-    if (n === "brussels" || n === "bruxellesbrussel") return CITIES[CITIES.length - 1];
-    if (typeof lat === "number" && typeof lon === "number") {
-      var best = null, bestD = 1e9;
-      CITIES.forEach(function (c) { var d = distanceKm({ lat: lat, lon: lon }, c); if (d < bestD) { bestD = d; best = c; } });
-      if (bestD <= 80) return best;
+    if (n === "brussels" || n === "brussel") n = "bruxelles";
+    for (var i = 0; i < CITIES.length; i++) if (CITIES[i].slug === n) return CITIES[i];
+    if (typeof lat === "number" && typeof lon === "number" && maxKm) {
+      var best = null, d = 1e9;
+      CITIES.forEach(function (c) { var x = km({ lat: lat, lon: lon }, c); if (x < d) { d = x; best = c; } });
+      if (d <= maxKm) return best;
     }
     return null;
+  }
+  function moment(h) {
+    if (h < 5) return "nuit";
+    if (h < 8) return "aube";
+    if (h < 11) return "matin";
+    if (h < 14) return "midi";
+    if (h < 18) return "après-midi";
+    if (h < 21) return "soirée";
+    return "nuit";
   }
   function initGeo() {
     var hero = document.querySelector("[data-geo-hero]");
     if (!hero) return;
-    var layers = hero.querySelectorAll(".hero-bg-img");
-    var cityEl = hero.querySelector("[data-geo-city]");
-    var inlineEls = document.querySelectorAll("[data-geo-inline]");
-    var dateEl = hero.querySelector("[data-geo-date]");
-    var timeEl = hero.querySelector("[data-geo-time]");
-    var wxEl = hero.querySelector("[data-geo-weather]");
-    var creditEl = hero.querySelector("[data-geo-credit]");
-    var select = hero.querySelector("[data-geo-select]");
-    var tz = "Europe/Paris", front = 0, clock = null;
-
+    var layers = hero.querySelectorAll(".hero-bg-img"), front = 0, tz = "Europe/Paris", clock = null;
+    var $ = function (sel) { return document.querySelector(sel); };
     function tick() {
-      var now = new Date();
+      var now = new Date(), parts;
       try {
-        dateEl.textContent = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: tz }).format(now);
-        timeEl.textContent = new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: tz }).format(now);
-      } catch (_e) {
-        dateEl.textContent = now.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
-        timeEl.textContent = now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
-      }
+        $("[data-geo-date]").textContent = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: tz }).format(now).replace(/^./, function (c) { return c.toUpperCase(); });
+        $("[data-geo-time]").textContent = new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: tz }).format(now);
+        parts = new Intl.DateTimeFormat("fr-FR", { hour: "numeric", hourCycle: "h23", timeZone: tz }).formatToParts(now);
+        var h = +parts.filter(function (p) { return p.type === "hour"; })[0].value;
+        $("[data-geo-moment]").textContent = moment(h).replace(/^./, function (c) { return c.toUpperCase(); });
+      } catch (_e) { /* fuseau inconnu : on garde l'heure du navigateur */ }
     }
-    function setImage(city) {
-      if (creditEl) creditEl.textContent = city ? "Photo : " + city.credit + " / Unsplash" : "";
-      hero.classList.toggle("has-city", !!city);
-      if (!city) return;
-      var src = "media/villes/" + city.slug + ".webp";
-      var next = layers[1 - front];
-      var img = new Image();
+    function setPhoto(src, credit) {
+      var c = $("[data-geo-credit]");
+      if (c) c.textContent = src && credit ? "Photo : " + credit : "";
+      if (!src) return;
+      var next = layers[1 - front], img = new Image();
       img.onload = function () {
-        next.style.backgroundImage = "url(" + src + ")";
+        next.style.backgroundImage = "url(\"" + src + "\")";
         next.classList.add("is-on");
         layers[front].classList.remove("is-on");
         front = 1 - front;
+        var b = $("[data-bridge-img]");
+        if (b && !b.dataset.fixed) b.style.backgroundImage = "url(\"" + src + "\")";
       };
       img.src = src;
     }
-    function setWeather(w) {
-      if (!wxEl) return;
-      if (!w || typeof w.temperature !== "number") { wxEl.hidden = true; return; }
-      wxEl.hidden = false;
-      wxEl.textContent = weatherIcon(w.code, w.isDay) + " " + w.temperature + " °C · " + (w.label || WMO[w.code] || "");
-    }
-    function apply(name, city, data) {
-      var label = name || (city && city.name) || "";
-      if (cityEl) cityEl.textContent = label || "Chez vous";
-      inlineEls.forEach(function (el) { el.textContent = label ? "à " + label : "près de chez vous"; });
-      tz = (data && data.timezone) || (city && city.tz) || tz;
+    function apply(d) {
+      var name = d.city || "votre ville";
+      $("[data-geo-city]").textContent = d.city || "Chez vous";
+      document.querySelectorAll("[data-geo-inline]").forEach(function (el) { el.textContent = d.city ? "à " + d.city : "près de chez vous"; });
+      tz = d.timezone || tz;
       tick();
       if (!clock) clock = window.setInterval(tick, 15000);
-      setImage(city);
-      setWeather(data && data.weather);
-      if (select) select.value = city ? city.slug : "";
+      var w = $("[data-geo-weather]");
+      if (d.weather && typeof d.weather.temperature === "number") {
+        w.hidden = false;
+        w.textContent = d.weather.temperature + " °C, " + (d.weather.label || WMO[d.weather.code] || "");
+      }
+      // Photo : la ville exacte si elle est dans la photothèque, sinon celle trouvée par le serveur (Wikimedia),
+      // sinon la grande ville la plus proche (moins de 60 km).
+      var exact = localCity(d.city);
+      if (exact) setPhoto("media/villes/" + exact.slug + ".webp", exact.credit);
+      else if (d.photo) setPhoto(d.photo, d.photoCredit || "Wikimedia Commons");
+      else {
+        var near = localCity(null, d.lat, d.lon, 60);
+        if (near) setPhoto("media/villes/" + near.slug + ".webp", near.credit);
+      }
+      // Section « Où j'interviens » : Metz ↔ ville du visiteur
+      var to = $("[data-bridge-to]"), bc = $("[data-bridge-city]");
+      var isMetz = norm(d.city) === "metz";
+      if (to) to.textContent = d.city && !isMetz ? "à " + d.city : "au reste du monde";
+      if (bc) bc.textContent = d.city && !isMetz ? d.city : "Partout ailleurs";
+      if (isMetz) { var b = $("[data-bridge-img]"); if (b) { b.dataset.fixed = "1"; b.style.backgroundImage = "url(media/villes/luxembourg.webp)"; } if (bc) bc.textContent = "Luxembourg, France, monde"; }
     }
     function weatherDirect(lat, lon) {
       return fetch("https://api.open-meteo.com/v1/forecast?latitude=" + lat.toFixed(2) + "&longitude=" + lon.toFixed(2) + "&current=temperature_2m,weather_code,is_day&timezone=auto")
         .then(function (r) { if (!r.ok) throw new Error("meteo"); return r.json(); })
-        .then(function (j) { var c = j.current || {}; return { timezone: j.timezone, weather: { temperature: Math.round(c.temperature_2m), code: c.weather_code, isDay: c.is_day === 1 } }; });
+        .then(function (j) { var c = j.current || {}; return { timezone: j.timezone, weather: { temperature: Math.round(c.temperature_2m), code: c.weather_code } }; })
+        .catch(function () { return {}; });
     }
-    function loadCity(city) {
-      apply(city.name, city, null);
-      fetch("/api/geo?lat=" + city.lat + "&lon=" + city.lon)
-        .then(function (r) { if (!r.ok || !/json/.test(r.headers.get("content-type") || "")) throw new Error("geo"); return r.json(); })
-        .catch(function () { return weatherDirect(city.lat, city.lon); })
-        .then(function (d) { apply(city.name, city, d); })
-        .catch(function () {});
-    }
-    if (select) {
-      select.addEventListener("change", function () {
-        var c = CITIES.filter(function (x) { return x.slug === select.value; })[0];
-        if (c) loadCity(c);
+    function getJSON(url) {
+      return fetch(url, { headers: { Accept: "application/json" } }).then(function (r) {
+        if (!r.ok || !/json/.test(r.headers.get("content-type") || "")) throw new Error("geo");
+        return r.json();
       });
     }
-    // Aperçu : ?ville=paris force une ville (utile pour tester).
-    var forced = new URLSearchParams(location.search).get("ville");
-    var forcedCity = forced ? matchCity(forced) : null;
-    if (forcedCity) { loadCity(forcedCity); return; }
-
     tick();
-    if (!clock) clock = window.setInterval(tick, 15000);
-    fetch("/api/geo")
-      .then(function (r) { if (!r.ok || !/json/.test(r.headers.get("content-type") || "")) throw new Error("geo"); return r.json(); })
-      .then(function (d) {
-        var city = matchCity(d.city, d.lat, d.lon);
-        apply(d.city || (city && city.name), city, d);
-      })
-      .catch(function () { loadCity(CITIES[0]); });
+    // Pour tester une autre ville : ?ville=Tokyo (le serveur la géocode).
+    var forced = new URLSearchParams(location.search).get("ville");
+    getJSON("/api/geo" + (forced ? "?ville=" + encodeURIComponent(forced) : ""))
+      .then(apply)
+      .catch(function () {
+        // Sans le serveur (aperçu local) : ville demandée si connue, sinon Metz.
+        var c = localCity(forced) || CITIES[0];
+        weatherDirect(c.lat, c.lon).then(function (w) {
+          apply({ city: c.name, lat: c.lat, lon: c.lon, timezone: w.timezone || "Europe/Paris", weather: w.weather });
+        });
+      });
   }
 
-
   /* ---------- 7. Titres révélés mot par mot ---------- */
+
   function initSplit() {
     var els = document.querySelectorAll("[data-split]");
     if (!els.length || reduce || !("IntersectionObserver" in window)) return;
@@ -541,6 +532,123 @@
     })();
   }
 
+
+  /* ---------- 13. Services : progression au défilement, inclinaison 3D, réseau qui suit la souris ---------- */
+  function initServices() {
+    var rows = Array.prototype.slice.call(document.querySelectorAll("[data-svc-row]"));
+    if (!rows.length) return;
+    rows.forEach(function (row) {
+      onceVisible(row, function () {
+        row.classList.add("is-live");
+        row.querySelectorAll("[data-count]").forEach(countUp);
+      }, 0.3);
+    });
+    if (reduce) { rows.forEach(function (r) { r.style.setProperty("--p", 1); }); return; }
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var vh = window.innerHeight;
+      rows.forEach(function (row) {
+        var r = row.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        // 0 quand la rangée entre par le bas, 1 quand son centre atteint le milieu de l'écran
+        var k = (vh - r.top) / (vh * 0.5 + r.height * 0.5);
+        row.style.setProperty("--p", Math.max(0, Math.min(1, k)).toFixed(3));
+      });
+    }
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+    if (!window.matchMedia("(hover: hover)").matches) return;
+    document.querySelectorAll("[data-tilt]").forEach(function (stage) {
+      stage.addEventListener("pointermove", function (e) {
+        var r = stage.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        stage.style.setProperty("--ry", (x * 14).toFixed(2) + "deg");
+        stage.style.setProperty("--rx", (-y * 10).toFixed(2) + "deg");
+        if (stage.hasAttribute("data-auto")) {
+          stage.style.setProperty("--mx", (x * 30).toFixed(1) + "px");
+          stage.style.setProperty("--my", (y * 30).toFixed(1) + "px");
+        }
+      });
+      stage.addEventListener("pointerleave", function () {
+        ["--rx", "--ry", "--mx", "--my"].forEach(function (v) { stage.style.removeProperty(v); });
+      });
+    });
+  }
+
+  /* ---------- 14. Mots qui défilent dans l'ouverture ---------- */
+  function initRotator() {
+    var r = document.querySelector("[data-rotator]");
+    if (!r) return;
+    var items = r.children, i = 0;
+    items[0].classList.add("on");
+    if (reduce) return;
+    window.setInterval(function () {
+      var cur = items[i];
+      cur.classList.remove("on"); cur.classList.add("out");
+      window.setTimeout(function () { cur.classList.remove("out"); }, 600);
+      i = (i + 1) % items.length;
+      items[i].classList.add("on");
+    }, 2200);
+  }
+
+  /* ---------- 15. Formation à la carte + boutons de service qui pré-remplissent le message ---------- */
+  function initPrefill() {
+    var builder = document.querySelector("[data-builder]");
+    var count = builder && builder.querySelector("[data-builder-count]");
+    function chosen() {
+      return builder ? Array.prototype.map.call(builder.querySelectorAll("input:checked"), function (c) { return c.value; }) : [];
+    }
+    if (builder) builder.addEventListener("change", function () {
+      var n = chosen().length;
+      count.textContent = n + (n > 1 ? " modules" : " module");
+    });
+    var lastPrefill = "";
+    document.addEventListener("click", function (e) {
+      var t = e.target.closest && e.target.closest("[data-prefill]");
+      if (!t) return;
+      var msg = document.getElementById("lead-message");
+      if (!msg) return;
+      var text = t.getAttribute("data-prefill");
+      if (t.getAttribute("data-select-service") === "formation") {
+        var list = chosen();
+        text += list.length ? list.join(", ") + "." : "";
+      }
+      if (!msg.value.trim() || msg.value === lastPrefill) { msg.value = text; lastPrefill = text; }
+    });
+  }
+
+  /* ---------- 16. Vidéo de présentation (chargée seulement au clic) ---------- */
+  function initShowreel() {
+    var trigger = document.querySelector("[data-showreel-open]");
+    var dialog = document.getElementById("showreel-dialog");
+    if (!trigger || !dialog || !dialog.showModal) return;
+    var player = dialog.querySelector("[data-showreel-player]");
+    trigger.addEventListener("click", function () {
+      var v = document.createElement("video");
+      v.controls = true; v.playsInline = true; v.preload = "metadata";
+      v.poster = "showreel-poster.webp"; v.src = "showreel-soufiane.mp4";
+      v.setAttribute("aria-label", "Vidéo de présentation");
+      player.appendChild(v);
+      dialog.showModal();
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    });
+    dialog.querySelector("[data-showreel-close]").addEventListener("click", function () { dialog.close(); });
+    dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener("close", function () {
+      var v = player.querySelector("video");
+      if (v) { v.pause(); v.removeAttribute("src"); v.load(); v.remove(); }
+      trigger.focus();
+    });
+  }
+
+  /* ---------- 17. Arc Metz ↔ ville du visiteur ---------- */
+  function initBridge() {
+    var b = document.querySelector(".bridge");
+    if (b) onceVisible(b, function () { b.classList.add("is-live"); }, 0.3);
+  }
+
   function init() {
     initReveal();
     initHeader();
@@ -549,11 +657,13 @@
     initWidgets();
     initGeo();
     initSplit();
-    initPains();
-    initMocks();
     initTimeline();
     initTabs();
-    initCursor();
+    initServices();
+    initRotator();
+    initPrefill();
+    initShowreel();
+    initBridge();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

@@ -41,6 +41,8 @@
 
 - [Accueil](https://soufianeerd.netlify.app/)
 - [Services](https://soufianeerd.netlify.app/#services)
+- [Vidéo de présentation](https://soufianeerd.netlify.app/#showreel)
+- [Où j'interviens](https://soufianeerd.netlify.app/#monde)
 - [Méthode](https://soufianeerd.netlify.app/#methode)
 - [Tarifs](https://soufianeerd.netlify.app/#tarifs)
 - [Questions fréquentes (FAQ)](https://soufianeerd.netlify.app/#faq)

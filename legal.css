@@ -1,12 +1,12 @@
 :root {
-  --bg: #f4f7fc;
-  --paper: #ffffff;
-  --ink: #111318;
-  --muted: #5b6476;
-  --line: #dce3ef;
-  --wine: #2f5bea;
-  --wine-dark: #1c3fc0;
-  --soft: #eaf0fb;
+  --bg: #f6f1e7;
+  --paper: #fbf8f2;
+  --ink: #13201a;
+  --muted: #66726b;
+  --line: #e4d9c4;
+  --wine: #0b5d3b;
+  --wine-dark: #08311f;
+  --soft: #e3efe6;
   --max: 960px;
 }
 

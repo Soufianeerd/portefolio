@@ -17,17 +17,23 @@ Photos de villes (`media/villes/`) et de services (`media/services/`) : Unsplash
 | villes/nantes | Steven Roussel |
 | villes/nice | Constantin |
 | villes/bruxelles | Stephanie LeBlanc |
-| services/audit | FlyD |
-| services/web | The Connected Narrative |
-| services/logiciel | Ilya Pavlov |
-| services/automatisation | Luke Chesser |
-| services/materiel | Alexandre Debiève |
-| services/formation | sunrise University |
-| services/accompagnement | Dylan Gillis |
+| services/donnees | benjamin lehman |
+| services/composants | JESHOOTS.COM |
+| services/sauvegarde | Samsung Memory |
+| services/reseau | Scott Rodgerson |
+| objets/cadenas | FlyD |
+| objets/puce | Brian Kostiuk |
+| objets/cavalier | Piotr Makowski |
+| objets/casque | C D-X |
+| objets/iphone | insung yoon |
 
-Captures `media/projets/` : pages d'accueil des sites réalisés, prises le 20/12/2026.
+Objets détourés (`media/objets/`) : arrière-plan retiré automatiquement à partir des photos Unsplash ci-dessus.
+
+`services/maddak-site` et `services/maddak-menu` : captures du site et du menu QR du restaurant Maddak, prises le 20/12/2026.
+
+Villes non présentes ici : photo de l'article Wikipédia de la ville (Wikimedia Commons, licence propre à chaque image), cherchée côté serveur par `netlify/edge-functions/geo.js` et servie par `/api/geo/photo`.
 
 ## Ajouter une ville
 1. Déposer `media/villes/<slug>.webp` (1920×1080).
-2. Ajouter une ligne dans `CITIES` (site-ui.js) et une option dans le sélecteur de ville (index.html).
-Une ville sans photo affiche quand même son nom, la date, l'heure et la météo ; la photo de la grande ville la plus proche (moins de 80 km) est utilisée si elle existe.
+2. Ajouter une ligne dans `CITIES` (site-ui.js).
+La ville affichée vient uniquement de la géolocalisation approximative du visiteur (aucune liste à choisir). Une ville absente d'ici reçoit la photo de son article Wikipédia ; à défaut, celle de la grande ville la plus proche (moins de 60 km).

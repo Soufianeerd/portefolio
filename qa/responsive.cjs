@@ -36,14 +36,16 @@ const sizes=[{width:1440,height:900},{width:768,height:1024},{width:390,height:8
  await page.getByRole('button',{name:'Supprimer cet exemple'}).last().click();
  assert(await page.getByRole('heading',{name:'Recette fictive'}).count()===0);
  }else{
- // Aucune réalisation ni projet client ne doit apparaître sur la vitrine.
- assert(await page.locator('#realisations, .project, #showreel').count()===0,'projects must not be shown');
- assert(await page.locator('.svc-card').count()===7,'7 services');
- // Carte « Aujourd'hui / Avec moi »
- const pain=page.locator('[data-pain]').first();
- await pain.scrollIntoViewIfNeeded();
- await pain.locator('[data-view=after]').click();
- assert(await pain.evaluate(e=>e.classList.contains('is-after')),'pain toggle');
+ // Aucune réalisation ni projet client ; la vidéo de présentation est présente.
+ assert(await page.locator('#realisations, .project').count()===0,'projects must not be shown');
+ assert(await page.locator('#showreel [data-showreel-open]').count()===1,'showreel present');
+ assert(await page.locator('.svc-row').count()===7,'7 services');
+ assert(await page.locator('.svc-row .price, .svc-row [class*=prix]').count()===0,'no prices on services');
+ // Bouton d'un service : présélection + message pré-rempli
+ await page.locator('#svc-formation .mod-item').first().click();
+ await page.locator('#svc-formation a.btn').click();
+ assert((await page.locator('#lead-message').inputValue()).includes('Word et Excel'),'prefill');
+ await page.reload({waitUntil:'domcontentloaded'});
  // Onglets des tarifs
  await page.locator('#tab-sites').click();
  assert(await page.locator('#panel-sites').isVisible() && !(await page.locator('#panel-securite').isVisible()),'tabs');
