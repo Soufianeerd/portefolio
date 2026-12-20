@@ -110,15 +110,32 @@
       var phone = String(data.get("phone") || "").trim();
       var company = String(data.get("company") || "").trim();
       var websiteUrl = normalizeWebsiteUrl(String(data.get("website_url") || ""));
-      var serviceInterest = String(data.get("service_interest") || "audit-securite-rgpd").trim();
+      var serviceInterest = String(data.get("service_interest") || "autre").trim();
       var message = String(data.get("message") || "").trim();
+      var timeline = String(data.get("timeline") || "").trim();
+      var TIMELINE_LABELS = {
+        urgent: "dès que possible",
+        "ce-mois": "dans le mois",
+        trimestre: "dans les 3 mois",
+        renseignement: "se renseigne"
+      };
+      var serviceInput = form.querySelector('input[name="service_interest"]:checked');
+      var serviceLabel = serviceInput && serviceInput.parentNode
+        ? String(serviceInput.parentNode.textContent || "").replace(/\s+/g, " ").trim()
+        : serviceInterest;
+      // Le formulaire pas à pas rend le message facultatif : on reconstruit un message lisible.
+      var messageParts = [];
+      if (message) messageParts.push(message);
+      else messageParts.push("Demande : " + serviceLabel + ".");
+      if (timeline) messageParts.push("Délai souhaité : " + (TIMELINE_LABELS[timeline] || timeline) + ".");
+      message = messageParts.join("\n\n");
       var websiteHp = String(data.get("website_hp") || "");
 
-      if (!fullName || !email || !message || !form.querySelector('input[name="email"]').validity.valid) {
+      if (!fullName || !email || !form.querySelector('input[name="email"]').validity.valid) {
         setFeedback(
           feedbackEl,
           "error",
-          "Merci de renseigner au minimum votre nom, votre email et votre message."
+          "Merci de renseigner au minimum votre nom et un email valide."
         );
         return;
       }
@@ -189,6 +206,12 @@
             "Merci ! Votre demande a bien été transmise. Je reviens vers vous rapidement."
           );
           form.reset();
+          sendTrack("lead_submitted", { cta_label: serviceInterest });
+          try {
+            form.dispatchEvent(new CustomEvent("lead:success"));
+          } catch (_e) {
+            // Navigateur ancien : le message de confirmation ci-dessus suffit.
+          }
         })
         .catch(function (err) {
           setFeedback(
@@ -214,10 +237,18 @@
 
       var serviceTrigger = target.closest("[data-select-service]");
       if (serviceTrigger) {
-        var select = document.getElementById("lead-service-interest");
         var serviceVal = serviceTrigger.getAttribute("data-select-service");
-        if (select && serviceVal) {
-          select.value = serviceVal;
+        var leadForm = document.getElementById("lead-form");
+        var radio = leadForm && serviceVal
+          ? leadForm.querySelector('input[name="service_interest"][value="' + serviceVal + '"]')
+          : null;
+        if (radio) {
+          radio.checked = true;
+          try {
+            leadForm.dispatchEvent(new CustomEvent("lead:preselect", { detail: { service: serviceVal } }));
+          } catch (_e) {
+            // Sans CustomEvent, la réponse reste cochée et l'étape 1 s'affiche.
+          }
         }
       }
 

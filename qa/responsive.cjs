@@ -42,6 +42,43 @@ const sizes=[{width:1440,height:900},{width:768,height:1024},{width:390,height:8
  await page.locator('#iapsal-demo-frame').waitFor({state:'visible'});
  await page.locator('#modal-iapsal [data-close]').click();
  assert(await page.locator('#modal-iapsal.open').count()===0);
+ // Formulaire pas à pas : une question à la fois, message reconstruit, écran de succès.
+ let leadPayload=null;
+ await page.route('https://app.serguides.fr/api/public/leads',route=>{leadPayload=JSON.parse(route.request().postData()||'{}');route.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'});});
+ await page.locator('#contact').scrollIntoViewIfNeeded();
+ assert((await page.locator('.step.is-current legend').innerText()).includes('De quoi avez-vous besoin'),'step 1 not shown');
+ await page.locator('.choice',{hasText:'Un nouveau site'}).click();
+ await page.locator('.step.is-current legend',{hasText:'C’est pour quand'}).waitFor();
+ await page.locator('.choice',{hasText:'Dans le mois'}).click();
+ await page.locator('.step.is-current legend',{hasText:'Votre site et votre besoin'}).waitFor();
+ await page.locator('[data-step-next]').click();
+ await page.locator('.step.is-current legend',{hasText:'Où vous envoyer'}).waitFor();
+ await page.locator('#lead-form [type=submit]').click();
+ assert(await page.locator('#lead-full-name').getAttribute('aria-invalid')==='true','empty name not flagged');
+ assert(leadPayload===null,'submitted without name');
+ await page.locator('#lead-full-name').fill('Test Fictif');
+ await page.locator('#lead-email').fill('test@example.com');
+ await page.locator('#lead-form [type=submit]').click();
+ await page.locator('.form-success h3').waitFor({state:'visible'});
+ assert(leadPayload&&leadPayload.service_interest==='site-web','payload service');
+ assert(/Délai souhaité : dans le mois/.test(leadPayload.message),'payload timeline');
+ // Une offre présélectionne la réponse 1 et ouvre la question 2.
+ await page.locator('[data-form-again]').click();
+ await page.locator('[data-track-cta="offer_maintenance"]').click();
+ await page.locator('.step.is-current legend',{hasText:'C’est pour quand'}).waitFor();
+ assert(await page.locator('input[name=service_interest][value=maintenance]').isChecked(),'preselect');
+ if(viewport.width<=680){
+ await page.locator('[data-menu-open]').click();
+ await page.locator('#mobile-menu.is-open').waitFor();
+ await page.keyboard.press('Escape');
+ assert(await page.locator('#mobile-menu.is-open').count()===0,'menu not closed');
+ }
+ // Rien ne doit rester invisible après un défilement complet.
+ await page.evaluate(async()=>{document.documentElement.style.scrollBehavior='auto';for(let y=0;y<document.documentElement.scrollHeight;y+=400){scrollTo(0,y);await new Promise(r=>setTimeout(r,120));}});
+ await page.waitForTimeout(900);
+ const hidden=await page.evaluate(()=>[...document.querySelectorAll('.reveal:not(.is-visible)')].length);
+ assert(hidden===0,hidden+' reveal elements stayed hidden');
+ await page.evaluate(()=>scrollTo(0,0));
  }
  await page.screenshot({path:'qa-results/'+engine.name()+'-'+viewport.width+'-'+(path.split('/')[1]||'portfolio')+'.png',fullPage:true});
  results.push({engine:engine.name(),viewport,path,status:'PASS'});
