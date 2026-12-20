@@ -342,3 +342,72 @@ footer{padding:64px 0 0;background:var(--paper);border-top:1px solid var(--line)
   .marquee-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center;row-gap:10px}
   .hero-visual .float-chip,.showreel-play::after,.project-status.live::before{animation:none}
 }
+
+/* ==========================================================================
+   Hero géolocalisé (ville, date, heure, météo + photo de la ville)
+   ========================================================================== */
+.hero{background:var(--night);color:#fff;padding:64px 0 56px}
+.hero::before{background-image:radial-gradient(rgba(143,176,255,.22) 1px,transparent 1px);z-index:-1;-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.hero::after{z-index:-1;background:radial-gradient(circle,rgba(47,91,234,.45),transparent 65%)}
+.hero-bg{position:absolute;inset:0;z-index:-3;overflow:hidden}
+.hero-bg-img{position:absolute;inset:-2%;background-size:cover;background-position:center;opacity:0;transform:scale(1.06);transition:opacity 1.2s var(--ease,ease),transform 8s linear}
+.hero-bg-img.is-on{opacity:1;transform:scale(1)}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,18,34,.9) 0%,rgba(10,18,34,.62) 48%,rgba(10,18,34,.2) 100%),linear-gradient(180deg,rgba(10,18,34,.15) 0%,rgba(10,18,34,0) 40%,rgba(10,18,34,.9) 100%)}
+.hero .audit-card{color:var(--ink)}
+.hero-credit{position:absolute;right:14px;bottom:10px;z-index:1;font-size:10px;color:rgba(255,255,255,.55)}
+.hero .eyebrow{color:var(--sky)}.hero .eyebrow::before{background:var(--sky);box-shadow:0 0 0 4px rgba(143,176,255,.18)}
+.hero h1 .hl{background:linear-gradient(90deg,#8fb0ff,#c9d7ff);-webkit-background-clip:text;background-clip:text}
+.hero p.lead{color:#c3cde0}.hero p.lead strong{color:#fff}
+.hero-proof{color:#dfe6f3}
+.hero-proof li::before{background-color:rgba(143,176,255,.2)}
+.btn.glass{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.28);backdrop-filter:blur(8px)}
+.btn.glass:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.45)}
+.geo-bar{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-bottom:26px;padding:8px 8px 8px 14px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(10,18,34,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:13px;color:#dfe6f3}
+.geo-bar>span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.geo-bar>span+span::before{content:"";width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.4);margin-right:8px}
+.geo-bar>span[hidden]{display:none}
+.geo-city svg{width:15px;height:15px;color:var(--sky)}
+.geo-city b{font-weight:700;color:#fff}
+.geo-time{font-variant-numeric:tabular-nums;font-weight:700;color:#fff}
+[data-geo-date]{display:inline-block}[data-geo-date]::first-letter{text-transform:uppercase}
+.geo-change select{appearance:none;-webkit-appearance:none;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E") right 10px center/12px no-repeat;color:#fff;border-radius:999px;padding:5px 30px 5px 12px;font-size:12px;cursor:pointer}
+.geo-change select option{color:var(--ink)}
+.hero .audit-card{background:rgba(255,255,255,.97)}
+.hero .float-chip{color:var(--ink)}
+.stats{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);backdrop-filter:blur(10px)}
+.stat{border-color:rgba(255,255,255,.14)!important}
+.stat>span{color:#aab6cc}
+.stat b{color:#fff}
+
+/* ==========================================================================
+   Services avec visuels
+   ========================================================================== */
+.svc-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.svc{position:relative;grid-column:span 3;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;transition:transform var(--t-ui,.28s) var(--ease,ease),box-shadow var(--t-ui,.28s) var(--ease,ease),border-color var(--t-ui,.28s)}
+.svc:nth-child(-n+3){grid-column:span 4}
+.svc:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(11,19,36,.05),0 30px 60px -30px rgba(28,63,192,.35);border-color:var(--line-2)}
+.svc-img{position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--night)}
+.svc:nth-child(-n+3) .svc-img{aspect-ratio:16/9}
+.svc-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease,ease)}
+.svc-img::before{content:"";position:absolute;inset:0;z-index:1;background:#2f5bea;mix-blend-mode:color;opacity:.55;pointer-events:none;transition:opacity .4s}
+.svc:hover .svc-img::before{opacity:.25}
+.svc-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(10,18,34,.35))}
+.svc:hover .svc-img img{transform:scale(1.05)}
+.svc-num{position:absolute;z-index:1;top:12px;left:12px;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;color:#fff;background:rgba(10,18,34,.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:4px 9px}
+.svc-body{display:flex;flex-direction:column;flex:1;padding:20px 20px 18px}
+.svc h3{font-size:18.5px;letter-spacing:-.02em;margin:0 0 8px;line-height:1.25}
+.svc p{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+.svc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.svc-tags span{font-size:11px;font-weight:600;color:var(--accent-deep);background:var(--accent-soft);border-radius:999px;padding:4px 9px}
+.svc-link{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--accent);text-decoration:none}
+.svc-link .arrow{transition:transform .28s var(--ease,ease)}
+.svc:hover .svc-link .arrow{transform:translateX(4px)}
+@media(max-width:1060px){.svc,.svc:nth-child(-n+3){grid-column:span 6}}
+@media(max-width:680px){
+  .svc,.svc:nth-child(-n+3){grid-column:1/-1}
+  .geo-bar{border-radius:18px;padding:10px 12px;font-size:12.5px}
+  .geo-change{flex-basis:100%}
+  .geo-change select{width:100%}
+  .hero{padding:36px 0 40px}
+}
+@media(prefers-reduced-motion:reduce){.hero-bg-img{transition:opacity .01ms;transform:none!important}}

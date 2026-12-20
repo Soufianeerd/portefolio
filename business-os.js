@@ -120,11 +120,19 @@
         renseignement: "se renseigne"
       };
       var serviceInput = form.querySelector('input[name="service_interest"]:checked');
-      var serviceLabel = serviceInput && serviceInput.parentNode
-        ? String(serviceInput.parentNode.textContent || "").replace(/\s+/g, " ").trim()
+      // Libellé principal de la réponse cochée (sans la petite ligne d'explication).
+      var labelNode = serviceInput && serviceInput.parentNode
+        ? serviceInput.parentNode.querySelector("span > span")
+        : null;
+      var serviceLabel = labelNode && labelNode.firstChild
+        ? String(labelNode.firstChild.textContent || "").replace(/\s+/g, " ").trim()
         : serviceInterest;
       // Le formulaire pas à pas rend le message facultatif : on reconstruit un message lisible.
       var messageParts = [];
+      // Pour les besoins sans catégorie dédiée côté back-office (matériel, formation, accompagnement),
+      // le libellé choisi est toujours repris en tête du message.
+      var needsLabel = serviceInput && serviceInput.getAttribute("data-key");
+      if (message && needsLabel) messageParts.push("Besoin : " + serviceLabel + ".");
       if (message) messageParts.push(message);
       else messageParts.push("Demande : " + serviceLabel + ".");
       if (timeline) messageParts.push("Délai souhaité : " + (TIMELINE_LABELS[timeline] || timeline) + ".");
@@ -240,7 +248,8 @@
         var serviceVal = serviceTrigger.getAttribute("data-select-service");
         var leadForm = document.getElementById("lead-form");
         var radio = leadForm && serviceVal
-          ? leadForm.querySelector('input[name="service_interest"][value="' + serviceVal + '"]')
+          ? (leadForm.querySelector('input[name="service_interest"][data-key="' + serviceVal + '"]') ||
+             leadForm.querySelector('input[name="service_interest"][value="' + serviceVal + '"]:not([data-key])'))
           : null;
         if (radio) {
           radio.checked = true;
