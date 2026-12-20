@@ -39,10 +39,10 @@ const sizes=[{width:1440,height:900},{width:768,height:1024},{width:390,height:8
  // Aucune réalisation ni projet client ; la vidéo de présentation est présente.
  assert(await page.locator('#realisations, .project').count()===0,'projects must not be shown');
  assert(await page.locator('#showreel [data-showreel-open]').count()===1,'showreel present');
- assert(await page.locator('.svc-row').count()===7,'7 services');
- assert(await page.locator('.svc-row .price, .svc-row [class*=prix]').count()===0,'no prices on services');
+ assert(await page.locator('[data-svc]').count()===7,'7 services');
+ assert(await page.locator('[data-svc] .price, [data-svc] [class*=prix]').count()===0,'no prices on services');
  // Bouton d'un service : présélection + message pré-rempli
- await page.locator('#svc-formation .mod-item').first().click();
+ await page.locator('#svc-formation .mod').first().click();
  await page.locator('#svc-formation a.btn').click();
  assert((await page.locator('#lead-message').inputValue()).includes('Word et Excel'),'prefill');
  await page.reload({waitUntil:'domcontentloaded'});

@@ -50,7 +50,7 @@
   function initHeader() {
     var header = document.querySelector("header");
     if (!header) return;
-    var onScroll = function () { header.classList.toggle("is-scrolled", window.scrollY > 10); };
+    var onScroll = function () { if (!window.gsap) header.classList.toggle("is-scrolled", window.scrollY > 10); };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
@@ -367,11 +367,16 @@
         var near = localCity(null, d.lat, d.lon, 60);
         if (near) setPhoto("media/villes/" + near.slug + ".webp", near.credit);
       }
-      // Section « Où j'interviens » : Metz ↔ ville du visiteur
-      var to = $("[data-bridge-to]"), bc = $("[data-bridge-city]");
+      // Section « Où j'interviens » : Metz ↔ ville du visiteur, avec la distance
+      var to = $("[data-bridge-to]"), bc = $("[data-bridge-city]"), kmEl = $("[data-bridge-km]"), kmLab = $("[data-bridge-km-label]");
       var isMetz = norm(d.city) === "metz";
-      if (to) to.textContent = d.city && !isMetz ? "à " + d.city : "au reste du monde";
+      if (to) to.textContent = d.city && !isMetz ? "jusqu’à " + d.city + "." : "au reste du monde.";
       if (bc) bc.textContent = d.city && !isMetz ? d.city : "Partout ailleurs";
+      if (kmEl && typeof d.lat === "number" && typeof d.lon === "number" && !isMetz) {
+        var dist = Math.round(km({ lat: 49.12, lon: 6.18 }, { lat: d.lat, lon: d.lon }));
+        kmEl.textContent = dist.toLocaleString("fr-FR") + " km";
+        if (kmLab) kmLab.textContent = dist < 120 ? "je peux venir sur place" : "et pourtant à un clic";
+      } else if (kmEl && isMetz) { kmEl.textContent = "Ici même"; if (kmLab) kmLab.textContent = "rendez-vous sur place"; }
       if (isMetz) { var b = $("[data-bridge-img]"); if (b) { b.dataset.fixed = "1"; b.style.backgroundImage = "url(media/villes/luxembourg.webp)"; } if (bc) bc.textContent = "Luxembourg, France, monde"; }
     }
     function weatherDirect(lat, lon) {

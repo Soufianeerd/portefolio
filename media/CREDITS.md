@@ -1,6 +1,6 @@
 # Crédits photos
 
-Photos de villes (`media/villes/`) et de services (`media/services/`) : Unsplash (licence Unsplash, usage commercial libre, téléchargements déclarés via l'API).
+Photos de villes (`media/villes/`) : Unsplash (licence Unsplash, usage commercial libre, téléchargements déclarés via l'API).
 
 | Fichier | Photographe |
 |---|---|
@@ -17,17 +17,8 @@ Photos de villes (`media/villes/`) et de services (`media/services/`) : Unsplash
 | villes/nantes | Steven Roussel |
 | villes/nice | Constantin |
 | villes/bruxelles | Stephanie LeBlanc |
-| services/donnees | benjamin lehman |
-| services/composants | JESHOOTS.COM |
-| services/sauvegarde | Samsung Memory |
-| services/reseau | Scott Rodgerson |
-| objets/cadenas | FlyD |
-| objets/puce | Brian Kostiuk |
-| objets/cavalier | Piotr Makowski |
-| objets/casque | C D-X |
-| objets/iphone | insung yoon |
 
-Objets détourés (`media/objets/`) : arrière-plan retiré automatiquement à partir des photos Unsplash ci-dessus.
+Rendus de studio (`media/studio/`) : images générées sur mesure le 20/12/2026 avec Higgsfield (modèle nano_banana_3) sur le compte de Soufiane El Rhadi ; écran du smartphone détouré automatiquement. Aucune personne, marque ni logo représentés.
 
 `services/maddak-site` et `services/maddak-menu` : captures du site et du menu QR du restaurant Maddak, prises le 20/12/2026.
 
