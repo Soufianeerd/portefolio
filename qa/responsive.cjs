@@ -48,9 +48,16 @@ const sizes=[{width:1440,height:900},{width:768,height:1024},{width:390,height:8
  await page.getByText('Metz · Temple Neuf et Moselle',{exact:true}).waitFor();
  await page.locator('#local-image').evaluate(img=>img.decode());
  assert.match(await page.locator('#local-image').getAttribute('src'),/metz\.webp$/);
+ await page.locator('[data-scene-step="1"]').click();
+ await page.locator('#scene-status').filter({hasText:'Référencement & visibilité'}).waitFor();
+ assert(await page.locator('#pole-growth').evaluate(e=>e.open));
  await page.locator('#pole-digital summary').click();
  assert.equal(await page.locator('#pole-digital').getAttribute('open'),'');
  assert(await page.locator('#pole-digital .service-link').isVisible());
+ await page.locator('#scene-status').filter({hasText:'Sites web & applications'}).waitFor();
+ await page.emulateMedia({reducedMotion:'reduce'});
+ assert.equal(await page.locator('#local-image').evaluate(e=>getComputedStyle(e).transform),'none');
+ await page.emulateMedia({reducedMotion:'no-preference'});
  await page.locator('[data-profile-tab="pme"]').click();
  assert(await page.locator('[data-profile-panel="pme"]').isVisible());
  const current=await page.locator('html').getAttribute('data-theme');

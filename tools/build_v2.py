@@ -173,7 +173,7 @@ def render_page(path: str, title: str, description: str, body: str, current: str
         for href, label in NAV
     )
     canonical = SITE_URL + "/" + ("" if path == "index.html" else path)
-    lw_script = '  <script src="assets/local-photographs.js" defer></script>\n' if include_lw else ""
+    lw_script = '  <script src="assets/local-photographs.js" defer></script>\n  <script src="assets/immersive.js" defer></script>\n' if include_lw else ""
     json_ld = ""
     if path == "index.html":
         json_ld = """  <script type="application/ld+json">

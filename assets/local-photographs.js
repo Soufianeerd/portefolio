@@ -7,6 +7,7 @@
   var commons='https://commons.wikimedia.org/wiki/File:';
   var photos={
     neutral:{file:'desk',place:'Un espace de travail numérique',alt:'Mains sur un ordinateur portable dans un espace de travail lumineux',source:'Work_space_(Unsplash).jpg',author:'NordWood Themes',license:'CC0'},
+    amsterdam:{file:'amsterdam',place:'Amsterdam · Maisons des canaux',alt:'Photographie réelle des façades et du canal à Amsterdam',source:'Amsterdam_houses_2017.jpg',author:'Linguaddict',license:'CC BY-SA 4.0'},
     paris:{file:'paris',place:'Paris · La tour Eiffel',alt:'Photographie réelle des toits de Paris et de la tour Eiffel',source:'Skyline_of_Paris_with_the_Eiffel_Tower_2.jpg',author:'DiscoA340',license:'CC BY-SA 4.0'},
     evry:{file:'evry',place:'Évry-Courcouronnes · Parc du Lac',alt:'Photographie réelle du parc du Lac à Courcouronnes',source:'Courcouronnes_Parc-Lac.JPG',author:'Cyrilb1881',license:'CC BY-SA 3.0'},
     metz:{file:'metz',place:'Metz · Temple Neuf et Moselle',alt:'Photographie réelle du Temple Neuf, de la Moselle et de la cathédrale Saint-Étienne à Metz',source:'Metz_-_View_of_Temple_Neuf,_Moselle_river_and_Cathédrale_Saint_Etienne_from_Moyen_Pont_(Q22690).jpg',author:'Pieter van Everdingen',license:'CC BY-SA 4.0'},
@@ -14,7 +15,7 @@
     strasbourg:{file:'strasbourg',place:'Strasbourg · Petite France',alt:'Photographie réelle des maisons et du canal de la Petite France à Strasbourg',source:'Petite_France_of_Strasbourg.jpg',author:'Bohyunlee',license:'CC BY-SA 4.0'},
     luxembourg:{file:'luxembourg',place:'Luxembourg · Vieille ville',alt:'Photographie réelle de la vieille ville de Luxembourg',source:'Luxembourg_City_Landscape_Cityscape_Panorama.jpg',author:'djedj',license:'CC0'}
   };
-  var ids={'paris-fr':'paris','evry-fr':'evry','courcouronnes-fr':'evry','evry-courcouronnes-fr':'evry','metz-fr':'metz','nancy-fr':'nancy','strasbourg-fr':'strasbourg','luxembourg-lu':'luxembourg','luxembourg-city-lu':'luxembourg','luxembourg-ville-lu':'luxembourg'};
+  var ids={'amsterdam-nl':'amsterdam','paris-fr':'paris','evry-fr':'evry','courcouronnes-fr':'evry','evry-courcouronnes-fr':'evry','metz-fr':'metz','nancy-fr':'nancy','strasbourg-fr':'strasbourg','luxembourg-lu':'luxembourg','luxembourg-city-lu':'luxembourg','luxembourg-ville-lu':'luxembourg'};
   var serial=0, automatic='neutral', autoStatus='Photographie d’illustration';
   function slug(val){return String(val||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
   function show(key,message){
