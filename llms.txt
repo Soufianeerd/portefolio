@@ -14,7 +14,8 @@
 
 - **Audit sécurité & RGPD** : **gratuit**, rapport PDF.
 - **Mise en conformité** : **390 à 590 €** pour un site vitrine standard (en-têtes de sécurité, pages légales, traceurs bloqués jusqu'au consentement, SEO de base, nouvel audit).
-- **Maintenance & surveillance** : **89 € / mois** (surveillance, sauvegardes, audit mensuel avec rapport PDF).
+- **Maintenance PME** : **89 € / mois** (surveillance, sauvegardes, audit mensuel avec rapport PDF).
+- **Maintenance associations** : **90 € / mois** (maintenance et suivi mensuel).
 - **Site vitrine professionnel** : **dès 549 €** (site compact à une page, design adapté, mobile, formulaire, SEO de base et mise en ligne).
 - **Site + parcours métier** : **sur cadrage**.
 - **Outil métier / CRM & automatisations** : **sur devis**.
@@ -25,24 +26,22 @@
 
 - **Zone principale** : Metz, Nancy, Grand Est (France) et Luxembourg.
 - **Interventions à distance** : toute la France et pays francophones.
-- **Disponibilité** : 24h/24, 7j/7.
+- **Contact** : par formulaire ou rendez-vous.
 
 ## Contact
 
-- **Formulaire de contact & audit gratuit** : https://soufianeerd.netlify.app/#contact
+- **Formulaire de contact & audit gratuit** : https://soufianeerd.netlify.app/contact.html
 - **Email direct** : soufiane.erd@gmail.com
 - **Téléphone** : 07 66 16 80 39
 - **Site principal** : https://soufianeerd.netlify.app/
 
 ## Pages principales & Informations légales
 
-- [Accueil & Portfolio](https://soufianeerd.netlify.app/)
-- [Services](https://soufianeerd.netlify.app/#services)
-- [Showreel vidéo](https://soufianeerd.netlify.app/#showreel)
-- [Réalisations](https://soufianeerd.netlify.app/#realisations)
+- [Accueil](https://soufianeerd.netlify.app/)
+- [Services](https://soufianeerd.netlify.app/prestations.html)
 - [Offres & Tarifs](https://soufianeerd.netlify.app/#offres)
-- [Questions fréquentes (FAQ)](https://soufianeerd.netlify.app/#faq)
 - [Mentions légales](https://soufianeerd.netlify.app/mentions-legales.html)
 - [Politique de confidentialité / RGPD](https://soufianeerd.netlify.app/confidentialite.html)
 - [CGV / CGU](https://soufianeerd.netlify.app/cgv-cgu.html)
 - [Gestion des cookies](https://soufianeerd.netlify.app/cookies.html)
+

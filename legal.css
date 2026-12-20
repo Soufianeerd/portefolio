@@ -1,12 +1,12 @@
 :root {
-  --bg: #f5f1ea;
-  --paper: #fffdfa;
+  --bg: #faf9f6;
+  --paper: #fff;
   --ink: #111318;
   --muted: #66686f;
   --line: #ddd7cc;
-  --wine: #7c203d;
-  --wine-dark: #59152b;
-  --soft: #ece8df;
+  --wine: #2456d7;
+  --wine-dark: #1644a7;
+  --soft: #e8eefc;
   --max: 960px;
 }
 
@@ -35,7 +35,7 @@ header {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(245, 241, 234, 0.94);
+  background: rgba(250, 249, 246, 0.96);
   backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--line);
 }

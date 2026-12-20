@@ -1,0 +1,210 @@
+{
+  "paris": [
+    {
+      "file": "paris",
+      "place": "Paris · La tour Eiffel",
+      "alt": "Photographie de La tour Eiffel à Paris",
+      "source": "Skyline_of_Paris_with_the_Eiffel_Tower_2.jpg",
+      "author": "DiscoA340",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "paris-arc",
+      "place": "Paris · Arc de Triomphe",
+      "alt": "Photographie de Arc de Triomphe à Paris",
+      "source": "Arc_de_Triomphe_exterior_view.jpg",
+      "author": "Arunkumar Vijayan",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "paris-notredame",
+      "place": "Paris · Cathédrale Notre-Dame",
+      "alt": "Photographie de Cathédrale Notre-Dame à Paris",
+      "source": "Notre_dame_cathedral,_Paris.jpg",
+      "author": "Natures.natural",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "metz": [
+    {
+      "file": "metz",
+      "place": "Metz · Temple Neuf et Moselle",
+      "alt": "Photographie de Temple Neuf et Moselle à Metz",
+      "source": "Metz_-_View_of_Temple_Neuf,_Moselle_river_and_Cathédrale_Saint_Etienne_from_Moyen_Pont_(Q22690).jpg",
+      "author": "Pieter van Everdingen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "metz-gare",
+      "place": "Metz · Gare de Metz-Ville",
+      "alt": "Photographie de Gare de Metz-Ville à Metz",
+      "source": "Gare_SNCF_Metz.jpg",
+      "author": "Benh LIEU SONG",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "metz-cathedrale",
+      "place": "Metz · Cathédrale Saint-Étienne",
+      "alt": "Photographie de Cathédrale Saint-Étienne à Metz",
+      "source": "Exterior_of_Cathédrale_Saint-Étienne_de_Metz_01.jpg",
+      "author": "Immanuel Giel",
+      "license": "CC0"
+    }
+  ],
+  "nancy": [
+    {
+      "file": "nancy",
+      "place": "Nancy · Place Stanislas",
+      "alt": "Photographie de Place Stanislas à Nancy",
+      "source": "Place-Stanislas.jpg",
+      "author": "Dimitri Destugues",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "nancy-craffe",
+      "place": "Nancy · Porte de la Craffe",
+      "alt": "Photographie de Porte de la Craffe à Nancy",
+      "source": "Porte_de_la_Craffe_face_externe,_Nancy.jpg",
+      "author": "Lantus",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "file": "nancy-pepiniere",
+      "place": "Nancy · Parc de la Pépinière",
+      "alt": "Photographie de Parc de la Pépinière à Nancy",
+      "source": "Parc_de_la_Pépinière_à_Nancy.JPG",
+      "author": "Pierre-Philippe Arnould",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "strasbourg": [
+    {
+      "file": "strasbourg",
+      "place": "Strasbourg · Petite France",
+      "alt": "Photographie de Petite France à Strasbourg",
+      "source": "Petite_France_of_Strasbourg.jpg",
+      "author": "Bohyunlee",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "strasbourg-cathedrale",
+      "place": "Strasbourg · Vue depuis la cathédrale",
+      "alt": "Photographie de Vue depuis la cathédrale à Strasbourg",
+      "source": "2011.09.17.154549_View_Cathedral_Strasbourg.jpg",
+      "author": "Hermann Luyken",
+      "license": "CC0"
+    },
+    {
+      "file": "strasbourg-ponts",
+      "place": "Strasbourg · Ponts Couverts",
+      "alt": "Photographie de Ponts Couverts à Strasbourg",
+      "source": "Strasbourg_08.jpg",
+      "author": "Sniper Zeta",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "luxembourg": [
+    {
+      "file": "luxembourg",
+      "place": "Luxembourg · Vieille ville",
+      "alt": "Photographie de Vieille ville à Luxembourg",
+      "source": "Luxembourg_City_Landscape_Cityscape_Panorama.jpg",
+      "author": "djedj",
+      "license": "CC0"
+    },
+    {
+      "file": "luxembourg-pont",
+      "place": "Luxembourg · Pont Adolphe",
+      "alt": "Photographie de Pont Adolphe à Luxembourg",
+      "source": "Pont_Adolphe_à_Luxembourg_-_panoramio.jpg",
+      "author": "trolvag",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "file": "luxembourg-palais",
+      "place": "Luxembourg · Palais grand-ducal",
+      "alt": "Photographie de Palais grand-ducal à Luxembourg",
+      "source": "Façade_du_Palais_Grand-Ducal,_Luxembourg,_septembre_2025.jpg",
+      "author": "Moncle",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "evry": [
+    {
+      "file": "evry",
+      "place": "Évry-Courcouronnes · Parc du Lac",
+      "alt": "Photographie de Parc du Lac à Évry-Courcouronnes",
+      "source": "Courcouronnes_Parc-Lac.JPG",
+      "author": "Cyrilb1881",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "file": "evry-place",
+      "place": "Évry-Courcouronnes · Place des Droits de l’Homme et du Citoyen",
+      "alt": "Photographie de Place des Droits de l’Homme et du Citoyen à Évry-Courcouronnes",
+      "source": "Place_Droits_Homme_Citoyen_-_Évry-Courcouronnes_(FR91)_-_2024-05-18_-_1.jpg",
+      "author": "Chabe01",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "evry-seine",
+      "place": "Évry-Courcouronnes · Parc des bords de Seine",
+      "alt": "Photographie de Parc des bords de Seine à Évry-Courcouronnes",
+      "source": "EvryParcBordSeine.JPG",
+      "author": "Cyrilb1881",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "amsterdam": [
+    {
+      "file": "amsterdam",
+      "place": "Amsterdam · Maisons des canaux",
+      "alt": "Photographie de Maisons des canaux à Amsterdam",
+      "source": "Amsterdam_houses_2017.jpg",
+      "author": "Linguaddict",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "amsterdam-rijks",
+      "place": "Amsterdam · Rijksmuseum",
+      "alt": "Photographie de Rijksmuseum à Amsterdam",
+      "source": "Rijksmuseum_Amsterdam_-_South_facade_-_Vermeer_exhibition.jpg",
+      "author": "Rlbberlin",
+      "license": "CC0"
+    },
+    {
+      "file": "amsterdam-magere",
+      "place": "Amsterdam · Magere Brug",
+      "alt": "Photographie de Magere Brug à Amsterdam",
+      "source": "Amsterdam_Magere_Brug_3.jpg",
+      "author": "Zairon",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "new-york": [
+    {
+      "file": "ny-times",
+      "place": "New York · Times Square",
+      "alt": "Photographie de Times Square à New York",
+      "source": "Times_Square_at_night,_New_York_City,_October_2024_(2).jpg",
+      "author": "NevinThompson",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "ny-park",
+      "place": "New York · Central Park · Bow Bridge",
+      "alt": "Photographie de Central Park · Bow Bridge à New York",
+      "source": "Bow_Bridge,_Central_Park.jpg",
+      "author": "Son of Groucho",
+      "license": "CC BY 2.0"
+    },
+    {
+      "file": "ny-skyline",
+      "place": "New York · Manhattan · Empire State Building",
+      "alt": "Photographie de Manhattan · Empire State Building à New York",
+      "source": "New_York_skyline_from_Top_of_the_Rock.jpg",
+      "author": "Hugo Maestá",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}
