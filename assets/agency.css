@@ -198,3 +198,18 @@ html[data-motion="off"] .photo-frame img,html[data-motion="off"] .service-detail
 html[data-motion="off"] .cinematic-hero .photo-frame img{transform:none!important;will-change:auto;}
 html[data-motion="off"] .scene-card{transition:none!important;}
 html[data-motion="off"] .motion-reveal.in-view{animation:none!important;}
+/* Refinements after live desktop review: preserve accented glyphs and local landmark. */
+.cinematic-hero h1{line-height:1.04;letter-spacing:-.065em;font-size:clamp(54px,7vw,124px);}
+.experience-heading h2{line-height:1.04;letter-spacing:-.055em;}
+@media(min-width:761px){
+ .cinematic-hero .photo-frame img{position:absolute;inset:0 0 0 auto;width:86%;object-position:center;}
+ .cinematic-hero .photo-frame::after{background:linear-gradient(90deg,#fbfbf9 0%,rgba(251,251,249,.99) 24%,rgba(251,251,249,.92) 36%,rgba(251,251,249,.62) 46%,rgba(251,251,249,.05) 62%,transparent 71%);}
+}
+@media(min-width:761px) and (max-width:1100px){.cinematic-hero h1{font-size:clamp(54px,7.8vw,90px);}}
+@media(max-width:760px){.cinematic-hero h1{font-size:clamp(49px,10.6vw,82px);}}
+@media(max-width:380px){.cinematic-hero h1{font-size:45px;}}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion="off"]) .scene-stage.scene-entered .scene-card[data-pos="-1"],
+ html:not([data-motion="off"]) .scene-stage.scene-entered .scene-card[data-pos="1"]{animation:deck-fan .85s cubic-bezier(.16,1,.3,1) both;}
+ @keyframes deck-fan{from{transform:translateZ(-150px) scale(.7);opacity:.2;}}
+}

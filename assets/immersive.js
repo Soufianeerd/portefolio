@@ -68,8 +68,19 @@
       e.preventDefault();activate(active+(e.key==='ArrowRight'?1:-1),true);cards[active].focus();
     }
   });
+  let touchStart=null;
+  stage.addEventListener('touchstart', e=>{const t=e.changedTouches[0];touchStart={x:t.clientX,y:t.clientY};},{passive:true});
+  stage.addEventListener('touchend', e=>{
+    if(!touchStart)return;
+    const t=e.changedTouches[0], dx=t.clientX-touchStart.x, dy=t.clientY-touchStart.y;touchStart=null;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)activate(active+(dx<0?1:-1),true);
+  },{passive:true});
   activate(0);
   if ('IntersectionObserver' in window) {
+    const entrance=new IntersectionObserver(entries=>{
+      if(entries.some(e=>e.isIntersecting)){if(motion()){stage.classList.add('scene-entered');setTimeout(()=>stage.classList.remove('scene-entered'),950);}entrance.disconnect();}
+    },{threshold:.35});
+    entrance.observe(stage);
     const observer = new IntersectionObserver(entries=>{
       entries.forEach(e=>{if(e.isIntersecting){if(motion())e.target.classList.add('in-view');observer.unobserve(e.target);}});
     },{threshold:.15});
