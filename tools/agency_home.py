@@ -1,24 +1,24 @@
 """Accueil orienté services, sans galerie de créations."""
 import html
+from agency_scenes import scene
 
 def home(profiles, poles):
     esc = html.escape
     service_rows = []
     order = ["digital","growth","commerce","intelligence","it-services","repair","academy","partners"]
     names = {"digital":"Sites web & applications","growth":"Référencement & visibilité","commerce":"E-commerce & parcours clients","intelligence":"IA & automatisation","it-services":"Sécurité & maintenance","repair":"Assistance informatique","academy":"Formation & accompagnement","partners":"Partenariats technologiques"}
-    images = {"digital":"code","growth":"analytics","commerce":"desk","intelligence":"office","it-services":"servers","repair":"office","academy":"workspace","partners":"workspace"}
     for pole in sorted(poles, key=lambda p: order.index(p["id"])):
         key = pole["id"]
         i = order.index(key)
         caps = "".join(f"<li>{esc(v)}</li>" for v in pole["capabilities"])
-        photo = f'<div class="service-image"><img src="assets/photographs/{images[key]}.webp" width="1200" height="800" loading="lazy" alt=""></div>' if i < 4 else ""
+        photo = scene(key)
         kind = " service-feature" if i < 4 else " service-compact"
         service_rows.append(f'''<article class="service-article{kind} motion-reveal">
             {photo}<div class="service-content">
             <h3>{esc(names[key])}</h3>
             <p>{esc(pole['description'])}</p>
             <details class="service-detail" id="pole-{esc(key)}">
-            <summary><span>Découvrir le service</span><span class="service-plus" aria-hidden="true"></span></summary>
+            <summary aria-label="Découvrir : {esc(names[key])}"><span>Découvrir le service</span><span class="service-plus" aria-hidden="true"></span></summary>
             <div class="service-expanded"><ul>{caps}</ul><a href="{esc(pole['ctaHref'])}" class="service-link">Parler de ce service <span aria-hidden="true">↗</span></a></div>
             </details></div>
         </article>''')
@@ -32,12 +32,12 @@ def home(profiles, poles):
       <div class="hero-copy">
         <div class="hero-lead">
           <p class="agency-kicker">Agence digitale indépendante</p>
-          <h1 id="hero-title"><span>Votre ambition,</span><span>notre expertise digitale.</span></h1>
+          <h1 id="hero-title"><span>Des outils numériques</span><span>qui simplifient votre activité.</span></h1>
         </div>
         <div class="hero-aside">
           <p class="agency-intro">Sites web, solutions métier, visibilité et intelligence artificielle. De la création à la maintenance.</p>
           <div class="agency-actions">
-            <a class="btn primary" href="devis.html">Parlons de votre projet <span aria-hidden="true">↗</span></a>
+            <a class="btn primary" href="contact.html">Parlons de votre projet <span aria-hidden="true">↗</span></a>
             <a class="agency-text-link" href="#services">Explorer les services <span aria-hidden="true">↓</span></a>
           </div>
         </div>
@@ -49,6 +49,7 @@ def home(profiles, poles):
         <div class="editorial-services" id="poles">''' + "".join(service_rows) + '''</div>
       </div>
     </section>
+    <section class="agency-method" aria-labelledby="method-title"><div class="wrap"><div class="experience-heading motion-reveal"><div><p class="agency-kicker">Notre méthode</p><h2 id="method-title">Du besoin<br>à la mise en service.</h2></div></div><ol class="method-timeline"><li class="motion-reveal"><h3>Comprendre</h3><p>Un échange sur votre activité et vos contraintes.</p></li><li class="motion-reveal"><h3>Concevoir</h3><p>Un périmètre et un devis avant de commencer.</p></li><li class="motion-reveal"><h3>Construire</h3><p>Une solution testée, adaptée et documentée.</p></li><li class="motion-reveal"><h3>Accompagner</h3><p>Prise en main et suivi selon le contrat.</p></li></ol></div></section>
     <section class="agency-offers" id="offres" aria-labelledby="offres-title">
       <div class="wrap">
         <div class="agency-section-head motion-reveal"><div><p class="agency-kicker">Tarifs de départ</p><h2 id="offres-title">Un budget clair.<br>Dès le départ.</h2></div><p>Un devis adapté à votre besoin, avant chaque mission.</p></div>

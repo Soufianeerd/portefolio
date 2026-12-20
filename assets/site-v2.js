@@ -366,6 +366,8 @@
         message: String(f.get("message") || "").trim(),
         website_hp: String(f.get("website_hp") || "")
       };
+      var timeline=String(f.get("timeline") || "").trim();
+      if(timeline) payload.message += "\nÉchéance souhaitée : " + timeline;
       if (sim && form.closest("#devis")) {
         var r = $("input[name=service]:checked", sim);
         var keys = $all("input[name=option]:checked", sim).map(function (c) { return c.value; });
@@ -386,7 +388,7 @@
       }
       btn.disabled = true;
       status.dataset.kind = "";
-      status.textContent = "Envoi en cours…";
+      status.textContent = "Transmission de votre demande…";
 
       var submitPromise;
       if (API) {

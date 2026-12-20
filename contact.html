@@ -27,6 +27,7 @@ if(g("site-motion")==="off")d.dataset.motion="off";})();
   <script src="config.js"></script>
   <script src="assets/site-v2.js" defer></script>
   <script src="business-os.js" defer></script>
+  <script src="assets/journey.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu principal</a>
@@ -75,30 +76,39 @@ if(g("site-motion")==="off")d.dataset.motion="off";})();
         </div>
 
         <div class="split-2">
-          <form class="panel" name="contact" method="POST" data-netlify="true" netlify-honeypot="website_hp" data-lead novalidate aria-label="Formulaire de contact">
+          <form class="panel lead-journey" name="contact" method="POST" data-netlify="true" netlify-honeypot="website_hp" data-lead data-journey novalidate aria-label="Formulaire de contact">
             <input type="hidden" name="form-name" value="contact">
-            <div class="field"><label for="c-name">Nom et prénom</label><input id="c-name" name="full_name" type="text" autocomplete="name" required></div>
-            <div class="field"><label for="c-email">Adresse email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
-            <div class="field"><label for="c-phone">Téléphone (facultatif)</label><input id="c-phone" name="phone" type="tel" autocomplete="tel"></div>
-            <div class="field"><label for="c-company">Entreprise / association (facultatif)</label><input id="c-company" name="company" type="text" autocomplete="organization"></div>
-            <div class="field"><label for="c-site">Site web actuel (facultatif)</label><input id="c-site" name="website_url" type="url" inputmode="url" placeholder="https://"></div>
-            <div class="field">
-              <label for="c-interest">Pôle ou sujet principal</label>
-              <select id="c-interest" name="service_interest">
-                <option value="site-web">Digital — Site web ou espace client</option>
-                <option value="whatsapp-sales">Commerce — Commande, carte QR ou parcours métier</option>
-                <option value="api-b2b">Intelligence / SaaS — Outil métier, CRM ou automatisation</option>
-                <option value="audit-securite-rgpd">IT Services — Audit sécurité &amp; RGPD offert</option>
-                <option value="maintenance">IT Services — Maintenance &amp; suivi mensuel</option>
-                <option value="avis-google">Growth — Visibilité locale, SEO &amp; GEO</option>
-                <option value="autre" selected>Repair / Academy / Partners / Autre demande</option>
-              </select>
-            </div>
-            <div class="field"><label for="c-msg">Votre message</label><textarea id="c-msg" name="message" required placeholder="Expliquez en quelques lignes votre activité, votre objectif ou le problème à résoudre…"></textarea></div>
+            <div class="journey-progress" hidden><span data-journey-count>Étape 1 sur 3</span><progress max="3" value="1" aria-label="Progression de votre demande"></progress></div>
+            <fieldset data-journey-step>
+              <legend>Quel est votre besoin ?</legend>
+              <div class="field"><label for="c-interest">Votre projet</label>
+                <select id="c-interest" name="service_interest">
+                  <option value="site-web">Site web ou espace client</option>
+                  <option value="whatsapp-sales">Commerce ou commande en ligne</option>
+                  <option value="api-b2b">Logiciel métier, CRM ou automatisation IA</option>
+                  <option value="audit-securite-rgpd">Audit sécurité et RGPD</option>
+                  <option value="maintenance">Maintenance et suivi</option>
+                  <option value="avis-google">Visibilité locale, SEO et GEO</option>
+                  <option value="autre" selected>Autre demande</option>
+                </select>
+              </div>
+            </fieldset>
+            <fieldset data-journey-step>
+              <legend>Parlez-nous de votre projet.</legend>
+              <div class="field"><label for="c-msg">Votre objectif</label><textarea id="c-msg" name="message" minlength="5" required placeholder="En quelques mots…"></textarea></div>
+              <div class="field"><label for="c-time">Pour quand ? (facultatif)</label><select id="c-time" name="timeline"><option value="">Pas encore défini</option><option>Dans les prochaines semaines</option><option>Dans les trois prochains mois</option><option>Plus tard</option></select></div>
+            </fieldset>
+            <fieldset data-journey-step>
+              <legend>Comment vous recontacter ?</legend>
+              <div class="field"><label for="c-name">Nom et prénom</label><input id="c-name" name="full_name" type="text" autocomplete="name" minlength="2" required></div>
+              <div class="field"><label for="c-email">Adresse email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+              <div class="field"><label for="c-phone">Téléphone (facultatif)</label><input id="c-phone" name="phone" type="tel" autocomplete="tel"></div>
+              <details class="journey-optional"><summary>Ajouter les informations de mon entreprise (facultatif)</summary><div class="field"><label for="c-company">Entreprise / association</label><input id="c-company" name="company" type="text" autocomplete="organization"></div><div class="field"><label for="c-site">Site web actuel</label><input id="c-site" name="website_url" type="url" inputmode="url" placeholder="https://"></div></details>
+            </fieldset>
             <input class="hp" name="website_hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <button class="btn primary" type="submit" style="width:100%">Envoyer ma demande →</button>
-            <p class="status-msg" role="status"></p>
-            <p class="note">Aucune donnée revendue ; conservation limitée au traitement de votre demande (<a href="confidentialite.html">confidentialité</a>).</p>
+            <div class="journey-actions"><button type="button" class="btn secondary" data-journey-back hidden>Retour</button><button type="button" class="btn primary" data-journey-next hidden>Continuer →</button><button class="btn primary" type="submit">Envoyer ma demande →</button></div>
+            <p class="status-msg" role="status" aria-live="polite"></p>
+            <p class="note">Vos données servent uniquement au traitement de votre demande (<a href="confidentialite.html">confidentialité</a>).</p>
           </form>
 
           <aside class="panel">

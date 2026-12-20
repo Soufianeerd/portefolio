@@ -34,22 +34,27 @@ const API = "https://admin.example.test";
           }
           return route.continue();
         });
+        async function complete(message){
+          await page.locator('[data-journey-next]').click();
+          await page.locator("#c-msg").fill(message);
+          await page.locator('[data-journey-next]').click();
+          await page.locator("#c-name").fill("Recette fictive");
+          await page.locator("#c-email").fill("test@fixture.example");
+        }
         const response = await page.goto(new URL("contact.html", BASE).href);
         assert(response?.ok());
-        await page.locator("#c-name").fill("Recette fictive");
-        await page.locator("#c-email").fill("test@fixture.example");
-        await page.locator("#c-msg").fill("Demande de recette sans envoi réel.");
+        await complete("Demande de recette sans envoi réel.");
         await page.locator("form[data-lead] button[type=submit]").click();
         await page.locator('.status-msg[data-kind="ok"]').waitFor();
         assert.equal(apiCalls, 1);
         assert.equal(lastPayload.email, "test@fixture.example");
         assert.equal(netlifyCalls, 0);
         outcome = 503;
-        await page.locator("#c-name").fill("Recette fictive");
-        await page.locator("#c-email").fill("test@fixture.example");
-        await page.locator("#c-msg").fill("Recette échec volontaire.");
+        await page.reload();
+        await complete("Recette échec volontaire.");
         await page.locator("form[data-lead] button[type=submit]").click();
         await page.locator('.status-msg[data-kind="error"]').waitFor();
+        assert.equal(await page.locator("#c-email").inputValue(), "test@fixture.example");
         assert.equal(apiCalls, 2);
         assert.equal(netlifyCalls, 0, "Never retry a failed API submission via Netlify");
         assert.equal(await page.locator("[data-client-space]").first().getAttribute("href"), "contact.html");
@@ -58,9 +63,7 @@ const API = "https://admin.example.test";
           contentType: "application/javascript", body: 'window.BUSINESS_OS_URL = "";'
         }));
         await page.goto(new URL("contact.html", BASE).href);
-        await page.locator("#c-name").fill("Recette fictive");
-        await page.locator("#c-email").fill("test@fixture.example");
-        await page.locator("#c-msg").fill("Recette fallback explicite.");
+        await complete("Recette fallback explicite.");
         await page.locator("form[data-lead] button[type=submit]").click();
         await page.locator('.status-msg[data-kind="ok"]').waitFor();
         assert.equal(netlifyCalls, 1);

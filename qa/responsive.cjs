@@ -40,6 +40,8 @@ const sizes=[{width:1440,height:900},{width:768,height:1024},{width:390,height:8
  assert.equal(await page.locator('.project-card,.project,[data-living-world],.lw-scene').count(),0,'No project showcase or synthetic skyline');
  assert.equal(await page.locator('a[href*="realisations.html"], a[href*="demos/"], a[href*="showreel"]').count(),0,'No public creation links');
  assert.equal(await page.locator('.service-detail').count(),8);
+ assert.equal(await page.locator('.demo-scene').count(),8);
+ assert.equal(await page.locator('.demo-scene figcaption').count(),8);
  assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
  const scene=page.locator('[data-local-photo]');
  const waitScene=async name=>{await page.locator('[data-local-photo][data-state="ready"][data-scene="'+name+'"]').waitFor({state:'attached',timeout:12000});await page.locator('#local-image').evaluate(img=>img.decode());};
