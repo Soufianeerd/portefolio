@@ -9,20 +9,20 @@ from __future__ import annotations
 import html
 import json
 from pathlib import Path
-from editorial_home import editorialize_home
+from agency_home import home
+from agency_credits import credits
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE_URL = "https://soufianeerd.netlify.app"
 
 # Nom d'enseigne adaptable facilement (NAFIS reste uniquement un nom de travail interne)
-BRAND_SHORT = "SER Studio"
-BRAND_SUB = "Ingénierie · Systèmes · IA"
+BRAND_SHORT = "Soufiane El Rhadi"
+BRAND_SUB = "Agence digitale indépendante"
 BRAND_LEGAL = "Soufiane El Rhadi — Entreprise technologique indépendante"
 
 NAV = [
     ("index.html", "Accueil"),
-    ("prestations.html", "Prestations"),
-    ("realisations.html", "Réalisations"),
+    ("prestations.html", "Services"),
     ("devis.html", "Simulateur"),
     ("agence.html", "Entreprise"),
     ("contact.html", "Contact"),
@@ -41,14 +41,13 @@ ICONS = {
 
 BOOT = """<script>
 (function(){var d=document.documentElement;d.classList.add("js");var g=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
-var q=new URLSearchParams(location.search);var t=q.get("theme")||g("site-theme")||"dark";
+var q=new URLSearchParams(location.search);var t=q.get("theme")||g("agency-theme-v3")||"light";
 d.dataset.theme=t==="system"?(matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"):(t==="light"?"light":"dark");
-d.dataset.direction=q.get("direction")||g("site-direction")||"obsidian";
+d.dataset.direction=q.get("direction")||"daylight";
 if(g("site-motion")==="off")d.dataset.motion="off";})();
 </script>"""
 
 POLES = json.loads((ROOT / "data" / "poles.json").read_text(encoding="utf-8"))
-PROJECTS = json.loads((ROOT / "data" / "projects.json").read_text(encoding="utf-8"))
 
 PROFILES = [
     (
@@ -68,7 +67,7 @@ PROFILES = [
         "commerces",
         "Commerces & restaurants",
         "Des parcours mobiles fluides qui transforment les recherches locales en réservations et commandes.",
-        "Expérience prouvée sur des projets concrets comme Maddak OS, Tanti Gusti II, La Gazella ou SFPAuto : cartes QR, commande en ligne et gestion établissement.",
+        "Cartes QR, commande en ligne et gestion établissement : des solutions adaptées aux commerces et restaurants.",
         [
             ("Carte QR, commande & click-and-collect", "Parcours mobile instantané, multilingue si besoin, relié à votre organisation en salle ou boutique."),
             ("E-commerce sécurisé", "Catalogue, variantes, paiement Stripe, gestion des stocks et back-office clair."),
@@ -81,7 +80,7 @@ PROFILES = [
         "pme",
         "PME, cabinets & indépendants",
         "Remplacer les tableurs dispersés et ressaisies manuelles par des outils métier fiables.",
-        "Sites web professionnels, simulateurs de devis, CRM sur mesure (type MonService), automatisations supervisées et sécurité informatique.",
+        "Sites web professionnels, simulateurs de devis, CRM sur mesure, automatisations supervisées et sécurité informatique.",
         [
             ("Outils métier développés par étapes", "Clients, dossiers, devis, planning et portails clients isolés, livrés de façon incrémentale."),
             ("Automatisations & IA maîtrisées", "Veille, relances, synthèses et workflows sous contrôle humain strict."),
@@ -174,14 +173,14 @@ def render_page(path: str, title: str, description: str, body: str, current: str
         for href, label in NAV
     )
     canonical = SITE_URL + "/" + ("" if path == "index.html" else path)
-    lw_script = '  <script src="assets/living-world.js" defer></script>\n' if include_lw else ""
+    lw_script = '  <script src="assets/local-photographs.js" defer></script>\n' if include_lw else ""
     json_ld = ""
     if path == "index.html":
         json_ld = """  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "SER Studio — Soufiane El Rhadi",
+    "name": "Soufiane El Rhadi — Agence digitale",
     "url": "https://soufianeerd.netlify.app/",
     "logo": "https://soufianeerd.netlify.app/logo-sr.png",
     "areaServed": ["Metz", "Nancy", "Grand Est", "Luxembourg", "France"],
@@ -193,7 +192,7 @@ def render_page(path: str, title: str, description: str, body: str, current: str
 """
 
     doc = f"""<!doctype html>
-<html lang="fr" data-theme="dark" data-direction="obsidian">
+<html lang="fr" data-theme="light" data-direction="daylight">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -204,13 +203,14 @@ def render_page(path: str, title: str, description: str, body: str, current: str
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(description)}">
   <meta property="og:url" content="{canonical}">
-  <meta property="og:image" content="{SITE_URL}/showreel-poster.webp">
-  <meta name="theme-color" content="#05070c">
+  <meta property="og:image" content="{SITE_URL}/assets/photographs/desk.webp">
+  <meta name="theme-color" content="#faf9f6">
   <link rel="preload" href="assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="logo-sr.png">
   {BOOT}
   <link rel="stylesheet" href="assets/site-v2.css">
+  <link rel="stylesheet" href="assets/agency.css">
 {json_ld}  <script src="config.js"></script>
 {lw_script}  <script src="assets/site-v2.js" defer></script>
   <script src="business-os.js" defer></script>
@@ -265,9 +265,8 @@ def render_page(path: str, title: str, description: str, body: str, current: str
           <ul>
             <li><a href="index.html#poles">Les 8 pôles</a></li>
             <li><a href="prestations.html">Prestations &amp; tarifs</a></li>
-            <li><a href="realisations.html">Réalisations</a></li>
             <li><a href="devis.html">Simulateur de devis</a></li>
-            <li><a href="previews/directions.html">Directions graphiques</a></li>
+            <li><a href="credits-photos.html">Crédits photographiques</a></li>
           </ul>
         </div>
         <div>
@@ -298,12 +297,6 @@ def render_page(path: str, title: str, description: str, body: str, current: str
             <option value="dark">Sombre</option>
             <option value="light">Clair</option>
             <option value="system">Système</option>
-          </select>
-          <label class="sr-only" for="pref-direction">Direction artistique</label>
-          <select id="pref-direction" aria-label="Direction artistique">
-            <option value="obsidian">Obsidian Precision</option>
-            <option value="daylight">Daylight Editorial</option>
-            <option value="swiss">Sovereign Swiss</option>
           </select>
           <button id="pref-motion" class="chip" type="button" aria-pressed="false">Réduire les animations</button>
         </div>
@@ -356,222 +349,32 @@ def build() -> None:
         </div>"""
         )
 
-    featured_cards = "\n".join(render_project_card(p) for p in PROJECTS if p.get("featured"))
-    all_cards = "\n".join(render_project_card(p) for p in PROJECTS)
     poles_html = render_poles()
 
     # ============================== 1. INDEX.HTML ==============================
-    index_body = f"""    <section class="hero-world" data-living-world aria-labelledby="hero-title">
-      <div class="lw-scene" aria-hidden="true"></div>
-      <div class="wrap hero-inner">
-        <div class="lw-bar">
-          <div class="lw-pill" aria-live="polite">
-            <span class="lw-dot" aria-hidden="true"></span>
-            <span>Living World · <span data-lw-summary>Metz · chargement…</span></span>
-          </div>
-          <div class="lw-actions">
-            <button class="lw-btn" type="button" data-lw-consent>Adapter à ma ville</button>
-            <button class="lw-btn" type="button" data-lw-toggle aria-expanded="false" aria-controls="lw-studio">Personnaliser l'ambiance ▾</button>
-          </div>
-        </div>
-
-        <div id="lw-studio" class="lw-panel" data-lw-panel hidden>
-          <div class="lw-grid">
-            <div class="lw-field">
-              <label for="lw-city">Ville &amp; monuments</label>
-              <select id="lw-city" data-lw-select="city">
-                <option value="metz">Metz (Cathédrale &amp; Pompidou)</option>
-                <option value="nancy">Nancy (Place Stanislas &amp; Arc Héré)</option>
-                <option value="strasbourg">Strasbourg (Notre-Dame &amp; Petite France)</option>
-                <option value="luxembourg">Luxembourg (Pont Adolphe &amp; Kirchberg)</option>
-                <option value="paris">Paris (Tour Eiffel &amp; Invalides)</option>
-                <option value="horizon">Horizon neutre (sans ville)</option>
-              </select>
-            </div>
-            <div class="lw-field">
-              <label for="lw-phase">Heure / Lumière</label>
-              <select id="lw-phase" data-lw-select="phase">
-                <option value="dawn">Aube</option>
-                <option value="day">Jour</option>
-                <option value="dusk">Crépuscule</option>
-                <option value="night">Nuit</option>
-              </select>
-            </div>
-            <div class="lw-field">
-              <label for="lw-weather">Météo</label>
-              <select id="lw-weather" data-lw-select="weather">
-                <option value="clear">Ciel clair</option>
-                <option value="cloudy">Nuageux</option>
-                <option value="rain">Pluie</option>
-                <option value="snow">Neige</option>
-                <option value="fog">Brume</option>
-              </select>
-            </div>
-            <div class="lw-field">
-              <label for="lw-season">Saison</label>
-              <select id="lw-season" data-lw-select="season">
-                <option value="spring">Printemps</option>
-                <option value="summer">Été</option>
-                <option value="autumn">Automne</option>
-                <option value="winter">Hiver</option>
-              </select>
-            </div>
-            <div class="lw-field">
-              <label for="lw-event">Thème événementiel</label>
-              <select id="lw-event" data-lw-select="event">
-                <option value="standard">Standard</option>
-                <option value="winter-lights">Lumières d'hiver</option>
-                <option value="tech-launch">Rentrée Tech</option>
-                <option value="cyber-week">Semaine Cybersécurité</option>
-                <option value="nocturne">Nocturne Studio</option>
-              </select>
-            </div>
-          </div>
-          <div class="lw-panel-foot">
-            <span>Monuments affichés : <strong data-lw-landmark>Cathédrale Saint-Étienne · Centre Pompidou-Metz</strong> · <span data-lw-status>Aucune position GPS collectée sans votre clic.</span></span>
-            <button class="lw-btn" type="button" data-lw-reset>Réinitialiser (Auto)</button>
-          </div>
-        </div>
-
-        <div class="hero-content">
-          <p class="eyebrow">Ingénierie numérique · 8 pôles · Grand Est &amp; Luxembourg</p>
-          <h1 id="hero-title" class="display">Des systèmes, produits et IA <span class="grad">construits pour votre métier.</span></h1>
-          <p class="lede">Nous concevons des sites rapides, des outils métier sur mesure, des solutions commerce et des automatisations maîtrisées pour les associations, commerces, restaurants et PME — avec un seul interlocuteur, du cadrage à la maintenance.</p>
-          <div class="hero-cta">
-            <a class="btn primary" href="devis.html">Simuler mon projet →</a>
-            <a class="btn secondary" href="realisations.html">Explorer les réalisations</a>
-            <a class="btn secondary" href="#poles">Découvrir les 8 pôles</a>
-          </div>
-        </div>
-
-        <div class="hero-metrics" aria-label="Repères factuels de l'entreprise">
-          <div class="metric"><b>8 pôles</b><span>Digital, IT, IA, Commerce, Growth, Repair, Academy, Partners</span></div>
-          <div class="metric"><b>12+ projets</b><span>Sites publiés, SaaS métier et démos ouvrables directement</span></div>
-          <div class="metric"><b>100 % souverain</b><span>Code propre, zéro traceur pub, hébergement UE privilégié</span></div>
-          <div class="metric"><b>Audit offert</b><span>Diagnostic sécurité &amp; RGPD noté sur 100 sans engagement</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="profils" aria-labelledby="profils-title">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <p class="eyebrow">Parcours par besoin</p>
-            <h2 id="profils-title">Une réponse concrète selon votre structure.</h2>
-          </div>
-          <p>Sélectionnez votre profil pour voir ce que nous déployons réellement et par où commencer sans sur-investir.</p>
-        </div>
-        <div class="tabs" role="tablist" aria-label="Profils d'organisations">
-{profile_tabs_html}
-        </div>
-{"".join(profile_panels_html)}
-      </div>
-    </section>
-
-    <section class="section" id="poles" aria-labelledby="poles-title">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <p class="eyebrow">Architecture d'entreprise</p>
-            <h2 id="poles-title">Huit pôles complémentaires, zéro promesse floue.</h2>
-          </div>
-          <p>Chaque pôle indique clairement son niveau de disponibilité actuel : prestation immédiatement mobilisable, sur demande ou sous convention.</p>
-        </div>
-        <div class="bento-poles">
-{poles_html}
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="realisations-home" aria-labelledby="work-title">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <p class="eyebrow">Preuves réelles</p>
-            <h2 id="work-title">Réalisations &amp; produits existants.</h2>
-          </div>
-          <p>Captures réelles des projets publics et démonstrations sur données fictives. Aucun faux témoignage ni capture inventée.</p>
-        </div>
-        <div class="projects-grid">
-{featured_cards}
-        </div>
-        <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px">
-          <a class="btn primary" href="realisations.html">Voir les 12 réalisations &amp; le showreel →</a>
-          <a class="btn secondary" href="previews/directions.html">Comparer les 3 directions graphiques</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="offres-home-title">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <p class="eyebrow">Transparence</p>
-            <h2 id="offres-home-title">Prestations autorisées &amp; cadrage clair.</h2>
-          </div>
-          <p>Seuls les tarifs validés sont affichés. Chaque projet spécifique fait l'objet d'un devis écrit précisant le périmètre, les délais et le régime de TVA.</p>
-        </div>
-        <div id="offers" data-limit-activities="2" data-limit="3" aria-live="polite"><p class="note">Chargement des prestations…</p></div>
-        <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px">
-          <a class="btn primary" href="devis.html">Ouvrir le simulateur de devis →</a>
-          <a class="btn secondary" href="prestations.html">Toutes les prestations</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="methode-title">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <p class="eyebrow">Ingénierie &amp; suivi</p>
-            <h2 id="methode-title">Quatre étapes lisibles du diagnostic à l'exploitation.</h2>
-          </div>
-          <p>Vous gardez la maîtrise de votre calendrier, de votre budget et de vos accès techniques à chaque étape.</p>
-        </div>
-        <ol class="steps-grid">
-          <li class="reveal"><h3>Diagnostiquer</h3><p>Un échange direct ou un audit sécurité &amp; RGPD offert pour identifier les vrais leviers prioritaires.</p></li>
-          <li class="reveal"><h3>Cadrer par écrit</h3><p>Périmètre précis, livrables, montant total et jalons validés avant d'écrire la première ligne.</p></li>
-          <li class="reveal"><h3>Construire &amp; tester</h3><p>Aperçus fonctionnels réguliers sur environnement de prévisualisation, contrôles mobile et sécurité.</p></li>
-          <li class="reveal"><h3>Déployer &amp; suivre</h3><p>Mise en ligne maîtrisée, prise en main de votre équipe, sauvegardes et accompagnement continu.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section" style="border-bottom:0">
-      <div class="wrap">
-        <div class="cta-banner">
-          <div>
-            <p class="eyebrow" style="margin-bottom:10px">Prêt à structurer votre projet ?</p>
-            <h2>Obtenez une estimation claire en 2 minutes.</h2>
-            <p>Simulez votre besoin en ligne ou décrivez directement votre situation : réponse humaine sous un jour ouvré.</p>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:12px">
-            <a class="btn primary" href="devis.html">Simuler un devis →</a>
-            <a class="btn secondary" href="contact.html">Prendre contact</a>
-          </div>
-        </div>
-      </div>
-    </section>"""
+    profiles = f"""<div class="tabs" role="tablist" aria-label="Profils d'organisations">{profile_tabs_html}</div>{"".join(profile_panels_html)}"""
+    index_body = home(profiles, POLES)
 
     render_page(
         "index.html",
         f"{BRAND_SHORT} — Entreprise technologique : Digital, IT, IA, Commerce & 8 pôles",
         "Entreprise technologique dans le Grand Est et au Luxembourg : sites web, outils métier, e-commerce, sécurité RGPD, automatisations et IA maîtrisée.",
-        editorialize_home(index_body),
+        index_body,
         "index.html",
         include_lw=True,
     )
+
+    render_page("credits-photos.html", "Crédits photographiques", "Sources et licences des photographies.", credits(), "")
 
     # ============================== 2. PRESTATIONS.HTML ==============================
     prestations_body = """    <section class="section" aria-labelledby="titre">
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <p class="eyebrow">Catalogue autorisé</p>
-            <h1 id="titre">Prestations &amp; tarifs validés.</h1>
+            <p class="eyebrow">Nos services</p>
+            <h1 id="titre">Services &amp; tarifs.</h1>
           </div>
-          <p>Seuls les tarifs formellement autorisés sont publiés. Toute prestation en cours de cadrage ou dépendant du périmètre exact est proposée sur devis écrit.</p>
+          <p>Découvrez les prestations adaptées à votre activité. Les projets sur mesure font l’objet d’un devis écrit.</p>
         </div>
         <div id="offers" aria-live="polite"><p class="note">Chargement des prestations…</p></div>
         <p id="catalogue-meta" class="note" style="margin-top:28px"></p>
@@ -587,43 +390,8 @@ def build() -> None:
     )
 
     # ============================== 3. REALISATIONS.HTML ==============================
-    realisations_body = f"""    <section class="section" aria-labelledby="titre">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <p class="eyebrow">Portfolio vérifiable</p>
-            <h1 id="titre">Des réalisations concrètes, ouvrables et documentées.</h1>
-          </div>
-          <p>Sites publiés en production, applications métier, démonstrations interactives sur données fictives et architectures e-commerce.</p>
-        </div>
-
-        <figure class="reel reveal">
-          <video controls preload="none" poster="showreel-poster.webp" playsinline>
-            <source src="showreel-soufiane.mp4" type="video/mp4">
-            Votre navigateur ne prend pas en charge la lecture vidéo.
-          </video>
-        </figure>
-
-        <div class="filter-row" role="group" aria-label="Filtrer les réalisations">
-          <button class="chip" type="button" data-proj-filter="all" aria-pressed="true">Tout ({len(PROJECTS)})</button>
-          <button class="chip" type="button" data-proj-filter="outil" aria-pressed="false">Outils métier &amp; SaaS</button>
-          <button class="chip" type="button" data-proj-filter="commerce" aria-pressed="false">Commerce &amp; Restauration</button>
-          <button class="chip" type="button" data-proj-filter="site" aria-pressed="false">Sites &amp; parcours</button>
-        </div>
-
-        <div class="projects-grid">
-{all_cards}
-        </div>
-      </div>
-    </section>"""
-
-    render_page(
-        "realisations.html",
-        f"Réalisations — {BRAND_SHORT}",
-        "Projets réalisés : Maddak OS, La Gazella, Tanti Gusti II, MonService, MyEvent's, iApsal Flutter, Château de Saulxures, Gesall Workshop et plus.",
-        realisations_body,
-        "realisations.html",
-    )
+    # Former portfolio route is kept as a migration target; no projects displayed.
+    render_page("realisations.html", f"Services — {BRAND_SHORT}", "Découvrez les services de l’agence digitale.", prestations_body, "prestations.html")
 
     # ============================== 4. DEVIS.HTML ==============================
     devis_body = """    <section class="section" id="devis" aria-labelledby="titre">
@@ -700,7 +468,7 @@ def build() -> None:
             <h3 style="margin:24px 0 10px;font-size:18px">Principes non négociables</h3>
             <ul class="profile-list">
               <li><b>Clarté contractuelle</b>Périmètre, livrables et prix validés par écrit avant démarrage.</li>
-              <li><b>Zéro chiffre inventé</b>Seules des réalisations ouvrables et des capacités réellement prêtes sont présentées.</li>
+              <li><b>Zéro chiffre inventé</b>Les prestations sont cadrées selon les besoins et les capacités disponibles.</li>
               <li><b>Sécurité &amp; RGPD natifs</b>Isolation des données clients, hébergement européen privilégié, zéro traceur publicitaire.</li>
               <li><b>Contrôle humain sur l'IA</b>Les automatisations et assistants assistent la décision sans jamais agir à l'aveugle.</li>
             </ul>
@@ -713,7 +481,6 @@ def build() -> None:
             <div style="margin-top:20px;display:grid;gap:10px">
               <a class="btn primary" href="devis.html">Estimer un projet →</a>
               <a class="btn secondary" href="contact.html">Prendre rendez-vous / écrire</a>
-              <a class="btn secondary" href="previews/directions.html">Voir les 3 directions visuelles</a>
             </div>
           </aside>
         </div>
@@ -803,3 +570,4 @@ def build() -> None:
 if __name__ == "__main__":
     build()
     print("Pages v2 générées avec succès.")
+

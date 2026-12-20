@@ -55,7 +55,7 @@
     var effective = resolveTheme(mode);
     doc.dataset.theme = effective;
     doc.dataset.themeMode = mode;
-    store("site-theme", mode);
+    store("agency-theme-v3", mode);
     if (themeSel) themeSel.value = mode;
     if (themeBtn) {
       themeBtn.setAttribute("aria-label", effective === "dark" ? "Passer en thème clair" : "Passer en thème sombre");
@@ -78,7 +78,7 @@
   else if (dirSel) dirSel.value = doc.dataset.direction || "obsidian";
 
   if (qs.get("theme")) applyTheme(qs.get("theme"));
-  else applyTheme(store("site-theme") || doc.dataset.theme || "dark");
+  else applyTheme(store("agency-theme-v3") || doc.dataset.theme || "dark");
 
   if (themeBtn) {
     themeBtn.addEventListener("click", function () {
@@ -438,3 +438,4 @@
   var yearEl = $("[data-year]");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 })();
+

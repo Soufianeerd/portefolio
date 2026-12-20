@@ -1,33 +1,34 @@
 <!doctype html>
-<html lang="fr" data-theme="dark" data-direction="obsidian">
+<html lang="fr" data-theme="light" data-direction="daylight">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SER Studio — Entreprise technologique : Digital, IT, IA, Commerce &amp; 8 pôles</title>
+  <title>Soufiane El Rhadi — Entreprise technologique : Digital, IT, IA, Commerce &amp; 8 pôles</title>
   <meta name="description" content="Entreprise technologique dans le Grand Est et au Luxembourg : sites web, outils métier, e-commerce, sécurité RGPD, automatisations et IA maîtrisée.">
   <link rel="canonical" href="https://soufianeerd.netlify.app/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="SER Studio — Entreprise technologique : Digital, IT, IA, Commerce &amp; 8 pôles">
+  <meta property="og:title" content="Soufiane El Rhadi — Entreprise technologique : Digital, IT, IA, Commerce &amp; 8 pôles">
   <meta property="og:description" content="Entreprise technologique dans le Grand Est et au Luxembourg : sites web, outils métier, e-commerce, sécurité RGPD, automatisations et IA maîtrisée.">
   <meta property="og:url" content="https://soufianeerd.netlify.app/">
-  <meta property="og:image" content="https://soufianeerd.netlify.app/showreel-poster.webp">
-  <meta name="theme-color" content="#05070c">
+  <meta property="og:image" content="https://soufianeerd.netlify.app/assets/photographs/desk.webp">
+  <meta name="theme-color" content="#faf9f6">
   <link rel="preload" href="assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="logo-sr.png">
   <script>
 (function(){var d=document.documentElement;d.classList.add("js");var g=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
-var q=new URLSearchParams(location.search);var t=q.get("theme")||g("site-theme")||"dark";
+var q=new URLSearchParams(location.search);var t=q.get("theme")||g("agency-theme-v3")||"light";
 d.dataset.theme=t==="system"?(matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"):(t==="light"?"light":"dark");
-d.dataset.direction=q.get("direction")||g("site-direction")||"obsidian";
+d.dataset.direction=q.get("direction")||"daylight";
 if(g("site-motion")==="off")d.dataset.motion="off";})();
 </script>
   <link rel="stylesheet" href="assets/site-v2.css">
+  <link rel="stylesheet" href="assets/agency.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "SER Studio — Soufiane El Rhadi",
+    "name": "Soufiane El Rhadi — Agence digitale",
     "url": "https://soufianeerd.netlify.app/",
     "logo": "https://soufianeerd.netlify.app/logo-sr.png",
     "areaServed": ["Metz", "Nancy", "Grand Est", "Luxembourg", "France"],
@@ -37,7 +38,7 @@ if(g("site-motion")==="off")d.dataset.motion="off";})();
   }
   </script>
   <script src="config.js"></script>
-  <script src="assets/living-world.js" defer></script>
+  <script src="assets/local-photographs.js" defer></script>
   <script src="assets/site-v2.js" defer></script>
   <script src="business-os.js" defer></script>
 </head>
@@ -46,15 +47,14 @@ if(g("site-motion")==="off")d.dataset.motion="off";})();
 
   <header class="site-header">
     <div class="wrap nav-row">
-      <a class="brand" href="index.html" aria-label="SER Studio — Accueil">
+      <a class="brand" href="index.html" aria-label="Soufiane El Rhadi — Accueil">
         <span class="brand-mark"><img src="logo-sr.png" alt="" width="22" height="22"></span>
-        <span class="brand-text"><b>SER Studio</b><small>Ingénierie · Systèmes · IA</small></span>
+        <span class="brand-text"><b>Soufiane El Rhadi</b><small>Agence digitale indépendante</small></span>
       </a>
 
       <nav id="nav" class="nav-links" aria-label="Navigation principale">
           <a href="index.html" aria-current="page">Accueil</a>
-          <a href="prestations.html">Prestations</a>
-          <a href="realisations.html">Réalisations</a>
+          <a href="prestations.html">Services</a>
           <a href="devis.html">Simulateur</a>
           <a href="agence.html">Entreprise</a>
           <a href="contact.html">Contact</a>
@@ -78,148 +78,82 @@ if(g("site-motion")==="off")d.dataset.motion="off";})();
   </header>
 
   <main id="contenu">
-    <section class="cinema-hero" aria-labelledby="hero-title">
-  <img class="cinema-image" src="assets/studio-hero.webp" alt="" width="1536" height="1024" fetchpriority="high">
-  <div class="cinema-shade"></div>
-  <div class="wrap cinema-inner">
-    <p class="cinema-kicker"><span></span> Studio d’ingénierie numérique · Grand Est &amp; Luxembourg</p>
-    <h1 id="hero-title">Le numérique.<br>Conçu pour<br><em>aller plus loin.</em></h1>
-    <p class="cinema-lede">Sites web, logiciels métier et intelligence artificielle.<br>De l’idée à un système qui fonctionne, vraiment.</p>
-    <div class="cinema-actions"><a class="btn primary" href="devis.html">Parlons de votre projet <span aria-hidden="true">↗</span></a><a class="cinema-link" href="#realisations-home">Voir nos réalisations <span aria-hidden="true">↓</span></a></div>
-    <div class="cinema-bottom"><span>Design · Développement · Automatisation</span><a href="#realisations-home" aria-label="Défiler vers les réalisations">↓</a></div>
-  </div>
-</section>
-<section class="section" id="realisations-home" aria-labelledby="work-title">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <p class="eyebrow">Projets sélectionnés</p>
-            <h2 id="work-title">Le travail, en images.</h2>
-          </div>
-          <p>Des sites aux logiciels métier : explorez nos projets publics et démonstrations interactives.</p>
+<section class="agency-hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="agency-kicker"><span></span> Agence digitale indépendante</p>
+        <h1 id="hero-title">Le digital au service de <em>votre activité.</em></h1>
+        <p class="agency-intro">Sites web, solutions métier, référencement et intelligence artificielle. De la création à la maintenance, nous simplifions votre quotidien numérique.</p>
+        <div class="agency-actions">
+          <a class="btn primary" href="devis.html">Parlons de votre projet <span aria-hidden="true">↗</span></a>
+          <a class="agency-text-link" href="#services">Explorer les services <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="projects-grid">
-          <article class="project-card reveal" data-kind="outil" data-pole="commerce">
-            <div class="project-media"><img src="assets/captures/maddak.webp" alt="Capture réelle du site public Maddak Restaurant à Nancy" width="960" height="600" loading="lazy" decoding="async"></div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-sector">Restauration · Exploitation</span>
-                <span class="status-pill" data-s="live">En ligne + OS</span>
-              </div>
-              <h3>Maddak OS &amp; Restaurant</h3>
-              <p>Site vitrine restaurant, menu QR multilingue et écosystème Maddak OS : gestion de salle, réservations, commandes temps réel et écran cuisine (KDS).</p>
-              <ul class="project-highlights"><li>Site public &amp; menu QR multilingue</li><li>Gestion tables, zones &amp; commandes</li><li>Architecture multi-app Hono / TypeScript</li></ul>
-              <div class="project-actions">
-                <a href="https://restaurantmaddak.netlify.app/" target="_blank" rel="noopener noreferrer">Ouvrir le projet ↗</a> <a href="https://qrcodemaddak.netlify.app/" target="_blank" rel="noopener noreferrer">Menu QR ↗</a>
-              </div>
-            </div>
-          </article>
-<article class="project-card reveal" data-kind="outil" data-pole="digital">
-            <div class="project-media"><img src="assets/captures/monservice.webp" alt="Capture réelle de la démonstration interactive MonService" width="960" height="600" loading="lazy" decoding="async"></div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-sector">SaaS B2B · Multi-métiers</span>
-                <span class="status-pill" data-s="dev">Démo interactive</span>
-              </div>
-              <h3>MonService</h3>
-              <p>Logiciel de gestion adaptable par métier (paramédical, BTP/terrain, tertiaire) : dossiers, agenda, devis, facturation séquentielle et isolation RLS.</p>
-              <ul class="project-highlights"><li>3 espaces métier démontrables</li><li>Devis, factures &amp; suivi client unifiés</li><li>Données fictives en démonstration</li></ul>
-              <div class="project-actions">
-                <a href="demos/monservice/index.html">Ouvrir la démo →</a>
-              </div>
-            </div>
-          </article>
-<article class="project-card reveal" data-kind="outil" data-pole="digital">
-            <div class="project-media"><img src="assets/captures/myevents.webp" alt="Capture réelle de la démonstration interactive MyEvent&#x27;s" width="960" height="600" loading="lazy" decoding="async"></div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-sector">Événementiel · Invitations</span>
-                <span class="status-pill" data-s="dev">Démo interactive</span>
-              </div>
-              <h3>MyEvent&#x27;s</h3>
-              <p>Plateforme d&#x27;invitations digitales, suivi RSVP, gestion d&#x27;invités et collecte collaborative de souvenirs (audio, photo, galerie QR).</p>
-              <ul class="project-highlights"><li>Studio d&#x27;invitation &amp; programme</li><li>Suivi RSVP et accompagnants</li><li>Modules livre d&#x27;or audio &amp; galerie QR</li></ul>
-              <div class="project-actions">
-                <a href="demos/myevents/index.html">Ouvrir la démo →</a>
-              </div>
-            </div>
-          </article>
-<article class="project-card reveal" data-kind="site" data-pole="commerce">
-            <div class="project-media"><img src="assets/captures/tantigusti.webp" alt="Capture réelle du site Tanti Gusti II à Nancy" width="960" height="600" loading="lazy" decoding="async"></div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-sector">Restauration · Commande</span>
-                <span class="status-pill" data-s="live">En ligne</span>
-              </div>
-              <h3>Tanti Gusti II</h3>
-              <p>Site vitrine, carte interactive, panier de commande et interface de gestion temps réel côté établissement à Nancy.</p>
-              <ul class="project-highlights"><li>Carte interactive &amp; panier persistant</li><li>Ouverture/fermeture dynamique</li><li>Interface admin établissement</li></ul>
-              <div class="project-actions">
-                <a href="https://tantigusti2.fr/" target="_blank" rel="noopener noreferrer">Ouvrir le projet ↗</a>
-              </div>
-            </div>
-          </article>
-<article class="project-card reveal" data-kind="commerce" data-pole="commerce">
-            <div class="project-media"><div class="project-spec-cover">
-              <span class="mono">E-commerce · Next.js + Stripe + Neon</span>
-              <strong style="font-size:22px;letter-spacing:-0.03em">La Gazella</strong>
-              <div class="arch-diagram">
-                <div class="arch-node">Catalogue<br>Neon PG</div>
-                <div class="arch-node">Stripe<br>Webhooks</div>
-                <div class="arch-node">Portail<br>Clients</div>
-              </div>
-            </div></div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-sector">E-commerce · Joaillerie</span>
-                <span class="status-pill" data-s="private">Architecture e-commerce</span>
-              </div>
-              <h3>La Gazella</h3>
-              <p>Boutique en ligne sur mesure : catalogue variantes, comptes clients, Stripe Checkout, webhooks signés idempotents, gestion stock et back-office administrateur.</p>
-              <ul class="project-highlights"><li>Next.js 16 · React 19 · PostgreSQL Neon</li><li>Paiement Stripe &amp; commandes transactionnelles</li><li>Visuels produits protégés (droits client respectés)</li></ul>
-              <div class="project-actions">
-                <a href="contact.html?sujet=commerce">Discuter de ce type de projet →</a>
-              </div>
-            </div>
-          </article>
-<article class="project-card reveal" data-kind="outil" data-pole="intelligence">
-            <div class="project-media"><img src="assets/captures/iapsal.webp" alt="Capture réelle de l&#x27;application Flutter iApsal" width="960" height="600" loading="lazy" decoding="async"></div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-sector">Paie Luxembourg · Mobile</span>
-                <span class="status-pill" data-s="live">Démo web Flutter</span>
-              </div>
-              <h3>iApsal Flutter</h3>
-              <p>Simulateur multi-plateforme de calcul de paie luxembourgeoise : brut ↔ net, classes d&#x27;impôt, cotisations, coût employeur et récapitulatif.</p>
-              <ul class="project-highlights"><li>Moteur de calcul pur Dart / Flutter</li><li>Barèmes réglementaires datés</li><li>Interface mobile &amp; web réactive</li></ul>
-              <div class="project-actions">
-                <a href="https://soufianeerd.github.io/iApsalFlutter/" target="_blank" rel="noopener noreferrer">Ouvrir le projet ↗</a>
-              </div>
-            </div>
-          </article>
+        <p class="hero-area">Grand Est · Île-de-France · Luxembourg · À distance</p>
+      </div>
+      <figure class="local-photo" data-local-photo>
+        <div class="photo-frame">
+          <img id="local-image" src="assets/photographs/desk.webp" alt="Mains sur un ordinateur portable dans un espace de travail lumineux" width="1200" height="800" fetchpriority="high">
+          <div class="photo-caption"><p id="photo-location">Un espace de travail numérique</p><a id="photo-credit" href="https://commons.wikimedia.org/wiki/File:Work_space_(Unsplash).jpg" target="_blank" rel="noopener noreferrer">NordWood Themes · CC0 ↗</a></div>
         </div>
-        <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px">
-          <a class="btn primary" href="realisations.html">Voir les 12 réalisations &amp; le showreel →</a>
-          
+        <figcaption class="photo-control">
+          <div><label for="city-choice">Votre ville</label><select id="city-choice"><option value="auto">Automatique</option><option value="paris">Paris</option><option value="evry">Évry-Courcouronnes</option><option value="metz">Metz</option><option value="nancy">Nancy</option><option value="strasbourg">Strasbourg</option><option value="luxembourg">Luxembourg</option><option value="neutral">Sans localisation</option></select></div>
+          <span id="city-status" role="status">Photographie d’illustration</span>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="agency-service-section" id="services" aria-labelledby="services-title">
+      <div class="wrap service-layout">
+        <div class="service-intro">
+          <p class="agency-kicker">Nos services</p>
+          <h2 id="services-title">Développer.<br>Automatiser.<br><em>Faire grandir.</em></h2>
+          <p>Un accompagnement adapté à vos objectifs : attirer de nouveaux clients, gagner du temps et sécuriser vos outils.</p>
+          <figure class="service-photo"><img src="assets/photographs/workspace.webp" alt="Deux personnes travaillant sur des ordinateurs dans un bâtiment lumineux" width="1200" height="800" loading="lazy"><figcaption>Photo d’illustration · <a href="https://commons.wikimedia.org/wiki/File:The_break_(Unsplash).jpg" target="_blank" rel="noopener noreferrer">Johan Mouchet · CC0</a></figcaption></figure>
+          <a class="agency-text-link" href="prestations.html">Voir le catalogue complet <span aria-hidden="true">↗</span></a>
         </div>
+        <div class="service-list" id="poles"><details class="service-detail" id="pole-digital">
+            <summary><span>Sites web &amp; applications</span><span class="service-plus" aria-hidden="true"></span></summary>
+            <div class="service-expanded"><p>Sites vitrines haute performance, parcours interactifs, applications web métier et espaces clients sécurisés conçus sur mesure.</p><ul><li>Architecture web &amp; mobile</li><li>Portails &amp; espaces clients</li><li>Outils métier sur mesure</li></ul><a href="devis.html?prestation=site-vitrine" class="service-link">Parler de ce service <span aria-hidden="true">↗</span></a></div>
+        </details><details class="service-detail" id="pole-growth">
+            <summary><span>Référencement &amp; visibilité</span><span class="service-plus" aria-hidden="true"></span></summary>
+            <div class="service-expanded"><p>Rendre votre activité lisible sur Google et les moteurs d&#x27;intelligence artificielle, optimiser vos fiches locales et vos demandes entrantes.</p><ul><li>SEO technique &amp; vitesse</li><li>GEO (lisibilité moteurs IA)</li><li>Parcours devis &amp; conversion</li></ul><a href="devis.html?prestation=growth-seo-geo" class="service-link">Parler de ce service <span aria-hidden="true">↗</span></a></div>
+        </details><details class="service-detail" id="pole-commerce">
+            <summary><span>E-commerce &amp; parcours clients</span><span class="service-plus" aria-hidden="true"></span></summary>
+            <div class="service-expanded"><p>Solutions e-commerce Stripe, parcours de commande restaurant, cartes QR multilingues et interfaces de gestion pour commerces.</p><ul><li>E-commerce &amp; paiement sécurisé</li><li>Carte QR &amp; commande mobile</li><li>Gestion stock &amp; commandes</li></ul><a href="devis.html?prestation=commerce-commande" class="service-link">Parler de ce service <span aria-hidden="true">↗</span></a></div>
+        </details><details class="service-detail" id="pole-intelligence">
+            <summary><span>IA &amp; automatisation</span><span class="service-plus" aria-hidden="true"></span></summary>
+            <div class="service-expanded"><p>Automatisations contrôlées, veille réglementaire ou sectorielle, synthèse documentaire et assistants internes sans boîte noire.</p><ul><li>Workflows supervisés</li><li>Veille &amp; signaux structurés</li><li>Confidentialité &amp; contrôle humain</li></ul><a href="devis.html?prestation=automatisation-ia" class="service-link">Parler de ce service <span aria-hidden="true">↗</span></a></div>
+        </details><details class="service-detail" id="pole-it-services">
+            <summary><span>Sécurité &amp; maintenance</span><span class="service-plus" aria-hidden="true"></span></summary>
+            <div class="service-expanded"><p>Audits sécurité et RGPD, durcissement technique, sauvegardes vérifiées, hébergement européen et surveillance continue.</p><ul><li>Audit sécurité &amp; RGPD offert</li><li>Mise en conformité complète</li><li>Suivi &amp; sauvegardes mensuelles</li></ul><a href="devis.html?prestation=audit-securite-rgpd" class="service-link">Parler de ce service <span aria-hidden="true">↗</span></a></div>
+        </details><details class="service-detail" id="pole-repair">
+            <summary><span>Assistance informatique</span><span class="service-plus" aria-hidden="true"></span></summary>
+            <div class="service-expanded"><p>Remise en état, optimisation de postes de travail, sauvegarde préventive et dépannage ciblé pour indépendants et petites structures.</p><ul><li>Diagnostic matériel &amp; OS</li><li>Sauvegarde avant intervention</li><li>Remise en service fiable</li></ul><a href="contact.html?sujet=repair" class="service-link">Parler de ce service <span aria-hidden="true">↗</span></a></div>
+        </details><details class="service-detail" id="pole-academy">
+            <summary><span>Formation &amp; accompagnement</span><span class="service-plus" aria-hidden="true"></span></summary>
+            <div class="service-expanded"><p>Accompagnement concret des équipes, associations et dirigeants pour maîtriser leurs outils numériques et adopter l&#x27;IA avec discernement.</p><ul><li>Prise en main outils livrés</li><li>Ateliers IA pragmatiques</li><li>Documentation &amp; autonomie</li></ul><a href="contact.html?sujet=academy" class="service-link">Parler de ce service <span aria-hidden="true">↗</span></a></div>
+        </details><details class="service-detail" id="pole-partners">
+            <summary><span>Partenariats technologiques</span><span class="service-plus" aria-hidden="true"></span></summary>
+            <div class="service-expanded"><p>Outils isolés et gouvernance dédiée pour partenaires commerciaux et collaborations longue durée, sous convention écrite.</p><ul><li>Cloisonnement strict des données</li><li>Pilotage agrégé &amp; traçabilité</li><li>Cadre contractuel explicite</li></ul><a href="contact.html?sujet=partners" class="service-link">Parler de ce service <span aria-hidden="true">↗</span></a></div>
+        </details></div>
       </div>
     </section>
-<section class="section" id="profils" aria-labelledby="profils-title">
+    <section class="agency-offers" id="offres" aria-labelledby="offres-title">
       <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <p class="eyebrow">Parcours par besoin</p>
-            <h2 id="profils-title">Votre métier, notre point de départ.</h2>
-          </div>
-          <p>Sélectionnez votre profil pour voir ce que nous déployons réellement et par où commencer sans sur-investir.</p>
+        <div class="agency-section-head"><div><p class="agency-kicker">Tarifs de départ</p><h2 id="offres-title">Des solutions<br>qui s’adaptent à vous.</h2></div><p>Un devis clair avant chaque mission. Pour commencer, choisissez l’offre adaptée à vos besoins.</p></div>
+        <div class="offer-lineup">
+          <article><p>Audit sécurité &amp; RGPD</p><h3>Gratuit</h3><span>Diagnostic initial de votre site et plan d’action.</span><a href="devis.html?prestation=audit-securite-rgpd">Demander un audit ↗</a></article>
+          <article><p>Site web professionnel</p><h3><small>Dès</small> 549 €</h3><span>Design sur mesure, mobile, formulaire et SEO technique de base.</span><a href="devis.html?prestation=site-vitrine">Estimer mon site ↗</a></article>
+          <article><p>Maintenance PME</p><h3>89 €<small>/mois</small></h3><span>Surveillance, sauvegardes selon les accès et suivi mensuel.</span><a href="devis.html?prestation=maintenance-pme">Découvrir la maintenance ↗</a></article>
+          <article><p>Maintenance associations</p><h3>90 €<small>/mois</small></h3><span>Maintenance, actualisation des contenus et visibilité locale.</span><a href="devis.html?prestation=maintenance-associations">Découvrir la maintenance ↗</a></article>
         </div>
-        <div class="tabs" role="tablist" aria-label="Profils d'organisations">
-          <button class="tab" type="button" role="tab" data-profile-tab="associations" aria-selected="true">Associations &amp; structures locales</button>
+        <a class="agency-text-link" href="prestations.html">Toutes les prestations et tarifs ↗</a>
+      </div>
+    </section>
+    <section class="section agency-profiles" id="profils" aria-labelledby="profils-title">
+      <div class="wrap"><div class="agency-section-head"><div><p class="agency-kicker">Pour qui ?</p><h2 id="profils-title">Votre activité.<br>Vos besoins.</h2></div><p>Sélectionnez votre secteur pour découvrir les services les plus pertinents.</p></div>
+      <div class="tabs" role="tablist" aria-label="Profils d'organisations">          <button class="tab" type="button" role="tab" data-profile-tab="associations" aria-selected="true">Associations &amp; structures locales</button>
           <button class="tab" type="button" role="tab" data-profile-tab="commerces" aria-selected="false">Commerces &amp; restaurants</button>
           <button class="tab" type="button" role="tab" data-profile-tab="pme" aria-selected="false">PME, cabinets &amp; indépendants</button>
-          <button class="tab" type="button" role="tab" data-profile-tab="partenaires" aria-selected="false">Partenaires &amp; collaborations cadre</button>
-        </div>
-        <div class="profile-panel" role="tabpanel" data-profile-panel="associations">
+          <button class="tab" type="button" role="tab" data-profile-tab="partenaires" aria-selected="false">Partenaires &amp; collaborations cadre</button></div>        <div class="profile-panel" role="tabpanel" data-profile-panel="associations">
           <div>
             <p class="eyebrow">Associations &amp; structures locales</p>
             <h3>Un site clair, conforme RGPD et simple à faire vivre, sans jargon ni dépendance opaque.</h3>
@@ -235,7 +169,7 @@ if(g("site-motion")==="off")d.dataset.motion="off";})();
           <div>
             <p class="eyebrow">Commerces &amp; restaurants</p>
             <h3>Des parcours mobiles fluides qui transforment les recherches locales en réservations et commandes.</h3>
-            <p class="note" style="font-size:15px;margin:0 0 22px">Expérience prouvée sur des projets concrets comme Maddak OS, Tanti Gusti II, La Gazella ou SFPAuto : cartes QR, commande en ligne et gestion établissement.</p>
+            <p class="note" style="font-size:15px;margin:0 0 22px">Cartes QR, commande en ligne et gestion établissement : des solutions adaptées aux commerces et restaurants.</p>
             <a class="btn primary sm" href="devis.html?prestation=commerce-commande">Estimer un projet commerce →</a>
           </div>
           <ul class="profile-list">
@@ -247,7 +181,7 @@ if(g("site-motion")==="off")d.dataset.motion="off";})();
           <div>
             <p class="eyebrow">PME, cabinets &amp; indépendants</p>
             <h3>Remplacer les tableurs dispersés et ressaisies manuelles par des outils métier fiables.</h3>
-            <p class="note" style="font-size:15px;margin:0 0 22px">Sites web professionnels, simulateurs de devis, CRM sur mesure (type MonService), automatisations supervisées et sécurité informatique.</p>
+            <p class="note" style="font-size:15px;margin:0 0 22px">Sites web professionnels, simulateurs de devis, CRM sur mesure, automatisations supervisées et sécurité informatique.</p>
             <a class="btn primary sm" href="devis.html?prestation=outil-metier-crm">Cadrer un outil métier →</a>
           </div>
           <ul class="profile-list">
@@ -267,251 +201,9 @@ if(g("site-motion")==="off")d.dataset.motion="off";})();
               <li><b>Pilotage &amp; transparence</b>Indicateurs agrégés, traçabilité et validations explicites avant toute action externe.</li>
               <li><b>Cadre contractuel clair</b>Collaboration formalisée par convention avant ouverture de production.</li>
           </ul>
-        </div>
-      </div>
+        </div></div>
     </section>
-<section class="section" id="poles" aria-labelledby="poles-title">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <p class="eyebrow">Expertises</p>
-            <h2 id="poles-title">Tout ce qu’il faut pour avancer.</h2>
-          </div>
-          <p>Huit expertises complémentaires, un seul interlocuteur.</p>
-        </div>
-        <div class="bento-poles">
-          <article class="pole-card reveal" id="pole-digital">
-            <div class="pole-top">
-              <span class="pole-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
-              <span class="pole-code">P01</span>
-            </div>
-            <h3>Digital</h3>
-            <p>Sites vitrines haute performance, parcours interactifs, applications web métier et espaces clients sécurisés conçus sur mesure.</p>
-            <ul class="pole-caps"><li>Architecture web &amp; mobile</li><li>Portails &amp; espaces clients</li><li>Outils métier sur mesure</li></ul>
-            <div class="pole-foot">
-              <span class="status-pill" data-s="available">Disponible</span>
-              <a class="pole-link" href="devis.html?prestation=site-vitrine">Explorer →</a>
-            </div>
-          </article>
-          <article class="pole-card reveal" id="pole-repair">
-            <div class="pole-top">
-              <span class="pole-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>
-              <span class="pole-code">P02</span>
-            </div>
-            <h3>Repair</h3>
-            <p>Remise en état, optimisation de postes de travail, sauvegarde préventive et dépannage ciblé pour indépendants et petites structures.</p>
-            <ul class="pole-caps"><li>Diagnostic matériel &amp; OS</li><li>Sauvegarde avant intervention</li><li>Remise en service fiable</li></ul>
-            <div class="pole-foot">
-              <span class="status-pill" data-s="on-study">Sur demande</span>
-              <a class="pole-link" href="contact.html?sujet=repair">Explorer →</a>
-            </div>
-          </article>
-          <article class="pole-card reveal" id="pole-it-services">
-            <div class="pole-top">
-              <span class="pole-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
-              <span class="pole-code">P03</span>
-            </div>
-            <h3>IT Services</h3>
-            <p>Audits sécurité et RGPD, durcissement technique, sauvegardes vérifiées, hébergement européen et surveillance continue.</p>
-            <ul class="pole-caps"><li>Audit sécurité &amp; RGPD offert</li><li>Mise en conformité complète</li><li>Suivi &amp; sauvegardes mensuelles</li></ul>
-            <div class="pole-foot">
-              <span class="status-pill" data-s="available">Disponible</span>
-              <a class="pole-link" href="devis.html?prestation=audit-securite-rgpd">Explorer →</a>
-            </div>
-          </article>
-          <article class="pole-card reveal" id="pole-intelligence">
-            <div class="pole-top">
-              <span class="pole-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg></span>
-              <span class="pole-code">P04</span>
-            </div>
-            <h3>Intelligence</h3>
-            <p>Automatisations contrôlées, veille réglementaire ou sectorielle, synthèse documentaire et assistants internes sans boîte noire.</p>
-            <ul class="pole-caps"><li>Workflows supervisés</li><li>Veille &amp; signaux structurés</li><li>Confidentialité &amp; contrôle humain</li></ul>
-            <div class="pole-foot">
-              <span class="status-pill" data-s="available">Sur devis</span>
-              <a class="pole-link" href="devis.html?prestation=automatisation-ia">Explorer →</a>
-            </div>
-          </article>
-          <article class="pole-card reveal" id="pole-growth">
-            <div class="pole-top">
-              <span class="pole-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>
-              <span class="pole-code">P05</span>
-            </div>
-            <h3>Growth</h3>
-            <p>Rendre votre activité lisible sur Google et les moteurs d&#x27;intelligence artificielle, optimiser vos fiches locales et vos demandes entrantes.</p>
-            <ul class="pole-caps"><li>SEO technique &amp; vitesse</li><li>GEO (lisibilité moteurs IA)</li><li>Parcours devis &amp; conversion</li></ul>
-            <div class="pole-foot">
-              <span class="status-pill" data-s="available">Disponible</span>
-              <a class="pole-link" href="devis.html?prestation=growth-seo-geo">Explorer →</a>
-            </div>
-          </article>
-          <article class="pole-card reveal" id="pole-academy">
-            <div class="pole-top">
-              <span class="pole-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
-              <span class="pole-code">P06</span>
-            </div>
-            <h3>Academy</h3>
-            <p>Accompagnement concret des équipes, associations et dirigeants pour maîtriser leurs outils numériques et adopter l&#x27;IA avec discernement.</p>
-            <ul class="pole-caps"><li>Prise en main outils livrés</li><li>Ateliers IA pragmatiques</li><li>Documentation &amp; autonomie</li></ul>
-            <div class="pole-foot">
-              <span class="status-pill" data-s="on-study">Ateliers sur demande</span>
-              <a class="pole-link" href="contact.html?sujet=academy">Explorer →</a>
-            </div>
-          </article>
-          <article class="pole-card reveal" id="pole-commerce">
-            <div class="pole-top">
-              <span class="pole-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
-              <span class="pole-code">P07</span>
-            </div>
-            <h3>Commerce</h3>
-            <p>Solutions e-commerce Stripe, parcours de commande restaurant, cartes QR multilingues et interfaces de gestion pour commerces.</p>
-            <ul class="pole-caps"><li>E-commerce &amp; paiement sécurisé</li><li>Carte QR &amp; commande mobile</li><li>Gestion stock &amp; commandes</li></ul>
-            <div class="pole-foot">
-              <span class="status-pill" data-s="available">Sur devis</span>
-              <a class="pole-link" href="devis.html?prestation=commerce-commande">Explorer →</a>
-            </div>
-          </article>
-          <article class="pole-card reveal" id="pole-partners">
-            <div class="pole-top">
-              <span class="pole-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></span>
-              <span class="pole-code">P08</span>
-            </div>
-            <h3>Partners</h3>
-            <p>Outils isolés et gouvernance dédiée pour partenaires commerciaux et collaborations longue durée, sous convention écrite.</p>
-            <ul class="pole-caps"><li>Cloisonnement strict des données</li><li>Pilotage agrégé &amp; traçabilité</li><li>Cadre contractuel explicite</li></ul>
-            <div class="pole-foot">
-              <span class="status-pill" data-s="partner">Sur convention</span>
-              <a class="pole-link" href="contact.html?sujet=partners">Explorer →</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-<section class="section" aria-labelledby="offres-home-title">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <p class="eyebrow">Prestations</p>
-            <h2 id="offres-home-title">Des offres concrètes.</h2>
-          </div>
-          <p>Seuls les tarifs validés sont affichés. Chaque projet spécifique fait l'objet d'un devis écrit précisant le périmètre, les délais et le régime de TVA.</p>
-        </div>
-        <div id="offers" data-limit-activities="2" data-limit="3" aria-live="polite"><p class="note">Chargement des prestations…</p></div>
-        <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px">
-          <a class="btn primary" href="devis.html">Ouvrir le simulateur de devis →</a>
-          <a class="btn secondary" href="prestations.html">Toutes les prestations</a>
-        </div>
-      </div>
-    </section>
-<section class="section" aria-labelledby="methode-title">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <p class="eyebrow">Ingénierie &amp; suivi</p>
-            <h2 id="methode-title">De l’idée à la mise en service.</h2>
-          </div>
-          <p>Vous gardez la maîtrise de votre calendrier, de votre budget et de vos accès techniques à chaque étape.</p>
-        </div>
-        <ol class="steps-grid">
-          <li class="reveal"><h3>Diagnostiquer</h3><p>Un échange direct ou un audit sécurité &amp; RGPD offert pour identifier les vrais leviers prioritaires.</p></li>
-          <li class="reveal"><h3>Cadrer par écrit</h3><p>Périmètre précis, livrables, montant total et jalons validés avant d'écrire la première ligne.</p></li>
-          <li class="reveal"><h3>Construire &amp; tester</h3><p>Aperçus fonctionnels réguliers sur environnement de prévisualisation, contrôles mobile et sécurité.</p></li>
-          <li class="reveal"><h3>Déployer &amp; suivre</h3><p>Mise en ligne maîtrisée, prise en main de votre équipe, sauvegardes et accompagnement continu.</p></li>
-        </ol>
-      </div>
-    </section>
-<section class="hero-world living-editorial" data-living-world aria-labelledby="living-title">
-      <div class="lw-scene" aria-hidden="true"></div>
-      <div class="wrap hero-inner">
-        <div class="lw-bar">
-          <div class="lw-pill" aria-live="polite">
-            <span class="lw-dot" aria-hidden="true"></span>
-            <span>Living World · <span data-lw-summary>Metz · chargement…</span></span>
-          </div>
-          <div class="lw-actions">
-            <button class="lw-btn" type="button" data-lw-consent>Adapter à ma ville</button>
-            <button class="lw-btn" type="button" data-lw-toggle aria-expanded="false" aria-controls="lw-studio">Personnaliser l'ambiance ▾</button>
-          </div>
-        </div>
-
-        <div id="lw-studio" class="lw-panel" data-lw-panel hidden>
-          <div class="lw-grid">
-            <div class="lw-field">
-              <label for="lw-city">Ville &amp; monuments</label>
-              <select id="lw-city" data-lw-select="city">
-                <option value="metz">Metz (Cathédrale &amp; Pompidou)</option>
-                <option value="nancy">Nancy (Place Stanislas &amp; Arc Héré)</option>
-                <option value="strasbourg">Strasbourg (Notre-Dame &amp; Petite France)</option>
-                <option value="luxembourg">Luxembourg (Pont Adolphe &amp; Kirchberg)</option>
-                <option value="paris">Paris (Tour Eiffel &amp; Invalides)</option>
-                <option value="horizon">Horizon neutre (sans ville)</option>
-              </select>
-            </div>
-            <div class="lw-field">
-              <label for="lw-phase">Heure / Lumière</label>
-              <select id="lw-phase" data-lw-select="phase">
-                <option value="dawn">Aube</option>
-                <option value="day">Jour</option>
-                <option value="dusk">Crépuscule</option>
-                <option value="night">Nuit</option>
-              </select>
-            </div>
-            <div class="lw-field">
-              <label for="lw-weather">Météo</label>
-              <select id="lw-weather" data-lw-select="weather">
-                <option value="clear">Ciel clair</option>
-                <option value="cloudy">Nuageux</option>
-                <option value="rain">Pluie</option>
-                <option value="snow">Neige</option>
-                <option value="fog">Brume</option>
-              </select>
-            </div>
-            <div class="lw-field">
-              <label for="lw-season">Saison</label>
-              <select id="lw-season" data-lw-select="season">
-                <option value="spring">Printemps</option>
-                <option value="summer">Été</option>
-                <option value="autumn">Automne</option>
-                <option value="winter">Hiver</option>
-              </select>
-            </div>
-            <div class="lw-field">
-              <label for="lw-event">Thème événementiel</label>
-              <select id="lw-event" data-lw-select="event">
-                <option value="standard">Standard</option>
-                <option value="winter-lights">Lumières d'hiver</option>
-                <option value="tech-launch">Rentrée Tech</option>
-                <option value="cyber-week">Semaine Cybersécurité</option>
-                <option value="nocturne">Nocturne Studio</option>
-              </select>
-            </div>
-          </div>
-          <div class="lw-panel-foot">
-            <span>Monuments affichés : <strong data-lw-landmark>Cathédrale Saint-Étienne · Centre Pompidou-Metz</strong> · <span data-lw-status>Aucune position GPS collectée sans votre clic.</span></span>
-            <button class="lw-btn" type="button" data-lw-reset>Réinitialiser (Auto)</button>
-          </div>
-        </div>
-
-        <div class="hero-content">
-          <p class="eyebrow">Laboratoire interactif</p>
-          <h2 id="living-title" class="display">Le web, en mouvement.</h2>
-          <p class="lede">Explorez une scène interactive qui s’adapte à la ville, à la lumière et à la météo.</p>
-        </div></div></section>
-<section class="section" style="border-bottom:0">
-      <div class="wrap">
-        <div class="cta-banner">
-          <div>
-            <p class="eyebrow" style="margin-bottom:10px">Prêt à structurer votre projet ?</p>
-            <h2>Obtenez une estimation claire en 2 minutes.</h2>
-            <p>Simulez votre besoin en ligne ou décrivez directement votre situation : réponse humaine sous un jour ouvré.</p>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:12px">
-            <a class="btn primary" href="devis.html">Simuler un devis →</a>
-            <a class="btn secondary" href="contact.html">Prendre contact</a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <section class="agency-final" id="contact"><div class="wrap"><div><p class="agency-kicker">Un projet en tête ?</p><h2>Faisons avancer<br>votre entreprise.</h2><p>Décrivez votre besoin, nous définissons ensemble la meilleure solution.</p></div><div class="agency-actions"><a class="btn primary" href="contact.html">Prendre contact ↗</a><a class="agency-text-link" href="devis.html">Simuler un devis ↗</a></div></div></section>
   </main>
 
   <footer class="site-footer">
@@ -520,7 +212,7 @@ if(g("site-motion")==="off")d.dataset.motion="off";})();
         <div>
           <a class="brand" href="index.html" style="margin-bottom:14px">
             <span class="brand-mark"><img src="logo-sr.png" alt="" width="22" height="22"></span>
-            <span class="brand-text"><b>SER Studio</b><small>Ingénierie · Systèmes · IA</small></span>
+            <span class="brand-text"><b>Soufiane El Rhadi</b><small>Agence digitale indépendante</small></span>
           </a>
           <p class="note" style="font-size:14px;max-width:40ch">Entreprise technologique structurée en 8 pôles : sites, applications métier, commerce, sécurité, IA maîtrisée et accompagnement. Metz · Nancy · Luxembourg et à distance.</p>
         </div>
@@ -529,9 +221,8 @@ if(g("site-motion")==="off")d.dataset.motion="off";})();
           <ul>
             <li><a href="index.html#poles">Les 8 pôles</a></li>
             <li><a href="prestations.html">Prestations &amp; tarifs</a></li>
-            <li><a href="realisations.html">Réalisations</a></li>
             <li><a href="devis.html">Simulateur de devis</a></li>
-            <li><a href="previews/directions.html">Directions graphiques</a></li>
+            <li><a href="credits-photos.html">Crédits photographiques</a></li>
           </ul>
         </div>
         <div>
@@ -563,12 +254,6 @@ if(g("site-motion")==="off")d.dataset.motion="off";})();
             <option value="light">Clair</option>
             <option value="system">Système</option>
           </select>
-          <label class="sr-only" for="pref-direction">Direction artistique</label>
-          <select id="pref-direction" aria-label="Direction artistique">
-            <option value="obsidian">Obsidian Precision</option>
-            <option value="daylight">Daylight Editorial</option>
-            <option value="swiss">Sovereign Swiss</option>
-          </select>
           <button id="pref-motion" class="chip" type="button" aria-pressed="false">Réduire les animations</button>
         </div>
       </div>
@@ -594,4 +279,3 @@ if(g("site-motion")==="off")d.dataset.motion="off";})();
   </div>
 </body>
 </html>
-

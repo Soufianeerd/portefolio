@@ -1,28 +1,29 @@
 <!doctype html>
-<html lang="fr" data-theme="dark" data-direction="obsidian">
+<html lang="fr" data-theme="light" data-direction="daylight">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>L&#x27;entreprise — SER Studio</title>
+  <title>L&#x27;entreprise — Soufiane El Rhadi</title>
   <meta name="description" content="Présentation de l&#x27;entreprise technologique fondée à Metz par Soufiane El Rhadi : 8 pôles, méthode d&#x27;ingénierie et engagements RGPD.">
   <link rel="canonical" href="https://soufianeerd.netlify.app/agence.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="L&#x27;entreprise — SER Studio">
+  <meta property="og:title" content="L&#x27;entreprise — Soufiane El Rhadi">
   <meta property="og:description" content="Présentation de l&#x27;entreprise technologique fondée à Metz par Soufiane El Rhadi : 8 pôles, méthode d&#x27;ingénierie et engagements RGPD.">
   <meta property="og:url" content="https://soufianeerd.netlify.app/agence.html">
-  <meta property="og:image" content="https://soufianeerd.netlify.app/showreel-poster.webp">
-  <meta name="theme-color" content="#05070c">
+  <meta property="og:image" content="https://soufianeerd.netlify.app/assets/photographs/desk.webp">
+  <meta name="theme-color" content="#faf9f6">
   <link rel="preload" href="assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="logo-sr.png">
   <script>
 (function(){var d=document.documentElement;d.classList.add("js");var g=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
-var q=new URLSearchParams(location.search);var t=q.get("theme")||g("site-theme")||"dark";
+var q=new URLSearchParams(location.search);var t=q.get("theme")||g("agency-theme-v3")||"light";
 d.dataset.theme=t==="system"?(matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"):(t==="light"?"light":"dark");
-d.dataset.direction=q.get("direction")||g("site-direction")||"obsidian";
+d.dataset.direction=q.get("direction")||"daylight";
 if(g("site-motion")==="off")d.dataset.motion="off";})();
 </script>
   <link rel="stylesheet" href="assets/site-v2.css">
+  <link rel="stylesheet" href="assets/agency.css">
   <script src="config.js"></script>
   <script src="assets/site-v2.js" defer></script>
   <script src="business-os.js" defer></script>
@@ -32,15 +33,14 @@ if(g("site-motion")==="off")d.dataset.motion="off";})();
 
   <header class="site-header">
     <div class="wrap nav-row">
-      <a class="brand" href="index.html" aria-label="SER Studio — Accueil">
+      <a class="brand" href="index.html" aria-label="Soufiane El Rhadi — Accueil">
         <span class="brand-mark"><img src="logo-sr.png" alt="" width="22" height="22"></span>
-        <span class="brand-text"><b>SER Studio</b><small>Ingénierie · Systèmes · IA</small></span>
+        <span class="brand-text"><b>Soufiane El Rhadi</b><small>Agence digitale indépendante</small></span>
       </a>
 
       <nav id="nav" class="nav-links" aria-label="Navigation principale">
           <a href="index.html">Accueil</a>
-          <a href="prestations.html">Prestations</a>
-          <a href="realisations.html">Réalisations</a>
+          <a href="prestations.html">Services</a>
           <a href="devis.html">Simulateur</a>
           <a href="agence.html" aria-current="page">Entreprise</a>
           <a href="contact.html">Contact</a>
@@ -81,7 +81,7 @@ if(g("site-motion")==="off")d.dataset.motion="off";})();
             <h3 style="margin:24px 0 10px;font-size:18px">Principes non négociables</h3>
             <ul class="profile-list">
               <li><b>Clarté contractuelle</b>Périmètre, livrables et prix validés par écrit avant démarrage.</li>
-              <li><b>Zéro chiffre inventé</b>Seules des réalisations ouvrables et des capacités réellement prêtes sont présentées.</li>
+              <li><b>Zéro chiffre inventé</b>Les prestations sont cadrées selon les besoins et les capacités disponibles.</li>
               <li><b>Sécurité &amp; RGPD natifs</b>Isolation des données clients, hébergement européen privilégié, zéro traceur publicitaire.</li>
               <li><b>Contrôle humain sur l'IA</b>Les automatisations et assistants assistent la décision sans jamais agir à l'aveugle.</li>
             </ul>
@@ -94,7 +94,6 @@ if(g("site-motion")==="off")d.dataset.motion="off";})();
             <div style="margin-top:20px;display:grid;gap:10px">
               <a class="btn primary" href="devis.html">Estimer un projet →</a>
               <a class="btn secondary" href="contact.html">Prendre rendez-vous / écrire</a>
-              <a class="btn secondary" href="previews/directions.html">Voir les 3 directions visuelles</a>
             </div>
           </aside>
         </div>
@@ -222,7 +221,7 @@ if(g("site-motion")==="off")d.dataset.motion="off";})();
         <div>
           <a class="brand" href="index.html" style="margin-bottom:14px">
             <span class="brand-mark"><img src="logo-sr.png" alt="" width="22" height="22"></span>
-            <span class="brand-text"><b>SER Studio</b><small>Ingénierie · Systèmes · IA</small></span>
+            <span class="brand-text"><b>Soufiane El Rhadi</b><small>Agence digitale indépendante</small></span>
           </a>
           <p class="note" style="font-size:14px;max-width:40ch">Entreprise technologique structurée en 8 pôles : sites, applications métier, commerce, sécurité, IA maîtrisée et accompagnement. Metz · Nancy · Luxembourg et à distance.</p>
         </div>
@@ -231,9 +230,8 @@ if(g("site-motion")==="off")d.dataset.motion="off";})();
           <ul>
             <li><a href="index.html#poles">Les 8 pôles</a></li>
             <li><a href="prestations.html">Prestations &amp; tarifs</a></li>
-            <li><a href="realisations.html">Réalisations</a></li>
             <li><a href="devis.html">Simulateur de devis</a></li>
-            <li><a href="previews/directions.html">Directions graphiques</a></li>
+            <li><a href="credits-photos.html">Crédits photographiques</a></li>
           </ul>
         </div>
         <div>
@@ -264,12 +262,6 @@ if(g("site-motion")==="off")d.dataset.motion="off";})();
             <option value="dark">Sombre</option>
             <option value="light">Clair</option>
             <option value="system">Système</option>
-          </select>
-          <label class="sr-only" for="pref-direction">Direction artistique</label>
-          <select id="pref-direction" aria-label="Direction artistique">
-            <option value="obsidian">Obsidian Precision</option>
-            <option value="daylight">Daylight Editorial</option>
-            <option value="swiss">Sovereign Swiss</option>
           </select>
           <button id="pref-motion" class="chip" type="button" aria-pressed="false">Réduire les animations</button>
         </div>

@@ -27,3 +27,58 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
 
+
+
+[[redirects]]
+  from = "/realisations"
+  to = "/prestations.html"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/realisations.html"
+  to = "/prestations.html"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/demos/*"
+  to = "/prestations.html"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/previews/*"
+  to = "/prestations.html"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/showreel-soufiane.mp4"
+  to = "/prestations.html"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/showreel-poster.webp"
+  to = "/prestations.html"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/assets/captures/*"
+  to = "/prestations.html"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/data/projects.json"
+  to = "/prestations.html"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/assets/studio-hero.webp"
+  to = "/prestations.html"
+  status = 302
+  force = true
