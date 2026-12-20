@@ -63,13 +63,25 @@ const sizes=[{width:1440,height:900},{width:768,height:1024},{width:390,height:8
  await page.reload({waitUntil:'domcontentloaded'});
  await waitScene('metz');
  assert.equal(await scene.getAttribute('data-city'),'metz');
- await page.locator('[data-scene-step="1"]').click();
- await page.locator('#scene-status').filter({hasText:'Référencement & visibilité'}).waitFor();
- assert(await page.locator('#pole-growth').evaluate(e=>e.open));
+ assert.equal(await page.locator('.scene-stage,.scene-controls').count(),0);
  await page.locator('#pole-digital summary').click();
  assert.equal(await page.locator('#pole-digital').getAttribute('open'),'');
  assert(await page.locator('#pole-digital .service-link').isVisible());
- await page.locator('#scene-status').filter({hasText:'Sites web & applications'}).waitFor();
+ await page.locator('#pole-growth summary').click();
+ assert(await page.locator('#pole-growth .service-link').isVisible());
+ await page.unroute('**/api/contexte');
+ await page.route('**/api/contexte', route=>route.fulfill({json:{city:'Évry-Courcouronnes',cityId:'evry-courcouronnes-fr',country:'FR'}}));
+ await page.reload({waitUntil:'domcontentloaded'});
+ await waitScene('evry');
+ assert.equal(await scene.getAttribute('data-city'),'evry');
+ if(desktopFirst){
+   await waitScene('evry-place');await waitScene('evry-seine');
+   const conflict=await browser.newPage({viewport,timezoneId:'Europe/Paris'});
+   await conflict.route('**/api/contexte',route=>route.fulfill({json:{cityId:'new-york-us',country:'US',timezone:'America/New_York'}}));
+   await conflict.goto(new URL('?ville=new-york',BASE).href,{waitUntil:'domcontentloaded'});
+   await conflict.locator('[data-city="neutral"][data-state="ready"]').waitFor({state:'attached'});
+   await conflict.close();
+ }
  await page.emulateMedia({reducedMotion:'reduce'});
  assert.equal(await page.locator('#local-image').evaluate(e=>getComputedStyle(e).transform),'none');
  await page.locator('[data-local-photo][data-motion="off"]').waitFor({state:'attached',timeout:3000});

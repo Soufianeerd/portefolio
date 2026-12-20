@@ -7,7 +7,7 @@
   const mq=matchMedia('(prefers-reduced-motion: reduce)');
   const motion=()=>!mq.matches&&document.documentElement.dataset.motion!=='off';
   const slug=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-  const ids={'amsterdam-nl':'amsterdam','paris-fr':'paris','new-york-us':'new-york','new-york-city-us':'new-york','manhattan-us':'new-york','brooklyn-us':'new-york','queens-us':'new-york','bronx-us':'new-york','staten-island-us':'new-york','evry-fr':'evry','courcouronnes-fr':'evry','evry-courcouronnes-fr':'evry','metz-fr':'metz','nancy-fr':'nancy','strasbourg-fr':'strasbourg','luxembourg-lu':'luxembourg','luxembourg-city-lu':'luxembourg','luxembourg-ville-lu':'luxembourg'};
+  const ids={'amsterdam-nl':'amsterdam','paris-fr':'paris','new-york-us':'new-york','new-york-city-us':'new-york','manhattan-us':'new-york','brooklyn-us':'new-york','queens-us':'new-york','bronx-us':'new-york','staten-island-us':'new-york','evry-fr':'evry','courcouronnes-fr':'evry','evry-courcouronnes-fr':'evry','evry-courcouronnes-cedex-fr':'evry','evry-cedex-fr':'evry','metz-fr':'metz','nancy-fr':'nancy','strasbourg-fr':'strasbourg','luxembourg-lu':'luxembourg','luxembourg-city-lu':'luxembourg','luxembourg-ville-lu':'luxembourg'};
   let catalog={neutral:[{file:'desk'}]}, key='neutral', index=0, serial=0, timer=0, loaded=false, visible=true;
   const scenes=()=>catalog[key]||catalog.neutral;
   const asset=p=>'assets/photographs/'+p.file+'.webp';
@@ -62,11 +62,12 @@
   ]).then(([data,ctx])=>{
     Object.assign(catalog,data);
     key=ctx?ids[slug(ctx.cityId||(ctx.city&&ctx.country?ctx.city+'-'+ctx.country:''))]||'neutral':'neutral';
-    // Review-only override confined to Netlify deploy previews. Public site is automatic.
-    if(/^deploy-preview-\d+--soufianeerd\.netlify\.app$/.test(location.hostname)){
-      const sample=new URLSearchParams(location.search).get('ville');
-      if(sample&&Object.hasOwn(catalog,sample))key=sample;
-    }
+    // A cross-region timezone mismatch makes IP inference unreliable.
+    const continent = (zone) => String(zone || '').split('/')[0];
+    const deviceZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const ipRegion = continent(ctx?.timezone) || (key==='new-york'?'America':key==='neutral'?'':'Europe'), deviceRegion = continent(deviceZone);
+    const zoneGroups=['Europe','America','Asia','Africa','Australia','Pacific','Indian'];
+    if(zoneGroups.includes(ipRegion)&&zoneGroups.includes(deviceRegion)&&ipRegion!==deviceRegion)key='neutral';
     showIndex(0);
   }).catch(()=>{root.dataset.city='neutral';root.dataset.scene='desk';root.dataset.state='ready';});
 })();
