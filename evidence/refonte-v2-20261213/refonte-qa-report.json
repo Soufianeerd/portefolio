@@ -1,0 +1,272 @@
+{
+  "ranAt": "2026-12-13T22:57:04.154Z",
+  "baseUrl": "http://127.0.0.1:4174",
+  "checks": [
+    {
+      "name": "living-world-studio-live",
+      "ok": true,
+      "summary": "Nancy · 23:57 · Crépuscule · Hiver · Neige · Lumières d'hiver"
+    },
+    {
+      "name": "theme-dark-light-toggle",
+      "ok": true
+    },
+    {
+      "name": "audience-profile-tabs",
+      "ok": true
+    },
+    {
+      "name": "client-space-access",
+      "ok": true
+    },
+    {
+      "name": "zero-unvalidated-tariffs",
+      "ok": true
+    },
+    {
+      "name": "realisations-captures-and-filters",
+      "ok": true,
+      "visibleOutils": 5
+    },
+    {
+      "name": "quote-simulator-pricing-rules",
+      "ok": true
+    },
+    {
+      "name": "contact-form-validation-and-netlify-post",
+      "ok": true
+    },
+    {
+      "name": "zero-dead-domain-calls",
+      "ok": true
+    }
+  ],
+  "pages": [
+    {
+      "label": "Comparateur 3 directions graphiques (desktop)",
+      "file": "directions-3-propositions.png",
+      "url": "http://127.0.0.1:4174/previews/directions.html",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "h1Count": 1,
+      "hasSkipLink": false,
+      "unlabeledInputs": [],
+      "brokenImgs": [],
+      "hasProvisionalNafis": false,
+      "hasUnvalidated89Or90": false,
+      "domContentLoadedMs": 56,
+      "loadMs": 155,
+      "transferKb": 66
+    },
+    {
+      "label": "Accueil v2 — Sombre Obsidian (desktop above-the-fold)",
+      "file": "apres-accueil-dark-desktop.png",
+      "url": "http://127.0.0.1:4174/index.html",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "h1Count": 1,
+      "hasSkipLink": true,
+      "unlabeledInputs": [],
+      "brokenImgs": [],
+      "hasProvisionalNafis": false,
+      "hasUnvalidated89Or90": false,
+      "domContentLoadedMs": 80,
+      "loadMs": 88,
+      "transferKb": 177
+    },
+    {
+      "label": "Accueil v2 — Page complète (desktop)",
+      "file": "apres-accueil-full-desktop.png",
+      "url": "http://127.0.0.1:4174/index.html",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "h1Count": 1,
+      "hasSkipLink": true,
+      "unlabeledInputs": [],
+      "brokenImgs": [],
+      "hasProvisionalNafis": false,
+      "hasUnvalidated89Or90": false,
+      "domContentLoadedMs": 80,
+      "loadMs": 88,
+      "transferKb": 177
+    },
+    {
+      "label": "Living World Studio ouvert — Nancy Crépuscule Neige",
+      "file": "apres-living-world-studio.png",
+      "url": "http://127.0.0.1:4174/index.html",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "h1Count": 1,
+      "hasSkipLink": true,
+      "unlabeledInputs": [],
+      "brokenImgs": [],
+      "hasProvisionalNafis": false,
+      "hasUnvalidated89Or90": false,
+      "domContentLoadedMs": 80,
+      "loadMs": 88,
+      "transferKb": 177
+    },
+    {
+      "label": "Accueil v2 — Thème Clair natif (desktop)",
+      "file": "apres-accueil-light-desktop.png",
+      "url": "http://127.0.0.1:4174/index.html",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "h1Count": 1,
+      "hasSkipLink": true,
+      "unlabeledInputs": [],
+      "brokenImgs": [],
+      "hasProvisionalNafis": false,
+      "hasUnvalidated89Or90": false,
+      "domContentLoadedMs": 80,
+      "loadMs": 88,
+      "transferKb": 177
+    },
+    {
+      "label": "Prestations & tarifs autorisés (desktop)",
+      "file": "apres-prestations-desktop.png",
+      "url": "http://127.0.0.1:4174/prestations.html",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "h1Count": 1,
+      "hasSkipLink": true,
+      "unlabeledInputs": [],
+      "brokenImgs": [],
+      "hasProvisionalNafis": false,
+      "hasUnvalidated89Or90": false,
+      "domContentLoadedMs": 17,
+      "loadMs": 19,
+      "transferKb": 0
+    },
+    {
+      "label": "Réalisations (12 projets & captures réelles)",
+      "file": "apres-realisations-desktop.png",
+      "url": "http://127.0.0.1:4174/realisations.html",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "h1Count": 1,
+      "hasSkipLink": true,
+      "unlabeledInputs": [],
+      "brokenImgs": [],
+      "hasProvisionalNafis": false,
+      "hasUnvalidated89Or90": false,
+      "domContentLoadedMs": 37,
+      "loadMs": 49,
+      "transferKb": 243
+    },
+    {
+      "label": "Simulateur de devis (desktop)",
+      "file": "apres-devis-desktop.png",
+      "url": "http://127.0.0.1:4174/devis.html",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "h1Count": 1,
+      "hasSkipLink": true,
+      "unlabeledInputs": [],
+      "brokenImgs": [],
+      "hasProvisionalNafis": false,
+      "hasUnvalidated89Or90": false,
+      "domContentLoadedMs": 15,
+      "loadMs": 18,
+      "transferKb": 0
+    },
+    {
+      "label": "Contact & validation formulaire (desktop)",
+      "file": "apres-contact-desktop.png",
+      "url": "http://127.0.0.1:4174/contact.html",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "h1Count": 1,
+      "hasSkipLink": true,
+      "unlabeledInputs": [],
+      "brokenImgs": [],
+      "hasProvisionalNafis": false,
+      "hasUnvalidated89Or90": false,
+      "domContentLoadedMs": 7,
+      "loadMs": 10,
+      "transferKb": 0
+    },
+    {
+      "label": "Page Entreprise & 8 pôles (desktop)",
+      "file": "apres-agence-desktop.png",
+      "url": "http://127.0.0.1:4174/agence.html",
+      "viewport": "1440x900",
+      "overflowPx": 0,
+      "h1Count": 1,
+      "hasSkipLink": true,
+      "unlabeledInputs": [],
+      "brokenImgs": [],
+      "hasProvisionalNafis": false,
+      "hasUnvalidated89Or90": false,
+      "domContentLoadedMs": 26,
+      "loadMs": 33,
+      "transferKb": 130
+    },
+    {
+      "label": "Accueil v2 — Tablette (834×1194)",
+      "file": "apres-accueil-tablet.png",
+      "url": "http://127.0.0.1:4174/index.html",
+      "viewport": "834x1194",
+      "overflowPx": 0,
+      "h1Count": 1,
+      "hasSkipLink": true,
+      "unlabeledInputs": [],
+      "brokenImgs": [],
+      "hasProvisionalNafis": false,
+      "hasUnvalidated89Or90": false,
+      "domContentLoadedMs": 31,
+      "loadMs": 38,
+      "transferKb": 185
+    },
+    {
+      "label": "Accueil v2 — Mobile (390×844)",
+      "file": "apres-accueil-mobile.png",
+      "url": "http://127.0.0.1:4174/index.html",
+      "viewport": "390x844",
+      "overflowPx": 0,
+      "h1Count": 1,
+      "hasSkipLink": true,
+      "unlabeledInputs": [],
+      "brokenImgs": [],
+      "hasProvisionalNafis": false,
+      "hasUnvalidated89Or90": false,
+      "domContentLoadedMs": 31,
+      "loadMs": 37,
+      "transferKb": 163
+    },
+    {
+      "label": "Accueil v2 — Menu mobile ouvert (390×844)",
+      "file": "apres-menu-mobile-ouvert.png",
+      "url": "http://127.0.0.1:4174/index.html",
+      "viewport": "390x844",
+      "overflowPx": 0,
+      "h1Count": 1,
+      "hasSkipLink": true,
+      "unlabeledInputs": [],
+      "brokenImgs": [],
+      "hasProvisionalNafis": false,
+      "hasUnvalidated89Or90": false,
+      "domContentLoadedMs": 31,
+      "loadMs": 37,
+      "transferKb": 163
+    },
+    {
+      "label": "Simulateur devis — Mobile (390×844)",
+      "file": "apres-devis-mobile.png",
+      "url": "http://127.0.0.1:4174/devis.html",
+      "viewport": "390x844",
+      "overflowPx": 0,
+      "h1Count": 1,
+      "hasSkipLink": true,
+      "unlabeledInputs": [],
+      "brokenImgs": [],
+      "hasProvisionalNafis": false,
+      "hasUnvalidated89Or90": false,
+      "domContentLoadedMs": 30,
+      "loadMs": 39,
+      "transferKb": 139
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": []
+}
