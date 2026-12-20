@@ -44,6 +44,24 @@ const sizes=[{width:1440,height:900},{width:768,height:1024},{width:390,height:8
  await page.getByText('Paris · La tour Eiffel',{exact:true}).waitFor();
  await page.locator('#local-image').evaluate(img=>img.decode());
  assert.match(await page.locator('#local-image').getAttribute('src'),/paris\.webp$/);
+ const heroBounds=await page.locator('.city-immersion').evaluate(e=>{const r=e.getBoundingClientRect();return {x:r.x,w:r.width,h:r.height,viewport:innerHeight,client:document.documentElement.clientWidth};});
+ assert(Math.abs(heroBounds.x)<=1&&heroBounds.w>=heroBounds.client-2&&heroBounds.h>=heroBounds.viewport-2,'Full-screen city scene '+JSON.stringify(heroBounds));
+ if(engine.name()==='chromium'&&viewport.width===1440){
+   await page.getByText('Paris · Arc de Triomphe',{exact:true}).waitFor({timeout:12000});
+   assert.match(await page.locator('#local-image').getAttribute('src'),/paris-arc\.webp$/);
+ }
+ await page.locator('#city-pause').click();
+ assert.equal(await page.locator('#city-pause').getAttribute('aria-pressed'),'true');
+ await page.locator('#city-choice').selectOption('new-york');
+ await page.getByText('New York · Times Square',{exact:true}).waitFor();
+ await page.locator('#city-next').click();
+ await page.getByText('New York · Central Park · Bow Bridge',{exact:true}).waitFor();
+ await page.locator('#local-image').evaluate(img=>img.decode());
+ await page.locator('#city-next').click();
+ await page.getByText('New York · Manhattan · Empire State Building',{exact:true}).waitFor();
+ await page.locator('#local-image').evaluate(img=>img.decode());
+ await page.locator('#city-prev').click();
+ await page.getByText('New York · Central Park · Bow Bridge',{exact:true}).waitFor();
  await page.locator('#city-choice').selectOption('metz');
  await page.getByText('Metz · Temple Neuf et Moselle',{exact:true}).waitFor();
  await page.locator('#local-image').evaluate(img=>img.decode());
@@ -57,6 +75,7 @@ const sizes=[{width:1440,height:900},{width:768,height:1024},{width:390,height:8
  await page.locator('#scene-status').filter({hasText:'Sites web & applications'}).waitFor();
  await page.emulateMedia({reducedMotion:'reduce'});
  assert.equal(await page.locator('#local-image').evaluate(e=>getComputedStyle(e).transform),'none');
+ assert(await page.locator('#city-pause').isDisabled());
  await page.emulateMedia({reducedMotion:'no-preference'});
  await page.locator('[data-profile-tab="pme"]').click();
  assert(await page.locator('[data-profile-panel="pme"]').isVisible());

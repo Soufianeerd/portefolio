@@ -1,57 +1,100 @@
-/* Décor photographique local : pas de GPS, pas d'inférence de ville voisine, pas de requête d'image tierce. */
-(function () {
+/* Photographies locales vérifiées, auto-détection approximative et diaporama accessible. */
+(() => {
   'use strict';
-  var root=document.querySelector('[data-local-photo]');
+  const root=document.querySelector('[data-local-photo]');
   if(!root)return;
-  var image=root.querySelector('#local-image'), label=root.querySelector('#photo-location'), credit=root.querySelector('#photo-credit'), select=root.querySelector('#city-choice'), status=root.querySelector('#city-status');
-  var commons='https://commons.wikimedia.org/wiki/File:';
-  var photos={
-    neutral:{file:'desk',place:'Un espace de travail numérique',alt:'Mains sur un ordinateur portable dans un espace de travail lumineux',source:'Work_space_(Unsplash).jpg',author:'NordWood Themes',license:'CC0'},
-    amsterdam:{file:'amsterdam',place:'Amsterdam · Maisons des canaux',alt:'Photographie réelle des façades et du canal à Amsterdam',source:'Amsterdam_houses_2017.jpg',author:'Linguaddict',license:'CC BY-SA 4.0'},
-    paris:{file:'paris',place:'Paris · La tour Eiffel',alt:'Photographie réelle des toits de Paris et de la tour Eiffel',source:'Skyline_of_Paris_with_the_Eiffel_Tower_2.jpg',author:'DiscoA340',license:'CC BY-SA 4.0'},
-    evry:{file:'evry',place:'Évry-Courcouronnes · Parc du Lac',alt:'Photographie réelle du parc du Lac à Courcouronnes',source:'Courcouronnes_Parc-Lac.JPG',author:'Cyrilb1881',license:'CC BY-SA 3.0'},
-    metz:{file:'metz',place:'Metz · Temple Neuf et Moselle',alt:'Photographie réelle du Temple Neuf, de la Moselle et de la cathédrale Saint-Étienne à Metz',source:'Metz_-_View_of_Temple_Neuf,_Moselle_river_and_Cathédrale_Saint_Etienne_from_Moyen_Pont_(Q22690).jpg',author:'Pieter van Everdingen',license:'CC BY-SA 4.0'},
-    nancy:{file:'nancy',place:'Nancy · Place Stanislas',alt:'Photographie réelle de la place Stanislas à Nancy et de son jardin éphémère',source:'Place-Stanislas.jpg',author:'Dimitri Destugues',license:'CC BY-SA 4.0'},
-    strasbourg:{file:'strasbourg',place:'Strasbourg · Petite France',alt:'Photographie réelle des maisons et du canal de la Petite France à Strasbourg',source:'Petite_France_of_Strasbourg.jpg',author:'Bohyunlee',license:'CC BY-SA 4.0'},
-    luxembourg:{file:'luxembourg',place:'Luxembourg · Vieille ville',alt:'Photographie réelle de la vieille ville de Luxembourg',source:'Luxembourg_City_Landscape_Cityscape_Panorama.jpg',author:'djedj',license:'CC0'}
-  };
-  var ids={'amsterdam-nl':'amsterdam','paris-fr':'paris','evry-fr':'evry','courcouronnes-fr':'evry','evry-courcouronnes-fr':'evry','metz-fr':'metz','nancy-fr':'nancy','strasbourg-fr':'strasbourg','luxembourg-lu':'luxembourg','luxembourg-city-lu':'luxembourg','luxembourg-ville-lu':'luxembourg'};
-  var serial=0, automatic='neutral', autoStatus='Photographie d’illustration';
-  function slug(val){return String(val||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
-  function show(key,message){
-    var p=photos[key]||photos.neutral, n=++serial;
-    var src='assets/photographs/'+p.file+'.webp';
-    status.textContent=message;
-    if(image.getAttribute('src')===src)return;
-    var pending=new Image();
-    pending.onload=function(){
+  const image=root.querySelector('#local-image'), outgoing=root.querySelector('#local-previous'),
+    label=root.querySelector('#photo-location'), credit=root.querySelector('#photo-credit'),
+    select=root.querySelector('#city-choice'), status=root.querySelector('#city-status'),
+    playback=root.querySelector('.city-playback'), count=root.querySelector('#city-count'),
+    pause=root.querySelector('#city-pause'), previous=root.querySelector('#city-prev'), next=root.querySelector('#city-next');
+  const commons='https://commons.wikimedia.org/wiki/File:';
+  const mq=matchMedia('(prefers-reduced-motion: reduce)');
+  const motion=()=>!mq.matches&&document.documentElement.dataset.motion!=='off';
+  const slug=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  const ids={'amsterdam-nl':'amsterdam','paris-fr':'paris','new-york-us':'new-york','new-york-city-us':'new-york','manhattan-us':'new-york','brooklyn-us':'new-york','queens-us':'new-york','bronx-us':'new-york','staten-island-us':'new-york','evry-fr':'evry','courcouronnes-fr':'evry','evry-courcouronnes-fr':'evry','metz-fr':'metz','nancy-fr':'nancy','strasbourg-fr':'strasbourg','luxembourg-lu':'luxembourg','luxembourg-city-lu':'luxembourg','luxembourg-ville-lu':'luxembourg'};
+  let catalog={neutral:[{file:'desk',place:'Un espace de travail numérique',alt:'Mains sur un ordinateur portable dans un espace de travail lumineux',source:'Work_space_(Unsplash).jpg',author:'NordWood Themes',license:'CC0'}]};
+  let key='neutral', index=0, serial=0, timer=0, paused=false, loaded=false, visible=true;
+  let automatic='neutral',autoStatus='Photographie d’illustration';
+  const scenes=()=>catalog[key]||catalog.neutral;
+  const asset=p=>'assets/photographs/'+p.file+'.webp';
+  function refreshControls(){
+    const total=scenes().length;
+    playback.hidden=total<2;
+    count.textContent=(index+1)+' / '+total;
+    pause.disabled=!motion();
+    pause.setAttribute('aria-pressed',String(paused||!motion()));
+    pause.setAttribute('aria-label',paused?'Reprendre le diaporama':'Mettre en pause le diaporama');
+    pause.textContent=paused||!motion()?'▶':'Ⅱ';
+  }
+  function schedule(){
+    clearTimeout(timer);
+    refreshControls();
+    if(loaded&&scenes().length>1&&motion()&&!paused&&!document.hidden&&visible)
+      timer=setTimeout(()=>showIndex(index+1,false),7500);
+  }
+  function preloadNext(){
+    if(scenes().length>1&&motion()&&!paused){const pre=new Image();pre.src=asset(scenes()[(index+1)%scenes().length]);}
+  }
+  function showIndex(i,manual){
+    clearTimeout(timer);
+    let list=scenes(), target=(i%list.length+list.length)%list.length;
+    const p=list[target], src=asset(p), n=++serial;
+    loaded=false;
+    const pending=new Image();
+    pending.onload=()=>{
       if(n!==serial)return;
-      image.classList.add('is-changing');
-      window.requestAnimationFrame(function(){
-        image.src=src;image.alt=p.alt;label.textContent=p.place;
-        credit.href=commons+encodeURIComponent(p.source);credit.textContent=p.author+' · '+p.license+' ↗';
-        window.requestAnimationFrame(function(){image.classList.remove('is-changing');});
-      });
+      const previousSrc=image.getAttribute('src');
+      outgoing.classList.remove('is-fading');
+      if(previousSrc!==src&&motion()){
+        outgoing.src=previousSrc;
+        // Restart the fade even when a visitor skips photos rapidly.
+        void outgoing.offsetWidth;
+        outgoing.classList.add('is-fading');
+      }
+      image.src=src;image.alt=p.alt;label.textContent=p.place;
+      credit.href=commons+encodeURIComponent(p.source);credit.textContent=p.author+' · '+p.license+' ↗';
+      index=target;loaded=true;
+      refreshControls();schedule();preloadNext();
     };
-    pending.onerror=function(){if(n===serial){if(key!=='neutral')show('neutral','Photo locale indisponible · illustration');}};
+    pending.onerror=()=>{
+      if(n!==serial)return;
+      loaded=true;
+      status.textContent='Photographie indisponible · choisissez une autre vue';
+      refreshControls();
+      // Keep the last successfully displayed photo; never label a mismatched scene.
+    };
     pending.src=src;
   }
-  select.addEventListener('change',function(){
-    if(select.value==='auto')show(automatic,autoStatus);
-    else show(select.value,select.value==='neutral'?'Photographie d’illustration':'Ville sélectionnée manuellement');
-  });
-  var params=new URLSearchParams(location.search), manual=params.get('ville');
-  if(manual && Object.prototype.hasOwnProperty.call(photos,manual)){
-    select.value=manual;show(manual,manual==='neutral'?'Photographie d’illustration':'Ville sélectionnée manuellement');
+  function showCity(k,message){
+    key=Object.hasOwn(catalog,k)?k:'neutral';
+    index=0;status.textContent=message;
+    refreshControls();showIndex(0,false);
   }
-  // Existing Netlify route uses rough IP-derived city. Only exact, verified catalogue matches.
-  fetch('/api/contexte',{headers:{Accept:'application/json'},cache:'no-store',credentials:'same-origin'})
-    .then(function(r){if(!r.ok)throw Error('Contexte non disponible');return r.json();})
-    .then(function(ctx){
-      var id=slug(ctx.cityId|| (ctx.city&&ctx.country?ctx.city+'-'+ctx.country:''));
-      automatic=ids[id]||'neutral';
-      autoStatus=automatic==='neutral'?'Pas de photographie vérifiée pour cette ville · choisissez une ville':'Ville approximative détectée';
-      if(select.value==='auto')show(automatic,autoStatus);
-    })
-    .catch(function(){if(select.value==='auto')status.textContent='Choisissez une ville pour personnaliser la photographie';});
+  select.addEventListener('change',()=>{
+    if(select.value==='auto')showCity(automatic,autoStatus);
+    else showCity(select.value,select.value==='neutral'?'Photographie d’illustration':'Ville sélectionnée manuellement');
+  });
+  previous.addEventListener('click',()=>showIndex(index-1,true));
+  next.addEventListener('click',()=>showIndex(index+1,true));
+  pause.addEventListener('click',()=>{paused=!paused;schedule();});
+  document.addEventListener('visibilitychange',schedule);
+  mq.addEventListener('change',schedule);
+  new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['data-motion']});
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule();},{threshold:.1}).observe(root);
+  }
+  // No third-party image request or precise location: local catalog and Netlify city context only.
+  Promise.all([
+    fetch('data/city-photographs.json',{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('catalog');return r.json();}),
+    fetch('/api/contexte',{headers:{Accept:'application/json'},cache:'no-store',credentials:'same-origin'}).then(r=>r.ok?r.json():null).catch(()=>null)
+  ]).then(([data,ctx])=>{
+    Object.assign(catalog,data);
+    automatic=ctx?ids[slug(ctx.cityId||(ctx.city&&ctx.country?ctx.city+'-'+ctx.country:''))]||'neutral':'neutral';
+    autoStatus=automatic!=='neutral'?'Ville approximative détectée':ctx?'Pas de photographie vérifiée pour cette ville · choisissez une ville':'Choisissez une ville pour personnaliser la photographie';
+    const manual=new URLSearchParams(location.search).get('ville');
+    if(manual&&Object.hasOwn(catalog,manual))select.value=manual;
+    if(select.value==='auto')showCity(automatic,autoStatus);
+    else showCity(select.value,select.value==='neutral'?'Photographie d’illustration':'Ville sélectionnée manuellement');
+  }).catch(()=>{status.textContent='Catalogue photo indisponible · illustration';});
 })();
