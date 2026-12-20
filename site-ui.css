@@ -14,19 +14,6 @@
 h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 .price{font-variant-numeric:tabular-nums}
 
-/* ---------- Apparition au défilement ---------- */
-.js-motion .reveal{opacity:0;transform:translateY(16px);filter:blur(6px);transition:opacity var(--t-reveal) var(--ease),transform var(--t-reveal) var(--ease),filter var(--t-reveal) var(--ease);transition-delay:calc(var(--i,0) * 70ms)}
-.js-motion .reveal.is-visible{opacity:1;transform:none;filter:none}
-
-/* ---------- En-tête ---------- */
-header{transition:box-shadow var(--t-ui) var(--ease),border-color var(--t-ui) var(--ease)}
-header.is-scrolled{box-shadow:0 8px 30px -18px rgba(17,19,24,.35)}
-.navlinks>a:not(.navcta){position:relative;padding:7px 12px;margin:0 -12px;border-radius:999px;transition:background var(--t-ui) var(--ease),color var(--t-ui) var(--ease)}
-.navlinks>a:not(.navcta):hover{color:var(--ink)}
-.navlinks>a.is-active{background:#fff;color:var(--accent);box-shadow:inset 0 0 0 1px var(--line)}
-.navcta{transition:transform var(--t-ui) var(--ease),background var(--t-ui) var(--ease)}
-.navcta:hover{transform:translateY(-1px);background:var(--accent-deep)}
-
 /* Menu mobile plein écran */
 .menu-toggle{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);place-items:center}
 .menu-toggle span{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;position:relative}
@@ -46,35 +33,6 @@ header.is-scrolled{box-shadow:0 8px 30px -18px rgba(17,19,24,.35)}
 .js-motion .mobile-menu.is-open nav a{animation:menu-in .45s var(--ease) both;animation-delay:calc(var(--i,0) * 50ms + 60ms)}
 @keyframes menu-in{from{opacity:0;transform:translateY(10px)}}
 body.menu-open{overflow:hidden}
-
-/* ---------- Boutons ---------- */
-.btn{transition:transform var(--t-ui) var(--ease),background var(--t-ui) var(--ease),border-color var(--t-ui) var(--ease),box-shadow var(--t-ui) var(--ease);gap:8px}
-.btn:hover{transform:translateY(-1px)}
-.btn.primary:hover{background:var(--accent-deep);box-shadow:0 10px 24px -12px rgba(47,91,234,.7)}
-.btn.light:hover{border-color:var(--line-2)}
-.btn .arrow{display:inline-block;transition:transform var(--t-ui) var(--ease)}
-.btn:hover .arrow{transform:translateX(4px)}
-.btn:focus-visible,.navcta:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.hero .btn.primary{padding:15px 22px;font-size:15px}
-
-/* ---------- Cartes ---------- */
-.service,.offer{transition:transform var(--t-ui) var(--ease),box-shadow var(--t-ui) var(--ease),border-color var(--t-ui) var(--ease)}
-.service:hover,.offer:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);border-color:var(--line-2)}
-.offer.featured{box-shadow:var(--shadow)}
-.project{transition:transform var(--t-ui) var(--ease),border-color var(--t-ui) var(--ease),box-shadow var(--t-ui) var(--ease)}
-.project:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.24);box-shadow:0 24px 50px -28px rgba(0,0,0,.8)}
-.project-cover{background-size:140% 140%;background-position:0 0;transition:background-position .9s var(--ease)}
-.project:hover .project-cover{background-position:100% 100%}
-.project-action a,.project-action button{transition:background var(--t-ui) var(--ease),color var(--t-ui) var(--ease)}
-.project-action a:hover,.project-action button:hover{background:transparent;color:#fff}
-
-/* ---------- FAQ : hauteur animée (amélioration progressive) ---------- */
-.faq-item{transition:border-color var(--t-ui) var(--ease),box-shadow var(--t-ui) var(--ease)}
-.faq-item[open]{border-color:var(--line-2);box-shadow:inset 3px 0 0 var(--accent)}
-.faq-item summary::after{content:"+";transition:transform var(--t-ui) var(--ease)}
-.faq-item[open] summary::after{content:"+";transform:rotate(45deg)}
-.faq-item::details-content{height:0;overflow:clip;transition:height .35s var(--ease),content-visibility .35s var(--ease) allow-discrete}
-.faq-item[open]::details-content{height:auto}
 
 /* ---------- Formulaire : une question à la fois ---------- */
 .stepper-progress{display:none}
@@ -124,21 +82,7 @@ body.menu-open{overflow:hidden}
 .form-success p{color:var(--muted);font-size:14px;margin:0 auto 18px;max-width:360px}
 .form-success ol{text-align:left;max-width:340px;margin:0 auto 20px;padding-left:20px;font-size:13px;color:#50535a;display:grid;gap:6px}
 
-/* Sources préférées Google (lien direct, aucun script tiers) */
-.pref-source{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:12px;font-weight:700;color:var(--ink)!important;text-decoration:none!important;transition:border-color var(--t-ui) var(--ease)}
-.pref-source:hover{border-color:var(--accent)}
-.pref-source b{color:var(--accent)}
-
 @media(max-width:680px){
-  .menu-toggle{display:grid}
-  .navlinks{gap:8px}
-  .navcta{display:none}
   .choices{grid-template-columns:1fr}
   .step legend{font-size:18px}
-}
-
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
-  .js-motion .reveal{opacity:1;transform:none;filter:none}
-  .form-success path{stroke-dashoffset:0}
 }

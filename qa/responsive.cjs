@@ -36,12 +36,18 @@ const sizes=[{width:1440,height:900},{width:768,height:1024},{width:390,height:8
  await page.getByRole('button',{name:'Supprimer cet exemple'}).last().click();
  assert(await page.getByRole('heading',{name:'Recette fictive'}).count()===0);
  }else{
- assert(await page.locator('.project').count()>=18);
- await page.locator('[data-modal="iapsal"]').click();
- await page.locator('#modal-iapsal.open').waitFor();
- await page.locator('#iapsal-demo-frame').waitFor({state:'visible'});
- await page.locator('#modal-iapsal [data-close]').click();
- assert(await page.locator('#modal-iapsal.open').count()===0);
+ // Aucune réalisation ni projet client ne doit apparaître sur la vitrine.
+ assert(await page.locator('#realisations, .project, #showreel').count()===0,'projects must not be shown');
+ assert(await page.locator('.svc-card').count()===7,'7 services');
+ // Carte « Aujourd'hui / Avec moi »
+ const pain=page.locator('[data-pain]').first();
+ await pain.scrollIntoViewIfNeeded();
+ await pain.locator('[data-view=after]').click();
+ assert(await pain.evaluate(e=>e.classList.contains('is-after')),'pain toggle');
+ // Onglets des tarifs
+ await page.locator('#tab-sites').click();
+ assert(await page.locator('#panel-sites').isVisible() && !(await page.locator('#panel-securite').isVisible()),'tabs');
+ await page.locator('#tab-securite').click();
  // Formulaire pas à pas : une question à la fois, message reconstruit, écran de succès.
  let leadPayload=null;
  await page.route('https://app.serguides.fr/api/public/leads',route=>{leadPayload=JSON.parse(route.request().postData()||'{}');route.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'});});

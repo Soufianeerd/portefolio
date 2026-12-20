@@ -9,21 +9,17 @@
   function initReveal() {
     if (reduce || !("IntersectionObserver" in window)) return;
     var groups = [
-      ".hero-grid > *",
-      ".section-head",
-      ".services > .service",
-      ".svc-grid > .svc",
-      ".showreel-copy, .showreel-preview",
-      ".group-title",
-      ".projects > .project",
-      ".offers-sub",
-      ".offers > .offer",
+      ".hero-inner > :not(h1)",
+      ".head > :not(h2)",
       ".pains > .pain",
-      ".method > .step-card",
-      ".stats",
-      ".faq-aside",
+      ".band-inner > :not(h2)",
+      ".svc-mock",
+      ".timeline > .tl-step",
+      ".tabs",
       ".faq-list > .faq-item",
-      ".contact-wrap"
+      ".faq-help",
+      ".contact-wrap",
+      ".footer > *"
     ];
     var items = [];
     groups.forEach(function (sel) {
@@ -64,18 +60,15 @@
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         var link = links[entry.target.id];
-        if (!link) return;
         if (entry.isIntersecting) {
           Object.keys(links).forEach(function (k) { links[k].classList.remove("is-active"); links[k].removeAttribute("aria-current"); });
+          if (!link) return;
           link.classList.add("is-active");
           link.setAttribute("aria-current", "true");
         }
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    Object.keys(links).forEach(function (id) {
-      var s = document.getElementById(id);
-      if (s) io.observe(s);
-    });
+    document.querySelectorAll("main > section[id], main > section.hero").forEach(function (sec) { io.observe(sec); });
   }
 
   /* ---------- 3. Menu mobile plein écran ---------- */
@@ -373,7 +366,7 @@
     function apply(name, city, data) {
       var label = name || (city && city.name) || "";
       if (cityEl) cityEl.textContent = label || "Chez vous";
-      inlineEls.forEach(function (el) { el.textContent = label ? "À " + label : "Près de chez vous"; });
+      inlineEls.forEach(function (el) { el.textContent = label ? "à " + label : "près de chez vous"; });
       tz = (data && data.timezone) || (city && city.tz) || tz;
       tick();
       if (!clock) clock = window.setInterval(tick, 15000);
@@ -416,6 +409,138 @@
       .catch(function () { loadCity(CITIES[0]); });
   }
 
+
+  /* ---------- 7. Titres révélés mot par mot ---------- */
+  function initSplit() {
+    var els = document.querySelectorAll("[data-split]");
+    if (!els.length || reduce || !("IntersectionObserver" in window)) return;
+    els.forEach(function (el) {
+      var words = el.textContent.trim().split(/\s+/);
+      el.setAttribute("aria-label", el.textContent.trim());
+      el.innerHTML = words.map(function (w, i) {
+        return '<span class="w" aria-hidden="true"><span style="--wi:' + i + '">' + w.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</span></span>";
+      }).join(" ");
+    });
+    root.classList.add("js-motion");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } });
+    }, { threshold: 0.2 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------- 8. Cartes « Aujourd'hui / Avec moi » ---------- */
+  function initPains() {
+    var cards = document.querySelectorAll("[data-pain]");
+    cards.forEach(function (card) {
+      var btns = card.querySelectorAll("[data-view]");
+      var before = card.querySelector(".pain-before"), after = card.querySelector(".pain-after");
+      function set(view) {
+        var isAfter = view === "after";
+        card.classList.toggle("is-after", isAfter);
+        btns.forEach(function (b) {
+          var on = b.getAttribute("data-view") === view;
+          b.classList.toggle("is-on", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        before.setAttribute("aria-hidden", isAfter ? "true" : "false");
+        after.setAttribute("aria-hidden", isAfter ? "false" : "true");
+        card._manual = true;
+      }
+      btns.forEach(function (b) { b.addEventListener("click", function () { set(b.getAttribute("data-view")); }); });
+      card._set = set;
+    });
+    // Démonstration : chaque carte bascule seule une fois visible, si personne n'y a touché.
+    if (reduce || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        var card = e.target;
+        window.setTimeout(function () { if (!card._manual) { card._set("after"); card._manual = false; } }, 1600);
+      });
+    }, { threshold: 0.6 });
+    cards.forEach(function (c) { io.observe(c); });
+  }
+
+  /* ---------- 9. Maquettes de services qui s'animent à l'écran ---------- */
+  function initMocks() {
+    var mocks = document.querySelectorAll(".svc-card");
+    mocks.forEach(function (card) {
+      onceVisible(card, function () {
+        card.classList.add("is-live");
+        card.querySelectorAll("[data-count]").forEach(countUp);
+      }, 0.35);
+    });
+  }
+
+  /* ---------- 10. Frise de la méthode ---------- */
+  function initTimeline() {
+    var tl = document.querySelector("[data-timeline]");
+    if (!tl) return;
+    var line = tl.querySelector(".tl-line i");
+    var steps = tl.querySelectorAll(".tl-step");
+    var update = function () {
+      var r = tl.getBoundingClientRect(), mid = window.innerHeight * 0.6;
+      var k = Math.max(0, Math.min(1, (mid - r.top) / r.height));
+      line.style.setProperty("--fill", Math.round(k * 100) + "%");
+      steps.forEach(function (s) { s.classList.toggle("is-on", s.getBoundingClientRect().top < mid); });
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+  }
+
+  /* ---------- 11. Onglets des tarifs (pilule qui coulisse) ---------- */
+  function initTabs() {
+    var list = document.querySelector("[data-tabs]");
+    if (!list) return;
+    var tabs = Array.prototype.slice.call(list.querySelectorAll("[role=tab]"));
+    var ind = list.querySelector(".tab-ind");
+    function place(t) { ind.style.width = t.offsetWidth + "px"; ind.style.transform = "translateX(" + t.offsetLeft + "px)"; }
+    function select(t, focus) {
+      tabs.forEach(function (x) {
+        var on = x === t;
+        x.classList.toggle("is-on", on);
+        x.setAttribute("aria-selected", on ? "true" : "false");
+        x.tabIndex = on ? 0 : -1;
+        document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+      });
+      place(t);
+      if (focus) t.focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { select(t); });
+      t.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") { e.preventDefault(); select(tabs[(i + 1) % tabs.length], true); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); select(tabs[(i - 1 + tabs.length) % tabs.length], true); }
+      });
+    });
+    window.addEventListener("resize", function () { place(list.querySelector(".is-on")); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { place(list.querySelector(".is-on")); });
+    place(list.querySelector(".is-on"));
+    // Une offre présélectionnée depuis un service ouvre le bon onglet du formulaire, pas des tarifs : rien à faire ici.
+  }
+
+  /* ---------- 12. Curseur personnalisé (souris uniquement) ---------- */
+  function initCursor() {
+    var c = document.querySelector(".cursor");
+    if (!c || reduce || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    var ring = c.querySelector(".cursor-ring"), dot = c.querySelector(".cursor-dot");
+    var x = -100, y = -100, rx = -100, ry = -100;
+    document.addEventListener("pointermove", function (e) {
+      x = e.clientX; y = e.clientY;
+      c.classList.add("on");
+      dot.style.transform = "translate(" + x + "px," + y + "px)";
+      c.classList.toggle("hover", !!(e.target.closest && e.target.closest("a,button,select,summary,label.choice")));
+    }, { passive: true });
+    document.addEventListener("pointerleave", function () { c.classList.remove("on"); });
+    (function loop() {
+      rx += (x - rx) * 0.15; ry += (y - ry) * 0.15;
+      ring.style.transform = "translate(" + rx + "px," + ry + "px)";
+      requestAnimationFrame(loop);
+    })();
+  }
+
   function init() {
     initReveal();
     initHeader();
@@ -423,6 +548,12 @@
     initStepper();
     initWidgets();
     initGeo();
+    initSplit();
+    initPains();
+    initMocks();
+    initTimeline();
+    initTabs();
+    initCursor();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

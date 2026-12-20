@@ -1,4 +1,4 @@
-# Soufiane El Rhadi — Audit sécurité & RGPD, sites web et outils métier
+# Soufiane El Rhadi — Informatique & digital : sites, logiciels, automatisation, dépannage, formation, conseil, audits
 
 > Indépendant basé à Metz : audit gratuit de sites web (sécurité, conformité RGPD, référencement Google, performance mobile), mise en conformité, maintenance mensuelle, création de sites web, parcours clients et outils métier / CRM pour indépendants, commerces et PME.
 
@@ -6,9 +6,12 @@
 
 - **Audit sécurité & RGPD** : note sur 100 points en 4 volets — sécurité (HTTPS, en-têtes de protection, informations techniques exposées), conformité RGPD et légale (mentions légales, confidentialité, CGV, cookies, traceurs chargés avant consentement), référencement Google de base, performance mobile. Rapport PDF.
 - **Mise en conformité & maintenance** : correction des points relevés par l'audit, puis suivi mensuel (surveillance, sauvegardes, nouvel audit chaque mois).
-- **Sites vitrines** : sites rapides, responsive et orientés conversion, adaptés à chaque activité (restaurants, garages, cabinets médicaux, artisans, lieux événementiels, artistes, PME).
+- **Sites vitrines** : sites rapides, responsive et orientés conversion, adaptés à chaque activité (commerces, artisans, cabinets, indépendants, PME).
 - **Parcours clients** : devis en ligne, réservation, commande, formulaires métier.
 - **Outils métier, CRM & automatisations** : clients, dossiers, chantiers, patients, planning, facturation, portails clients et intégrations.
+- **Matériel & dépannage** : postes de travail, réseau et Wi-Fi, imprimantes, sauvegardes, sur place ou à distance (sur devis).
+- **Formation** : prise en main des outils, bureautique, sécurité des données, outils IA, en individuel ou en équipe (sur devis).
+- **Accompagnement & conseil** : référent informatique, choix des outils, cahier des charges, suivi des prestataires (sur devis).
 
 ## Offres & Tarifs (EUR)
 
@@ -36,11 +39,10 @@
 
 ## Pages principales & Informations légales
 
-- [Accueil & Portfolio](https://soufianeerd.netlify.app/)
+- [Accueil](https://soufianeerd.netlify.app/)
 - [Services](https://soufianeerd.netlify.app/#services)
-- [Showreel vidéo](https://soufianeerd.netlify.app/#showreel)
-- [Réalisations](https://soufianeerd.netlify.app/#realisations)
-- [Offres & Tarifs](https://soufianeerd.netlify.app/#offres)
+- [Méthode](https://soufianeerd.netlify.app/#methode)
+- [Tarifs](https://soufianeerd.netlify.app/#tarifs)
 - [Questions fréquentes (FAQ)](https://soufianeerd.netlify.app/#faq)
 - [Mentions légales](https://soufianeerd.netlify.app/mentions-legales.html)
 - [Politique de confidentialité / RGPD](https://soufianeerd.netlify.app/confidentialite.html)
