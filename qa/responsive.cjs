@@ -75,7 +75,7 @@ const sizes=[{width:1440,height:900},{width:768,height:1024},{width:390,height:8
  await page.locator('#scene-status').filter({hasText:'Sites web & applications'}).waitFor();
  await page.emulateMedia({reducedMotion:'reduce'});
  assert.equal(await page.locator('#local-image').evaluate(e=>getComputedStyle(e).transform),'none');
- assert(await page.locator('#city-pause').isDisabled());
+ await page.locator('#city-pause:disabled').waitFor({state:'attached',timeout:3000});
  await page.emulateMedia({reducedMotion:'no-preference'});
  await page.locator('[data-profile-tab="pme"]').click();
  assert(await page.locator('[data-profile-panel="pme"]').isVisible());
