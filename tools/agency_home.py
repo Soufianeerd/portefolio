@@ -29,26 +29,12 @@ def home(profiles, poles):
         </div>
         <p class="hero-area">Grand Est · Île-de-France · Luxembourg · À distance</p>
       </div>
-      <figure class="local-photo" data-local-photo>
+      <div class="local-photo" data-local-photo aria-hidden="true">
         <div class="photo-frame">
-          <img id="local-image" src="assets/photographs/desk.webp" alt="Mains sur un ordinateur portable dans un espace de travail lumineux" width="1200" height="800" fetchpriority="high">
-          <img id="local-previous" class="photo-previous" alt="" aria-hidden="true" width="1200" height="800">
+          <img id="local-image" src="assets/photographs/desk.webp" alt="" width="1200" height="800" fetchpriority="high">
+          <img id="local-previous" class="photo-previous" alt="" width="1200" height="800">
         </div>
-        <figcaption class="photo-control">
-          <div class="scene-location">
-            <p id="photo-location">Un espace de travail numérique</p>
-            <a id="photo-credit" href="https://commons.wikimedia.org/wiki/File:Work_space_(Unsplash).jpg" target="_blank" rel="noopener noreferrer">NordWood Themes · CC0 ↗</a>
-          </div>
-          <div class="city-playback" aria-label="Diaporama de la ville" hidden>
-            <button type="button" id="city-prev" aria-label="Photographie précédente">←</button>
-            <span id="city-count" aria-live="off">1 / 3</span>
-            <button type="button" id="city-next" aria-label="Photographie suivante">→</button>
-            <button type="button" id="city-pause" aria-label="Mettre en pause le diaporama" aria-pressed="false">Ⅱ</button>
-          </div>
-          <div class="city-select"><label for="city-choice">Votre ville</label><select id="city-choice"><option value="auto">Automatique</option><option value="paris">Paris</option><option value="new-york">New York</option><option value="evry">Évry-Courcouronnes</option><option value="metz">Metz</option><option value="nancy">Nancy</option><option value="strasbourg">Strasbourg</option><option value="luxembourg">Luxembourg</option><option value="amsterdam">Amsterdam</option><option value="neutral">Sans localisation</option></select></div>
-          <span id="city-status" role="status">Photographie d’illustration</span>
-        </figcaption>
-      </figure>
+      </div>
     </section>
     <section class="agency-service-section" id="services" aria-labelledby="services-title">
       <div class="wrap">
