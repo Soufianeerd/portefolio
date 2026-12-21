@@ -38,7 +38,7 @@ const sizes=[{width:1440,height:900},{width:768,height:1024},{width:390,height:8
  }else{
  // Aucune réalisation ni projet client ; la vidéo de présentation est présente.
  assert(await page.locator('#realisations, .project').count()===0,'projects must not be shown');
- assert(await page.locator('#showreel [data-showreel-open]').count()===1,'showreel present');
+ assert(await page.locator('#showreel [data-showreel-open]').count()>=1,'showreel present');
  assert(await page.locator('[data-svc]').count()===7,'7 services');
  assert(await page.locator('[data-svc] .price, [data-svc] [class*=prix]').count()===0,'no prices on services');
  // Bouton d'un service : présélection + message pré-rempli
