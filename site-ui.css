@@ -78,7 +78,7 @@ body.menu-open{overflow:hidden}
 .form-success circle{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.5}
 .form-success path{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .55s .25s var(--ease) forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
-.form-success h3{font-size:26px;letter-spacing:-.03em;margin:0 0 8px}
+.form-success h3,.form-success .success-h{font-size:26px;letter-spacing:-.03em;margin:0 0 8px}
 .form-success p{color:var(--muted);font-size:14px;margin:0 auto 18px;max-width:360px}
 .form-success ol{text-align:left;max-width:340px;margin:0 auto 20px;padding-left:20px;font-size:13px;color:#50535a;display:grid;gap:6px}
 
