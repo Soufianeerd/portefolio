@@ -1,1 +1,1 @@
-window.BUSINESS_OS_URL = "https://app.serguides.fr";
+window.BUSINESS_OS_URL = "";

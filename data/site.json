@@ -1,0 +1,11 @@
+{
+ "marque": {"nom": "Soufiane El Rhadi", "zone": "Metz, Nancy, Grand Est et Luxembourg", "url": "https://soufianeerd.netlify.app"},
+ "tarifs": {
+  "site": {"nom": "Site vitrine", "prix": "369 €", "avant": "", "unite": "Une seule fois, sans abonnement", "inclus": ["Une page à votre image", "Affichage soigné sur téléphone", "Formulaire de contact", "Bases Google et mise en ligne"], "cta": "Choisir le site vitrine", "besoin": "Site internet", "interet": "site-web"},
+  "plus": {"nom": "Site complet", "prix": "549 €", "avant": "", "unite": "puis 89 € par mois de suivi", "inclus": ["Tout le site vitrine", "Votre espace pour gérer le site", "Suivi, sauvegardes et sécurité", "Petites corrections chaque mois"], "cta": "Choisir le site complet", "besoin": "Site internet", "interet": "site-web", "star": true},
+  "mesure": {"nom": "Sur mesure", "prix": "Sur devis", "avant": "", "unite": "Prix fixé avant de commencer", "inclus": ["Boutique en ligne", "Réservation ou devis en ligne", "Outil métier ou CRM", "Automatisation et IA"], "cta": "Décrire mon projet", "besoin": "Outil sur mesure", "interet": "api-b2b"},
+  "audit": {"nom": "Audit", "prix": "Offert", "avant": "", "unite": "Sans engagement", "inclus": ["Sécurité et vitesse", "Obligations légales", "Présence sur Google", "Rapport noté sur 100"], "cta": "Demander l’analyse de mon site", "besoin": "Audit de mon site", "interet": "audit-securite-rgpd"},
+  "suivi": {"nom": "Maintenance", "prix": "89 €", "avant": "", "apres": "par mois", "unite": "90 € pour une association", "inclus": ["Surveillance et alertes", "Sauvegardes", "Contrôle complet chaque mois", "Rapport mensuel"], "cta": "Faire suivre mon site", "besoin": "Maintenance", "interet": "maintenance", "star": true},
+  "conf": {"nom": "Mise en conformité", "prix": "390 à 590 €", "avant": "", "unite": "Paiement unique", "inclus": ["Pages légales rédigées", "Traceurs bloqués sans accord", "Sécurité renforcée", "Nouveau contrôle à la fin"], "cta": "Faire corriger mon site", "besoin": "Audit de mon site", "interet": "mise-en-conformite"}
+ }
+}

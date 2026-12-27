@@ -15,7 +15,8 @@
 - **Audit sécurité & RGPD** : **gratuit**, rapport PDF.
 - **Mise en conformité** : **390 à 590 €** pour un site vitrine standard (en-têtes de sécurité, pages légales, traceurs bloqués jusqu'au consentement, SEO de base, nouvel audit).
 - **Maintenance & surveillance** : **89 € / mois** (surveillance, sauvegardes, audit mensuel avec rapport PDF).
-- **Site vitrine professionnel** : **dès 549 €** (site compact à une page, design adapté, mobile, formulaire, SEO de base et mise en ligne).
+- **Site vitrine professionnel** : **369 €**, paiement unique, sans abonnement (site compact à une page, design adapté, mobile, formulaire, SEO de base et mise en ligne).
+- **Site complet** : **549 €** à la création, puis **89 € / mois** de suivi (site vitrine, espace de gestion, surveillance, sauvegardes, contrôle mensuel, petites corrections).
 - **Site + parcours métier** : **sur cadrage**.
 - **Outil métier / CRM & automatisations** : **sur devis**.
 
@@ -29,20 +30,21 @@
 
 ## Contact
 
-- **Formulaire de contact & audit gratuit** : https://soufianeerd.netlify.app/#contact
-- **Email direct** : soufiane.erd@gmail.com
-- **Téléphone** : 07 66 16 80 39
+- **Formulaire de contact & audit gratuit** : https://soufianeerd.netlify.app/contact.html
 - **Site principal** : https://soufianeerd.netlify.app/
 
 ## Pages principales & Informations légales
 
-- [Accueil & Portfolio](https://soufianeerd.netlify.app/)
-- [Services](https://soufianeerd.netlify.app/#services)
-- [Showreel vidéo](https://soufianeerd.netlify.app/#showreel)
-- [Réalisations](https://soufianeerd.netlify.app/#realisations)
-- [Offres & Tarifs](https://soufianeerd.netlify.app/#offres)
-- [Questions fréquentes (FAQ)](https://soufianeerd.netlify.app/#faq)
+- [Accueil](https://soufianeerd.netlify.app/)
+- [Expertises](https://soufianeerd.netlify.app/expertises.html)
+- [Solutions par métier](https://soufianeerd.netlify.app/solutions.html)
+- [Réalisations](https://soufianeerd.netlify.app/realisations.html)
+- [Étude de cas MADDAK](https://soufianeerd.netlify.app/realisations/maddak.html)
+- [Audit offert](https://soufianeerd.netlify.app/audit.html)
+- [Offres et tarifs](https://soufianeerd.netlify.app/offres.html)
+- [À propos](https://soufianeerd.netlify.app/a-propos.html)
+- [Contact](https://soufianeerd.netlify.app/contact.html)
 - [Mentions légales](https://soufianeerd.netlify.app/mentions-legales.html)
-- [Politique de confidentialité / RGPD](https://soufianeerd.netlify.app/confidentialite.html)
-- [CGV / CGU](https://soufianeerd.netlify.app/cgv-cgu.html)
-- [Gestion des cookies](https://soufianeerd.netlify.app/cookies.html)
+- [Confidentialité](https://soufianeerd.netlify.app/confidentialite.html)
+- [CGV et CGU](https://soufianeerd.netlify.app/cgv-cgu.html)
+- [Cookies](https://soufianeerd.netlify.app/cookies.html)
