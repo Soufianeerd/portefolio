@@ -17,7 +17,7 @@ def socle(x,y,w,d,h,c='#f2f4f7'):
     o=carte(w,d,.02,h,face=mat(c,.8,bump=.12,scale=200),side=mat(c,.8,bump=.12,scale=200),b=.004);o.location=(x,y,0);return o
 def tuile(t,loc,rot,w=.13):
     o=carte(w,w,w*.24,.022,face=mat(tex='l-'+t,r=.35,coat=.4),side=mat('#ffffff',.35,coat=.4),b=.004);return grp([o],loc,rot)
-P={'maddakos':('#8fc6bf',0),'garage':('#9db9ea',0),'chantier':('#dccaa6',0),'cabinet':('#c5bfef',0),'gazela':('#e8c9ae',0),'recrutement':('#b9cdf2',0),'sante':('#bfe0cf',0),'bureau':('#cfd5e6',0),'terrain':('#c9d9ea',0),'lavaut':('#8fc0ee',0),'cct':('#d8c09a',0),'sweet':('#f2b8c9',0),'monservice':('#a9bdf0',0),'maddak':('#9cc4ae',0),'tanti':('#e9a196',0),'saulxures':('#c9cdbb',0),'garage2a':('#cfd6df',0),'tomsax':('#b8a58c',0),'sfpauto':('#a9b8cc',0),'iapsal':('#b7b4ec',0)}
+P={'maddakos':('#8fc6bf',0),'garage':('#9db9ea',0),'chantier':('#dccaa6',0),'cabinet':('#c5bfef',0),'gazela':('#e8c9ae',0),'gesall':('#b9a4ec',0),'recrutement':('#b9cdf2',0),'sante':('#bfe0cf',0),'bureau':('#cfd5e6',0),'terrain':('#c9d9ea',0),'lavaut':('#8fc0ee',0),'cct':('#d8c09a',0),'sweet':('#f2b8c9',0),'monservice':('#a9bdf0',0),'maddak':('#9cc4ae',0),'tanti':('#e9a196',0),'saulxures':('#c9cdbb',0),'garage2a':('#cfd6df',0),'tomsax':('#b8a58c',0),'sfpauto':('#a9b8cc',0),'iapsal':('#b7b4ec',0),'avocat':('#7fa3b3',0)}
 def projet(n):
     c,t=P[n];fond(c);tx='j-'+n
     grp(portable(tx,112),(-.035 if t else 0,.06,0),(0,0,-13 if t else -9))
@@ -52,6 +52,68 @@ def audit():
     fond('#dde7f3');cart('audit',.21,r=.003,e=.002,loc=(-.07,0,.002),rot=(0,0,7));grp(telephone('p-cct'),(.12,.03,.002),(0,0,-9))
     st=tour([(0,0),(.0012,.002),(.004,.014),(.0045,.13),(.004,.138),(0,.139)],mat('#1f56c4',.25,coat=.7));st.rotation_euler=(math.pi/2,0,.5);st.location=(.045,-.13,.0075)
     jour((0,0,0),k=3.5);cam((0,-.5,.74),(0,-.005,0),62)
+def formation():
+    fond('#e2dcf8');grp(portable('j-formation',112),(0,.05,0),(0,0,-12));jour((0,.1,.1));cam((0,-1.0,.42),(.0,.05,.10),64,fstop=5.6)
+def conseil():
+    fond('#dde6f6');cart('route',.44,r=.014,loc=(.07,.1,.44*ratio('route')/2),rot=(77,0,-8));cart('decider',.25,r=.011,loc=(-.235,-.05,.25*ratio('decider')/2),rot=(74,0,11));jour((0,.1,.12));cam((0,-1.3,.42),(-.03,.05,.1),66,fstop=5.6)
+def reparation():
+    fond('#e3e0ec');grp(telephone('p-casse'),(-.035,0,.002),(0,0,11))
+    v=mat('#5a34c8',.35,coat=.5);t=tour([(0,0),(.0055,.001),(.0062,.006),(.0056,.03),(.0062,.062),(.0048,.07),(0,.0702)],v);t.rotation_euler=(math.pi/2,0,-.42);t.location=(.095,-.075,.0065)
+    l=tour([(0,0),(.0014,0),(.0014,.05),(.0009,.057),(0,.0572)],ALU());l.rotation_euler=(math.pi/2,0,math.pi-.42);l.location=(.095,-.075,.0065)
+    jour((0,0,0),k=3.5);cam((0,-.42,.62),(.02,-.008,0),112)
+def poussiere(o_z,w,d,n,graine=4):
+    """Grains et peluches posés sur le dessus d'un appareil."""
+    R=random.Random(graine);M=[mat(c,1) for c in('#8b8378','#a49a8c','#6d665d')];O=[]
+    for i in range(n):
+        x=R.gauss(0,w*.27);y=R.gauss(0,d*.27)
+        if abs(x)>w*.47 or abs(y)>d*.45:continue
+        r=R.choice((.0006,.0008,.0011,.0016))*R.uniform(.7,1.3);v=[];N=7
+        for k in range(N):
+            a=2*math.pi*k/N;q=r*R.uniform(.6,1.5);v.append((x+q*math.cos(a),y+q*math.sin(a),o_z+.0001))
+        v.append((x,y,o_z+r*.8));O.append(obj(v,[(k,(k+1)%N,N) for k in range(N)],[R.choice(M)]))
+    for i in range(34):
+        x=R.uniform(-w*.45,w*.45);y=R.uniform(-d*.42,d*.42);L=R.uniform(.012,.03);a=R.uniform(0,6.3)
+        O.append(tube([(x+L*t*math.cos(a+t*R.uniform(-1.5,1.5)),y+L*t*math.sin(a+t*R.uniform(-1,1)),o_z+.0006+.0022*math.sin(3.1*t)) for t in(0,.35,.7,1)],.00028,M[1]))
+    return O
+def console(sale):
+    """Console de salon dessinée pour ce site : aucun modèle de marque."""
+    W,D=.33,.25;c='#aaa294' if sale else '#f3f4f8';co=mat(c,.95 if sale else .22,coat=0 if sale else .7,bump=.5 if sale else 0,scale=90,var=.28 if sale else 0);n=mat('#15161c' if not sale else '#3b3834',.3 if not sale else .95,bump=.4 if sale else 0,scale=120)
+    b=carte(W-.012,D-.012,.03,.018,face=n,side=n);b.location.z=.024;O=[b]
+    for z in(.004,.040):q=carte(W,D,.036,.021,face=co,side=co,b=.004);q.location.z=z;O.append(q)
+    for i in range(9):
+        f=carte(.0045,.085,.002,.0006,face=n,side=n,b=.0001);f.location=(-.125+i*.0125,.045,.0608);O.append(f)
+    l=mat('#2b2926' if sale else '#6a45e8',.6);l.node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value=(*hx('#7b55ff'),1);l.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=0 if sale else 5
+    k=carte(.11,.0032,.0015,.0015,face=l,side=l,b=.0003);k.rotation_euler=(math.pi/2,0,0);k.location=(.07,-D/2+.0052,.0325);O.append(k)
+    f=carte(.115,.0036,.0016,.001,face=mat('#050506',.4),side=mat('#050506',.4),b=.0002);f.rotation_euler=(math.pi/2,0,0);f.location=(-.075,-D/2+.0052,.0325);O.append(f)
+    if sale:O+=poussiere(.0611,W,D,2600)
+    return O
+def manette(sale):
+    m=mat('#a29a8c' if sale else '#f3f4f8',.95 if sale else .25,coat=0 if sale else .6,var=.25 if sale else 0);n=mat('#3b3834' if sale else '#17181e',.9 if sale else .35);O=[]
+    c=carte(.118,.062,.026,.026,face=m,side=m,b=.008);O.append(c)
+    for a in(-1,1):
+        g=carte(.04,.088,.0195,.027,face=m,side=m,b=.0095);g.location=(a*.052,-.022,-.0005);g.rotation_euler=(0,0,a*.30);O.append(g)
+        j=tour([(0,0),(.0105,0),(.0105,.002),(.0045,.003),(.0045,.009),(.0088,.0105),(.0088,.0128),(.0068,.0125),(0,.0118)],n);j.location=(a*.024,-.014,.0255);O.append(j)
+    for x,y in((0,1),(1,0),(0,-1),(-1,0)):
+        b=tour([(0,0),(.0038,0),(.0038,.0016),(.003,.0022),(0,.0022)],n);b.location=(.046+x*.0078,.012+y*.0078,.0258);O.append(b)
+    for w,h in((.0215,.0068),(.0068,.0215)):q=carte(w,h,.0015,.002,face=n,side=n,b=.0005);q.location=(-.046,.012,.0258);O.append(q)
+    if sale:O+=poussiere(.0262,.115,.06,260,9)
+    return O
+def telerep(tex,e):
+    n=mat('#121318',.3,coat=.6);W,H=.66,.385;s=carte(W,H,.012,.022,face=n,side=mat('#2a2c33',.4,.6));t=carte(W-.016,(W-.016)*.5625,.004,.0004,face=mat(tex=tex,emit=e,r=.12,coat=.8),side=n);t.location=(0,0,.0221)
+    x=grp([s,t],(0,.02,.055+H/2),(90,0,0));O=[x]
+    for a in(-1,1):q=carte(.03,.17,.01,.01,face=n,side=n);q.location=(a*.23,0,0);O.append(q);p=carte(.018,.018,.006,.06,face=n,side=n);p.location=(a*.23,.012,.005);O.append(p)
+    return O
+def rtel(ok):
+    fond('#dfe0f3');grp(telephone('p-neuf' if ok else 'p-casse2'),(0,0,.002),(0,0,9))
+    if not ok:
+        R=random.Random(3);v=mat('#dfe9f5',.05,coat=1)
+        for i in range(26):
+            a=R.uniform(-.9,1.2);r=R.uniform(.046,.075);x,y=r*math.cos(a),.02+r*math.sin(a);q=[(x+R.uniform(.001,.0036)*math.cos(k*2.1+a),y+R.uniform(.001,.0036)*math.sin(k*2.1+a)) for k in range(3)];obj([(u,w,.0008) for u,w in q]+[(u,w,.0016) for u,w in q],[(3,4,5),(0,1,4,3),(1,2,5,4),(2,0,3,5)],[v],smooth=False)
+    jour((0,0,0),k=3.5);cam((0,-.30,.36),(0,-.003,0),92)
+def rcon(ok):
+    fond('#dfe0f3');grp(console(not ok),(-.03,.055,0),(0,0,-24));grp(manette(not ok),(.125,-.135,0),(0,0,16));jour((0,0,.05),k=3.6);cam((0,-.72,.52),(.022,-.012,.02),56)
+def rtv(ok):
+    fond('#dfe0f3');grp(telerep('tv-marche' if ok else 'tv-panne',1.15 if ok else .8),(0,.1,0),(0,0,-7));jour((0,.1,.2),k=3.4 if ok else 3.0);cam((0,-1.75,.36),(0,.08,.215),66)
 def tide(n,m):
     fond(P[n][0]);mad=False
     if m:
@@ -73,6 +135,9 @@ if __name__=='__main__' and sys.argv[1] in('tide','studio','iris'):
     S=reset(int((1000 if m else 1920)*k),int((1500 if m and q=='tide' else 1900 if m else 1080 if q=='tide' else 1350)*k),sm)
     tide(n,m) if q=='tide' else iris(m) if q=='iris' else studio(m)
     S.render.filepath=f'/home/claude/bl/out2/{"t-"+n if q=="tide" else q}-{sys.argv[3]}.png';bpy.ops.render.render(write_still=True);sys.exit()
+if __name__=='__main__' and sys.argv[1] in('rtel','rcon','rtv'):
+    n,ok,k,sm=sys.argv[1],sys.argv[2]=='ok',float(sys.argv[3]),int(sys.argv[4]);S=reset(int(1200*k),int(916*k),sm);globals()[n](ok)
+    S.render.filepath=f'/home/claude/bl/out/{n}-{sys.argv[2]}.png';bpy.ops.render.render(write_still=True);sys.exit()
 if __name__=='__main__':
     n=sys.argv[1];k=float(sys.argv[2]);sm=int(sys.argv[3])
     w,h=(1280,1000) if n in P else (1400,1050)

@@ -16,3 +16,31 @@ Safari, Firefox, vrais téléphones, envoi réel vers le CRM, en-têtes et redir
 
 ## 27 décembre 2026
 Écrans de téléphone refaits (barre d'état), film remonté, trois pages locales (Metz, Nancy, Luxembourg), données structurées d'offres, adresse `app.serguides.fr` retirée : sans `BUSINESS_OS_URL`, le formulaire passe par Netlify Forms et la mesure d'audience est inactive. Quand Business OS aura son adresse : la renseigner dans Netlify et l'ajouter à `connect-src`.
+
+## 28 décembre 2026 — Réalisations à ouvrir et à essayer (local, pas en ligne)
+
+- Cartes des réalisations : liens réels, démonstrations et pages de projet (`tools/contenu.py`, `tools/build.py`).
+- `tools/demos.py` fabrique les démonstrations garage, chantier et cabinet : données fictives, noms neutres, aucun envoi réseau. MonService : `demos/monservice/index.html?m=bureau|sante|terrain`.
+- Avant/après : Château de Saulxures, Manpower Luxembourg.
+- Audit Osmose : version sans notes, sans chiffres et sans citer l'autre agence.
+- La règle de sécurité (CSP) est maintenant dans chaque page, constante `CSP` de `tools/build.py`. Quand Business OS sera en ligne, y ajouter son adresse dans `connect-src`.
+- Lavaut'Home : sans lien, à brancher par Soufiane (`tools/contenu.py`).
+- Contrôles : `qa/recette.cjs` (15 largeurs), essais dans les démonstrations, formulaire simulé sur l'adresse officielle. Safari, Firefox et un vrai iPhone : non testés.
+
+## 28 décembre 2026 (soir) — Services complets, frais, espace réparation (local, pas en ligne)
+
+- Services ajoutés : audit et conformité, formation, conseil et accompagnement. Une animation par service : `tools/scenes.py`, `assets/css/scenes.css`, `assets/js/scenes.js`.
+- Espace réparation avec Electronique Lab : généré seulement si `atelier.accord` vaut `true` dans `data/site.json` (accord de l'atelier et commission à obtenir). Aperçu : `ATELIER=1 python3 tools/build.py`.
+- Suivi des clients envoyés : formulaire Netlify `reparation` avec numéro de dossier SR-AAMMJJ-XXXX, repris dans les liens (`utm_source=soufianeerd`, `utm_content`). Les clics simples seront comptés quand Business OS sera en ligne (`cta_click`, libellé `atelier-…`).
+- Frais : page `nom-de-domaine-hebergement.html`, prix dans `data/site.json` (`frais`).
+- Business OS n'accepte que `pageview` et `cta_click` : `form_start` et `form_step` sont à ajouter côté serveur.
+- Cabinet MANSOURI : lien sur cabinet-avocathm.netlify.app tant que avocat-mansouri.com n'est pas relié.
+
+## 28 décembre 2026, soir
+- Réparation : appareils réels seulement (`tools/appareils.py`, sources et licences dans `data/photos.json`), diaporama avant/après (`assets/js/dia.js`), 6 familles et 5 à 6 pannes chacune, vrai retour. PS5 et Xbox ajoutées.
+- Page réparation en ligne sur décision de Soufiane (29 décembre) ; accord écrit et commission de l’atelier encore à obtenir. Pour la retirer : `atelier.visible` à `false`, puis reconstruire.
+- Accueil : formation mise en avant (IA, données, développement, projet, sécurité), offre complète au centre et plus grande.
+- Domaine : prix dans `data/site.json` (`frais`), compris dans l'abonnement à 89 €.
+- Recette : 33 pages, aucun débordement, 268 liens et images valides. Non testé : Safari, Firefox, iPhone réel.
+- Page réparation alignée sur les six rubriques de l'atelier ; fin de parcours : rendez-vous, colis ou appel. Accueil 50 rue de Verdun, colis 7 rue des Lupins : à confirmer avec l'atelier.
+- 29 décembre : une panne et une réparation nommées par appareil. Lavaut'Home : page projet, lien vers la refonte et vers le site actuel. Avant/après en place ; capture téléphone du site actuel facultative (`av-lava-av-t`).

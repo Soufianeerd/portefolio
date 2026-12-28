@@ -6,7 +6,7 @@
 
   /* Mesure anonyme existante, uniquement sur le site en ligne. Aucune réponse du formulaire n'est transmise. */
   const suivi = (t, x) => PROD && CRM && fetch(CRM + "/api/public/track", { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true, body: JSON.stringify({ site_key: "portfolio", event_type: t, path: location.pathname || "/", referrer: document.referrer || "", utm_source: Q.get("utm_source") || "", utm_medium: Q.get("utm_medium") || "", utm_campaign: Q.get("utm_campaign") || "", ...x }) }).catch(() => {});
-  suivi("pageview"); document.addEventListener("click", (e) => { const a = e.target.closest("a.bt"); if (a) suivi("cta_click", { cta_label: a.textContent.trim().slice(0, 60) }); });
+  suivi("pageview"); document.addEventListener("click", (e) => { const a = e.target.closest("a.bt,[data-atelier],[data-suivi]"); if (a) suivi("cta_click", { cta_label: (a.dataset.atelier ? "atelier-" + a.dataset.atelier : a.dataset.suivi || a.textContent.trim()).slice(0, 60) }); });
 
   /* Navigation */
   const tp = $(".tp"), mb = $(".mb"), mn = $("#mn"), dd = $(".dd");
@@ -59,7 +59,7 @@
     const choisit = (n, foc) => { u = n; M.forEach((m, i) => (m.hidden = i !== n)); B.forEach((b, i) => { b.setAttribute("aria-selected", i === n); b.tabIndex = i === n ? 0 : -1; }); if (foc) B[n].focus({ preventScroll: true }); C[n] = -1; if (maree) maree(); suivi("cta_click", { cta_label: "univers-" + (n ? "logiciel" : "site") }); };
     B.forEach((b, i) => { b.addEventListener("click", () => choisit(i)); b.addEventListener("keydown", (e) => { if (/^Arrow(Left|Right)$/.test(e.key)) choisit(1 - i, true); }); });
     if (!calm) { M.forEach((m) => { m.style.setProperty("--nb", $$("article", m).length); m.classList.add("vif"); });
-      maree = () => { const ma = M[u], A = $$("article", ma), et1 = $(".et1", ma), r = ma.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const H = et1.offsetHeight, p = Math.min(1, Math.max(0, (68 - r.top) / (r.height - H))) * (A.length - 1); A.forEach((x, i) => { if (i) { const k = Math.min(1, Math.max(0, (p - i + .72) / .5)); x.style.setProperty("--v", (k * k * (3 - 2 * k)).toFixed(4)); } }); const n = Math.min(A.length - 1, Math.round(p + .02)); if (n !== C[u]) { C[u] = n; $$(".pt i", ma).forEach((d, i) => d.classList.toggle("on", i === n)); } };
+      maree = () => { const ma = M[u], A = $$("article", ma), et1 = $(".et1", ma), r = ma.getBoundingClientRect(); sw.classList.toggle("fin", r.bottom < innerHeight * .55); if (r.bottom < 0 || r.top > innerHeight) return; const H = et1.offsetHeight, p = Math.min(1, Math.max(0, (68 - r.top) / (r.height - H))) * (A.length - 1); A.forEach((x, i) => { if (i) { const k = Math.min(1, Math.max(0, (p - i + .72) / .5)); x.style.setProperty("--v", (k * k * (3 - 2 * k)).toFixed(4)); } }); const n = Math.min(A.length - 1, Math.round(p + .02)); if (n !== C[u]) { C[u] = n; $$(".pt i", ma).forEach((d, i) => d.classList.toggle("on", i === n)); } };
       M.forEach((ma) => ma.addEventListener("focusin", (e) => { const A = $$("article", ma), i = A.indexOf(e.target.closest("article")); if (i >= 0 && i !== C[u]) { const r = ma.getBoundingClientRect(); scrollTo({ top: scrollY + r.top - 68 + (r.height - $(".et1", ma).offsetHeight) * i / (A.length - 1), behavior: "auto" }); } })); }
     M.forEach((m, i) => (m.hidden = i !== 0)); if (Q.get("besoin") === "gerer") choisit(1); }
 
@@ -90,9 +90,17 @@
     B.forEach((b, i) => b.addEventListener("click", () => { clearInterval(t); etat(i); })); pl.addEventListener("click", joue); va.addEventListener("click", () => { clearInterval(t); etat(5); B[5].focus({ preventScroll: true }); });
     if (calm) etat(5); else { etat(0); voir(fi, (on, e, io) => { if (on) { io.disconnect(); joue(); } }, { threshold: .4 }); } }
 
+  /* Avant et après */
+  const ap = $("[data-ap]"); if (ap) { const T = $$('[role="tab"]', ap), va2 = (n, foc) => { T.forEach((b, i) => { b.setAttribute("aria-selected", i === n); b.tabIndex = i === n ? 0 : -1; $("#" + b.getAttribute("aria-controls")).hidden = i !== n; }); if (foc) T[n].focus({ preventScroll: true }); };
+    $(".sg", ap).hidden = false; ap.classList.add("vif"); va2(0); T.forEach((b, i) => { b.addEventListener("click", () => va2(i)); b.addEventListener("keydown", (e) => { if (/^Arrow(Left|Right)$/.test(e.key)) va2(1 - i, true); }); }); }
+
   /* Tarifs */
   const O = $$(".pr .sg button"), tab = (b, f) => { O.forEach((o) => { const on = o === b; o.setAttribute("aria-selected", on); o.tabIndex = on ? 0 : -1; $("#" + o.getAttribute("aria-controls")).hidden = !on; }); if (f) b.focus(); };
   O.forEach((o, i) => { o.addEventListener("click", () => tab(o)); o.addEventListener("keydown", (e) => { if (/^Arrow(Left|Right)$/.test(e.key)) tab(O[1 - i], true); }); });
+
+  /* Formation : un sujet, un exemple */
+  const FT = $$(".fos [role=tab]"), sujet = (n, foc) => { FT.forEach((b, i) => { b.setAttribute("aria-selected", i === n); b.tabIndex = i === n ? 0 : -1; $("#" + b.getAttribute("aria-controls")).hidden = i !== n; }); if (foc) FT[n].focus({ preventScroll: true }); FT[n].scrollIntoView({ block: "nearest", inline: "center", behavior: calm ? "auto" : "smooth" }); };
+  FT.forEach((b, i) => { b.addEventListener("click", () => sujet(i)); b.addEventListener("keydown", (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) sujet((i + d + FT.length) % FT.length, true); }); });
 
   /* Demande : cinq questions, une à la fois */
   const f = $("[data-demande]"); if (!f) return;
@@ -105,6 +113,8 @@
     "Automatiser mon activité": [["Répondre plus vite", "Relancer sans y penser", "Préparer mes devis", "Éviter les ressaisies"], BU, "api-b2b"],
     "Intégrer l’IA": [["Rédiger plus vite", "Chercher dans mes documents", "Répondre à mes clients", "Extraire des données"], BU, "api-b2b"],
     "Améliorer mon référencement": [["Être trouvé dans ma ville", "Comprendre ce qui bloque", "Apparaître dans les assistants IA", "Mieux convertir mes visites"], ["Commencer par l’audit offert", ...BU], "audit-securite-rgpd"],
+    "Me former": [["Excel et bureautique", "Utiliser l’IA", "Protéger mes données", "Un autre sujet"], BU, "formation"],
+    "Être conseillé": [["Choisir un outil", "Comparer des devis", "Écrire un cahier des charges", "Faire le point"], BU, "accompagnement"],
     "Autre besoin": [["Entretenir mon site", "Réunir mes données", "Sécuriser mon site", "Demander conseil"], BU, "autre"] };
   let R = {}, n = 0, offre = "", interet = "", busy = false, entame = false;
   try { const s = JSON.parse(sessionStorage.getItem(CLE) || "{}"); R = s && typeof s === "object" ? s : {}; } catch (e) {}

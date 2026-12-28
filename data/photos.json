@@ -1,0 +1,6 @@
+[
+ {"cles":["iphone","ipad","samsung","tv","portable","ordinateur"],"nom":"iPhone, iPad, tablette et téléviseur Samsung, MacBook, iMac","source":"html5-device-mockups","auteur":"Angelos Arnis et Tomi Hiltunen","licence":"MIT","lien":"https://github.com/pixelsign/html5-device-mockups","modifie":"écran, panne et fond ajoutés"},
+ {"cles":["ps4"],"nom":"PlayStation 4","source":"Wikimedia Commons","auteur":"Evan-Amos","licence":"domaine public","lien":"https://commons.wikimedia.org/wiki/File:PS4-Console-wDS4.jpg","modifie":"fond remplacé, panne illustrée"},
+ {"cles":["ps5"],"nom":"PlayStation 5","source":"Wikimedia Commons","auteur":"Soberian et Osh33m","licence":"CC BY-SA 4.0","lien":"https://commons.wikimedia.org/wiki/File:PlayStation_5_and_DualSense_with_transparent_background.png","modifie":"fond remplacé, panne illustrée"},
+ {"cles":["xbox"],"nom":"Xbox Series S","source":"Wikimedia Commons","auteur":"AsmodeanUnderscore","licence":"CC BY 4.0","lien":"https://commons.wikimedia.org/wiki/File:Xbox_Series_S_with_controller_(transparent_background).png","modifie":"fond remplacé, couleurs corrigées, panne illustrée"}
+]
