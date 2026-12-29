@@ -45,3 +45,10 @@ Safari, Firefox, vrais téléphones, envoi réel vers le CRM, en-têtes et redir
 - Page réparation alignée sur les six rubriques de l'atelier ; fin de parcours : rendez-vous, colis ou appel. Accueil 50 rue de Verdun, colis 7 rue des Lupins : à confirmer avec l'atelier.
 - 29 décembre : une panne et une réparation nommées par appareil. Lavaut'Home : page projet, lien vers la refonte et vers le site actuel. Avant/après en place ; capture téléphone du site actuel facultative (`av-lava-av-t`).
 - 29 décembre : demande en quatre questions. Question budget retirée ; formule et prix pour un site, audit offert pour le référencement, délai sinon.
+
+## 29 décembre 2026 — Accueil raccourci et évaluation heuristique (local, pas en ligne)
+- Accueil : 15 écrans → 5,6 (téléphone 16,7 → 7) ; formulaire à 13,6 → 4,3 écrans (téléphone 14,7 → 5,3). Quatre besoins dès l'arrivée (`FAM`, `hero()`, `reponses()` dans `tools/build.py`), métiers sur un seul écran (`metiers()`), showreel dans une fenêtre.
+- Formulaire : quatre questions, cinq choix au plus. La famille de besoin est déjà remplie depuis l'accueil, les prix et les pages de service.
+- Toutes les zones cliquables mesurées font au moins 44 px. Réalisations : 9 projets (6 sur téléphone), puis la suite à la demande.
+- Débordement passager de la page réparation : dû à l'entrée animée des questions, corrigé (`.pan`).
+- Mesures : 34 pages, 1440 × 900 et 390 × 844.
