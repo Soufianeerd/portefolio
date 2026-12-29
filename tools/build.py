@@ -48,9 +48,9 @@ QB=['Créer un site','Refaire un site','Développer une application','Automatise
 def form(b='',h='h2',pick=''):
     et=lambda k,q,o:f'<fieldset data-e="{k}" hidden><legend tabindex="-1">{q}</legend><div class="rp">{"".join(f"<button type=button value=\"{html.escape(x)}\">{x}</button>" for x in o)}</div></fieldset>'
     return f'''<section class="dm" id="demande" aria-labelledby="t-dm"><div class="w"><{h} id="t-dm">Parlons de votre projet.</{h}>
-<form data-demande data-pick="{html.escape(pick)}" novalidate><div class="av0"><button class="rt" type="button" data-retour hidden>Retour</button><p data-num aria-live="polite">Question 1 sur 5</p><div class="jg" aria-hidden="true"><i></i></div></div>
+<form data-demande data-pick="{html.escape(pick)}" novalidate><div class="av0"><button class="rt" type="button" data-retour hidden>Retour</button><p data-num aria-live="polite">Question 1 sur 4</p><div class="jg" aria-hidden="true"><i></i></div></div>
 <p class="of" hidden>Formule choisie : <b></b> <button type="button" data-sans>Retirer</button></p>
-{et("besoin","De quoi avez-vous besoin ?",QB).replace(" hidden","",1)}{et("objectif","Quel est votre objectif ?",[])}{et("delai","Pour quand ?",["Dès que possible","Dans le mois","Dans les trois mois","Je réfléchis encore"])}{et("budget","Quel budget envisagez-vous ?",[])}
+{et("besoin","De quoi avez-vous besoin ?",QB).replace(" hidden","",1)}{et("objectif","Quel est votre objectif ?",[])}{et("suite","Pour quand ?",[])}
 <fieldset data-e="contact" hidden><legend tabindex="-1">Comment vous recontacter ?</legend><div class="co0">
 <div class="cp"><label for="f-nom">Nom</label><input id="f-nom" name="nom" autocomplete="name" aria-describedby="e-nom"><p class="er" id="e-nom"></p></div>
 <div class="cp"><label for="f-mail">Adresse e-mail</label><input id="f-mail" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="e-mail"><p class="er" id="e-mail"></p></div>
@@ -59,7 +59,7 @@ def form(b='',h='h2',pick=''):
 <div class="cp la"><label for="f-msg">Un détail à ajouter ? (facultatif)</label><textarea id="f-msg" name="message" rows="3"></textarea></div>
 <label class="ck la"><input type="checkbox" name="rdv" value="oui"><span>Je préfère fixer un rendez-vous</span></label>
 <div class="hp" aria-hidden="true"><label>Ne pas remplir<input name="website_hp" tabindex="-1" autocomplete="off"></label></div>
-<div class="la fe"><button class="bt bl0" type="submit"><span>Envoyer ma demande</span></button><p>Vos réponses servent uniquement à vous recontacter. <a href="{b}confidentialite.html">Politique de confidentialité</a></p></div></div></fieldset>
+<div class="la fe"><button class="bt bl0" type="submit"><span>Envoyer ma demande</span></button><p>Aucun engagement : le prix est fixé avec vous avant de commencer. Vos réponses servent uniquement à vous recontacter. <a href="{b}confidentialite.html">Politique de confidentialité</a></p></div></div></fieldset>
 <p class="et" role="alert"></p></form>
 <div class="ok" hidden tabindex="-1" role="status"><b>Votre demande est reçue.</b><p>Je la lis, puis je vous recontacte.</p></div></div></section>'''
 # Déclaration statique lue par Netlify Forms : filet de secours si le CRM ne répond pas.
@@ -204,7 +204,7 @@ for v in VILLES:
     page(f,v['t'],v['c']+' Site vitrine à 369 €, site complet à 549 €.',f'<section class="hi"><div class="w hig"><div>{fil("",("Site internet "+v["a"],f+".html"))}<h1>{v["h"]}</h1><p class="ch0">{v["c"]}</p>{bt("Parler de mon projet","#demande","bl0")}</div><div class="im">{ph(v["im"],"","Ordinateur affichant un projet réalisé","(min-width:900px) 55vw, 100vw",'fetchpriority="high"')}</div></div></section><section class="cx tr"><div class="w">'+''.join(f'<div><h2>{a}</h2><p>{c}</p></div>' for a,c in v['b'])+'</div></section>'+gal(v['pj'],t='Des projets à regarder.')+services()+prix(n=3)+faq(v['q'])+form(pick='Créer un site'),
     G({'@type':'Service','name':'Création de site internet '+v['a'],'description':v['c'],'serviceType':'Création de site internet','provider':{'@id':U+'/#organization'},'areaServed':{'@type':'Country' if v['s']=='luxembourg' else 'City','name':v['v']}},ORG,fqs(v['q']),crumb(('Site internet '+v['a'],f+'.html'))))
 page('a-propos','Soufiane El Rhadi, développeur indépendant à Metz','Développeur indépendant à Metz, formé en MIAGE : l’informatique et la gestion d’entreprise réunies.',tete('Je pars de votre travail, pas de la technique.','Je m’appelle Soufiane El Rhadi. Je suis développeur indépendant à Metz.')+'<section class="cx"><div class="w"><div><h2>Mon parcours</h2><p>Ma formation, la MIAGE, réunit informatique et gestion. J’y ai appris à comprendre un métier avant d’ouvrir un ordinateur.</p></div><div><h2>Ma façon de travailler</h2><p>Je travaille seul : vous parlez toujours à la personne qui construit. J’explique sans jargon et je vous montre avant de continuer.</p></div></div></section>'+meth('Six étapes, toujours les mêmes.')+gal(ORDRE)+form(),G(ORG,crumb(('À propos','a-propos.html'))))
-page('contact','Parler de mon projet à Soufiane El Rhadi','Cinq questions simples pour décrire votre besoin. Je vous recontacte ensuite.',form(h='h1').replace('class="dm"','class="dm se"'),G(ORG,crumb(('Contact','contact.html'))))
+page('contact','Parler de mon projet à Soufiane El Rhadi','Quatre questions simples pour décrire votre besoin. Je vous recontacte ensuite.',form(h='h1').replace('class="dm"','class="dm se"'),G(ORG,crumb(('Contact','contact.html'))))
 
 fh=FR['hebergement'];f0,c0=FR['fr'],FR['com']
 page('nom-de-domaine-hebergement','Nom de domaine et hébergement : le prix, expliqué simplement',f'Nom de domaine dès {EU(f0["premiere"])} la première année, hébergement à {EU(fh)} par mois. Tout est compris avec le site complet.',

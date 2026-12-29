@@ -102,30 +102,33 @@
   const FT = $$(".fos [role=tab]"), sujet = (n, foc) => { FT.forEach((b, i) => { b.setAttribute("aria-selected", i === n); b.tabIndex = i === n ? 0 : -1; $("#" + b.getAttribute("aria-controls")).hidden = i !== n; }); if (foc) FT[n].focus({ preventScroll: true }); FT[n].scrollIntoView({ block: "nearest", inline: "center", behavior: calm ? "auto" : "smooth" }); };
   FT.forEach((b, i) => { b.addEventListener("click", () => sujet(i)); b.addEventListener("keydown", (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) sujet((i + d + FT.length) % FT.length, true); }); });
 
-  /* Demande : cinq questions, une à la fois */
+  /* Demande : quatre questions, une à la fois. La troisième suit le besoin : formule pour un site, délai sinon. */
   const f = $("[data-demande]"); if (!f) return;
   const F = $$("fieldset", f), K = F.map((x) => x.dataset.e), of = $(".of", f), et = $(".et", f), bt = $('[type="submit"]', f), rt = $("[data-retour]", f), CLE = "demande-sr";
-  const NSP = "Je ne sais pas encore", BU = ["Moins de 1 000 €", "1 000 à 3 000 €", "3 000 à 10 000 €", "Plus de 10 000 €", NSP], BS = ["Autour de 369 €", "Autour de 549 €", "Jusqu’à 1 500 €", "1 500 à 5 000 €", "Plus de 5 000 €", NSP];
+  const CONSEIL = "Conseillez-moi", FORMULES = [["Site vitrine", "369 €, une seule fois"], ["Site complet", "549 €, puis 89 € par mois"], [CONSEIL, "On choisit ensemble"]], DEBUT = [["Par l’audit offert", "Vous savez quoi corriger"], ["Par les corrections", "J’ai déjà un diagnostic"], [CONSEIL, "On choisit ensemble"]], DELAIS = [["Dès que possible"], ["Dans le mois"], ["Dans les trois mois"], ["Je réfléchis encore"]];
   const CHOIX = {
-    "Créer un site": [["Recevoir des demandes", "Présenter mon activité", "Vendre en ligne", "Prendre des réservations"], BS, "site-web"],
-    "Refaire un site": [["Recevoir plus de demandes", "Moderniser l’image", "Corriger la version mobile", "Aller plus vite"], BS, "site-web"],
-    "Développer une application": [["Gérer mes clients", "Remplacer mes tableurs", "Offrir un espace à mes clients", "Relier mes logiciels"], BU, "api-b2b"],
-    "Automatiser mon activité": [["Répondre plus vite", "Relancer sans y penser", "Préparer mes devis", "Éviter les ressaisies"], BU, "api-b2b"],
-    "Intégrer l’IA": [["Rédiger plus vite", "Chercher dans mes documents", "Répondre à mes clients", "Extraire des données"], BU, "api-b2b"],
-    "Améliorer mon référencement": [["Être trouvé dans ma ville", "Comprendre ce qui bloque", "Apparaître dans les assistants IA", "Mieux convertir mes visites"], ["Commencer par l’audit offert", ...BU], "audit-securite-rgpd"],
-    "Me former": [["Excel et bureautique", "Utiliser l’IA", "Protéger mes données", "Un autre sujet"], BU, "formation"],
-    "Être conseillé": [["Choisir un outil", "Comparer des devis", "Écrire un cahier des charges", "Faire le point"], BU, "accompagnement"],
-    "Autre besoin": [["Entretenir mon site", "Réunir mes données", "Sécuriser mon site", "Demander conseil"], BU, "autre"] };
+    "Créer un site": [["Recevoir des demandes", "Présenter mon activité", "Vendre en ligne", "Prendre des réservations"], "site-web"],
+    "Refaire un site": [["Recevoir plus de demandes", "Moderniser l’image", "Corriger la version mobile", "Aller plus vite"], "site-web"],
+    "Développer une application": [["Gérer mes clients", "Remplacer mes tableurs", "Offrir un espace à mes clients", "Relier mes logiciels"], "api-b2b"],
+    "Automatiser mon activité": [["Répondre plus vite", "Relancer sans y penser", "Préparer mes devis", "Éviter les ressaisies"], "api-b2b"],
+    "Intégrer l’IA": [["Rédiger plus vite", "Chercher dans mes documents", "Répondre à mes clients", "Extraire des données"], "api-b2b"],
+    "Améliorer mon référencement": [["Être trouvé dans ma ville", "Comprendre ce qui bloque", "Apparaître dans les assistants IA", "Mieux convertir mes visites"], "audit-securite-rgpd"],
+    "Me former": [["Excel et bureautique", "Utiliser l’IA", "Protéger mes données", "Un autre sujet"], "formation"],
+    "Être conseillé": [["Choisir un outil", "Comparer des devis", "Écrire un cahier des charges", "Faire le point"], "accompagnement"],
+    "Autre besoin": [["Entretenir mon site", "Réunir mes données", "Sécuriser mon site", "Demander conseil"], "autre"] };
   let R = {}, n = 0, offre = "", interet = "", busy = false, entame = false;
   try { const s = JSON.parse(sessionStorage.getItem(CLE) || "{}"); R = s && typeof s === "object" ? s : {}; } catch (e) {}
   const garde = () => { try { sessionStorage.setItem(CLE, JSON.stringify(R)); } catch (e) {} };
-  const remplit = () => { const c = CHOIX[R.besoin]; if (!c) return; [["objectif", c[0]], ["budget", c[1]]].forEach(([k, L]) => { const z = $(".rp", F[K.indexOf(k)]); z.replaceChildren(...L.map((t) => { const b = document.createElement("button"); b.type = "button"; b.value = t; b.textContent = t.replace(/ €/g, "\u00a0€"); return b; })); if (R[k] && !L.includes(R[k])) delete R[k]; }); marque(); };
-  const marque = () => F.forEach((x) => $$(".rp button", x).forEach((b) => b.setAttribute("aria-pressed", R[x.dataset.e] === b.value)));
-  const va = (i, foc = true) => { f.classList.toggle("arr", i < n); n = i; F.forEach((x, k) => (x.hidden = k !== i)); $("[data-num]", f).textContent = `Question ${i + 1} sur 5`; f.style.setProperty("--a", (i + 1) / 5); rt.hidden = i === 0; et.textContent = ""; if (foc) { $("legend", F[i]).focus({ preventScroll: true }); const y = f.getBoundingClientRect().top; if (y < 80) scrollBy({ top: y - 100, behavior: calm ? "auto" : "smooth" }); } };
-  f.addEventListener("click", (e) => { const b = e.target.closest(".rp button"); if (!b) return; const k = F[n].dataset.e; if (!entame) { entame = true; suivi("form_start"); } if (k === "besoin" && R.besoin !== b.value) { R.besoin = b.value; remplit(); } R[k] = b.value; marque(); garde(); suivi("form_step", { cta_label: k }); setTimeout(() => va(n + 1), calm ? 0 : 160); });
+  const troisieme = () => /site$/.test(R.besoin || "") && !/^Site /.test(offre) ? ["formule", "Quelle formule vous convient ?", FORMULES] : R.besoin === "Améliorer mon référencement" && offre !== "Audit" ? ["depart", "Par quoi commencer ?", DEBUT] : ["delai", "Pour quand ?", DELAIS];
+  const cle = (x) => (x.dataset.e === "suite" ? troisieme()[0] : x.dataset.e);
+  const remplit = () => { const c = CHOIX[R.besoin]; if (!c) return; const [k3, q3, L3] = troisieme(); ["formule", "depart", "delai"].forEach((k) => { if (k !== k3) delete R[k]; }); delete R.budget; $("legend", F[K.indexOf("suite")]).textContent = q3;
+    [["objectif", "objectif", c[0].map((t) => [t])], ["suite", k3, L3]].forEach(([e, k, L]) => { $(".rp", F[K.indexOf(e)]).replaceChildren(...L.map(([t, d]) => { const b = document.createElement("button"); b.type = "button"; b.value = t; b.textContent = t; if (d) { const s = document.createElement("small"); s.textContent = d.replace(/ €/g, "\u00a0€"); b.append(s); } return b; })); if (R[k] && !L.some(([t]) => t === R[k])) delete R[k]; }); marque(); };
+  const marque = () => F.forEach((x) => $$(".rp button", x).forEach((b) => b.setAttribute("aria-pressed", R[cle(x)] === b.value)));
+  const va = (i, foc = true) => { f.classList.toggle("arr", i < n); n = i; F.forEach((x, k) => (x.hidden = k !== i)); $("[data-num]", f).textContent = `Question ${i + 1} sur ${F.length}`; f.style.setProperty("--a", (i + 1) / F.length); rt.hidden = i === 0; et.textContent = ""; if (foc) { $("legend", F[i]).focus({ preventScroll: true }); const y = f.getBoundingClientRect().top; if (y < 80) scrollBy({ top: y - 100, behavior: calm ? "auto" : "smooth" }); } };
+  f.addEventListener("click", (e) => { const b = e.target.closest(".rp button"); if (!b) return; const k = cle(F[n]); if (!entame) { entame = true; suivi("form_start"); } if (k === "besoin" && R.besoin !== b.value) { R.besoin = b.value; remplit(); } R[k] = b.value; marque(); garde(); suivi("form_step", { cta_label: k }); setTimeout(() => va(n + 1), calm ? 0 : 160); });
   rt.addEventListener("click", () => va(n - 1));
   if (!R.besoin && f.dataset.pick) { R.besoin = f.dataset.pick; } remplit(); marque();
-  const choisir = (t, i) => { offre = t; interet = i; $("b", of).textContent = t; of.hidden = false; }; $("[data-sans]", f).addEventListener("click", () => { offre = interet = ""; of.hidden = true; $("legend", F[n]).focus(); });
+  const choisir = (t, i) => { offre = t; interet = i; $("b", of).textContent = t; of.hidden = false; remplit(); }; $("[data-sans]", f).addEventListener("click", () => { offre = interet = ""; of.hidden = true; remplit(); $("legend", F[n]).focus(); });
   $$("[data-offre]").forEach((a) => a.addEventListener("click", () => choisir(a.dataset.offre, a.dataset.interet)));
 
   const V = { nom: ["e-nom", (v) => (v.trim().length > 1 ? "" : "Indiquez votre nom.")], email: ["e-mail", (v, e) => (v && e.checkValidity() ? "" : "Indiquez une adresse complète, comme nom@exemple.fr.")] };
@@ -139,8 +142,8 @@
     e.preventDefault(); if (busy || K[n] !== "contact") return; et.textContent = "";
     const ko = Object.keys(V).filter((k) => !test(k)); if (ko.length) { ko.forEach((k) => { const c = f.elements[k]; c.classList.remove("non"); void c.offsetWidth; c.classList.add("non"); }); return f.elements[ko[0]].focus(); }
     const v = (k) => String(f.elements[k].value || "").trim(); let u = v("site"); if (u && !/^https?:\/\//i.test(u)) u = "https://" + u;
-    const p = { source_site: "portfolio", full_name: v("nom"), email: v("email"), phone: v("tel"), company: "", website_url: u, service_interest: interet || (CHOIX[R.besoin] || [])[2] || "autre", website_hp: v("website_hp"),
-      message: [offre && "Formule : " + offre, "Besoin : " + (R.besoin || ""), "Objectif : " + (R.objectif || ""), "Échéance : " + (R.delai || ""), "Budget : " + (R.budget || ""), f.elements.rdv.checked && "Souhaite un rendez-vous", v("message") && "\n" + v("message")].filter(Boolean).join("\n") };
+    const p = { source_site: "portfolio", full_name: v("nom"), email: v("email"), phone: v("tel"), company: "", website_url: u, service_interest: interet || (CHOIX[R.besoin] || [])[1] || "autre", website_hp: v("website_hp"),
+      message: [(offre || R.formule) && "Formule : " + (offre || R.formule), "Besoin : " + (R.besoin || ""), "Objectif : " + (R.objectif || ""), R.delai && "Échéance : " + R.delai, R.depart && "Commencer : " + R.depart, f.elements.rdv.checked && "Souhaite un rendez-vous", v("message") && "\n" + v("message")].filter(Boolean).join("\n") };
     busy = true; bt.setAttribute("aria-busy", "true"); const lb = $("span", bt), t0 = lb.textContent; lb.textContent = "Envoi en cours…";
     try {
       let r = null; if (CRM) try { r = await fetch(CRM + "/api/public/leads", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(p) }); } catch (x) {}

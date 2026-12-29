@@ -44,3 +44,4 @@ Safari, Firefox, vrais téléphones, envoi réel vers le CRM, en-têtes et redir
 - Recette : 33 pages, aucun débordement, 268 liens et images valides. Non testé : Safari, Firefox, iPhone réel.
 - Page réparation alignée sur les six rubriques de l'atelier ; fin de parcours : rendez-vous, colis ou appel. Accueil 50 rue de Verdun, colis 7 rue des Lupins : à confirmer avec l'atelier.
 - 29 décembre : une panne et une réparation nommées par appareil. Lavaut'Home : page projet, lien vers la refonte et vers le site actuel. Avant/après en place ; capture téléphone du site actuel facultative (`av-lava-av-t`).
+- 29 décembre : demande en quatre questions. Question budget retirée ; formule et prix pour un site, audit offert pour le référencement, délai sinon.
