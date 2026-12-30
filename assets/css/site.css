@@ -224,3 +224,5 @@ body{overflow-x:clip}
 @media(max-width:560px){.fos{flex-wrap:wrap;overflow:visible;border-radius:28px;justify-content:flex-start}}
 .pan fieldset,.apl>*,.dm fieldset{min-width:0}
 .pan{overflow-x:clip}
+
+.lo img{display:block;height:43px;width:auto}.lo-b{display:none!important}.acc .tp:not(.bas):not(:has([aria-expanded=true])) .lo-c{display:none!important}.acc .tp:not(.bas):not(:has([aria-expanded=true])) .lo-b{display:block!important}
