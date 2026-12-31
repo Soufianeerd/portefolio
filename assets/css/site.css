@@ -226,3 +226,4 @@ body{overflow-x:clip}
 .pan{overflow-x:clip}
 
 .lo img{display:block;height:43px;width:auto}.lo-b{display:none!important}.acc .tp:not(.bas):not(:has([aria-expanded=true])) .lo-c{display:none!important}.acc .tp:not(.bas):not(:has([aria-expanded=true])) .lo-b{display:block!important}
+.aud .nb{grid-column:1/-1;max-width:70ch;color:var(--doux,inherit)}
