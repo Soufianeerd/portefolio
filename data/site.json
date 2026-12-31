@@ -9,7 +9,7 @@
    "nom": "Site vitrine",
    "prix": "369 €",
    "avant": "",
-   "unite": "Création payée une seule fois",
+   "unite": "Paiement unique",
    "inclus": [
     "Une page à votre image",
     "Affichage soigné sur téléphone",
@@ -71,7 +71,7 @@
    "prix": "89 €",
    "avant": "",
    "apres": "par mois",
-   "unite": "90 € pour une association",
+   "unite": "Entreprises et associations",
    "inclus": [
     "Surveillance et alertes",
     "Sauvegardes",
