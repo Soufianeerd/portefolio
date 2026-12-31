@@ -157,3 +157,16 @@
     busy = false; bt.removeAttribute("aria-busy"); lb.textContent = t0;
   });
 })();
+
+/* Vidéo YouTube chargée seulement au clic (aucun traceur avant). */
+document.querySelectorAll("[data-yt]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(b.dataset.yt) + "?autoplay=1&rel=0";
+    f.title = b.getAttribute("aria-label") || "Vidéo";
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    f.width = 960; f.height = 540;
+    b.replaceWith(f);
+  });
+});
