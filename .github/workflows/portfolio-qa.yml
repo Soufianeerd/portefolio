@@ -2,12 +2,15 @@ name: Portfolio browser QA
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   browser-qa:
-    runs-on: ubuntu-latest
+    # ubuntu-latest est passé à 26.04, que Playwright 1.58 ne prend pas en charge.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
